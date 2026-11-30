@@ -1164,11 +1164,25 @@ function startLobbyRealtimeListeners() {
     renderLobbyRooms();
   });
 
-  // 2. Kênh Chat Thế Giới (30 tin nhắn gần nhất)
+  // 2. Kênh Chat Thế Giới (30 tin nhắn gần nhất — dùng giờ máy cục bộ khi nhận để không bị lệch đồng hồ giữa các điện thoại)
   const wcQuery = query(ref(fbDb, 'worldChat'), limitToLast(30));
   onValue(wcQuery, snapshot => {
     const msgs = [];
-    snapshot.forEach(ch => msgs.push(ch.val()));
+    const nowLocal = Date.now();
+    snapshot.forEach(ch => {
+      const val = ch.val();
+      if (!val || !val.text) return;
+      const k = ch.key || String(val.ts || Math.random());
+      if (!worldChatSeenAt.has(k)) {
+        // Nếu là tin mới tới sau khi mở sảnh -> tính đủ 15 giây từ lúc nhận!
+        // Nếu là tin cũ đã có sẵn lúc mới mở trang -> dùng ts gốc để lọc
+        const isFreshArrival = worldChatInitialized;
+        const baseTs = isFreshArrival ? nowLocal : (Number(val.ts) || nowLocal);
+        worldChatSeenAt.set(k, baseTs);
+      }
+      msgs.push({ ...val, _key: k, _seenAt: worldChatSeenAt.get(k) });
+    });
+    worldChatInitialized = true;
     renderWorldChat(msgs, false);
   }, () => {
     document.getElementById('worldChatMessages').innerHTML =
@@ -1241,19 +1255,24 @@ function renderLobbyRooms() {
 }
 
 let cachedWorldChatMsgs = [];
+const worldChatSeenAt = new Map();
+let worldChatInitialized = false;
 
 function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
   cachedWorldChatMsgs = Array.isArray(msgs) ? msgs : [];
   const box = document.getElementById('worldChatMessages');
   if (!box) return;
 
-  // Kiểm tra người dùng có đang ở gần đáy không (để không giật khi họ đang kéo lên đọc tin cũ)
   const prevScrollTop = box.scrollTop;
-  const wasNearBottom = forceScroll || (box.scrollHeight - box.scrollTop - box.clientHeight < 42);
+  const wasNearBottom = forceScroll || (box.scrollHeight - box.scrollTop - box.clientHeight < 48);
 
-  // Chỉ giữ lại các tin nhắn trong vòng 15 giây gần nhất (tự động biến mất sau 15s)
+  // Hiển thị mọi tin nhắn trong vòng 15 giây kể từ lúc xuất hiện trên màn hình (chống lệch giờ giữa các máy)
   const now = Date.now();
-  const visibleMsgs = cachedWorldChatMsgs.filter(m => m && (now - (Number(m.ts) || 0)) < 15000);
+  const visibleMsgs = cachedWorldChatMsgs.filter(m => {
+    if (!m) return false;
+    const seen = Number(m._seenAt || m.ts) || now;
+    return (now - seen) < 15000;
+  });
 
   if (visibleMsgs.length === 0) {
     box.innerHTML = '<div class="wcLine" style="opacity:.6">Chưa có tin nhắn mới (tin nhắn tự ẩn sau 15s)...</div>';
@@ -1271,7 +1290,7 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
     const admBadge = m.isAdmin ? '<span class="admTag">ADM</span>' : '';
     const nameCol = m.isAdmin ? '#f87171' : '#7dd3fc';
     const msgSpan = m.isAdmin ? `<span class="admChatText">${escapeHtml(m.text || '')}</span>` : escapeHtml(m.text || '');
-    const remain = Math.max(1, Math.ceil((15000 - (now - (Number(m.ts) || now))) / 1000));
+    const remain = Math.max(1, Math.ceil((15000 - (now - (Number(m._seenAt || m.ts) || now))) / 1000));
     const fadeOpacity = remain <= 3 ? (0.4 + remain * 0.2) : 1;
     return `<div class="wcLine" style="opacity:${fadeOpacity}">
       ${admBadge}<b style="color:${nameCol}">${evo.icon}[Lv.${m.level || 1}] ${escapeHtml(m.name || '?')}</b>${addBtn}: ${msgSpan}${inviteBtn}
@@ -1306,15 +1325,29 @@ setInterval(() => {
 
 
 function sendWorldChatMessage(text, roomNum = null) {
-  if (!text.trim() || !fbDb) return;
-  push(ref(fbDb, 'worldChat'), {
+  const clean = text.trim().slice(0, 80);
+  if (!clean) return;
+  const payload = {
     name: onlineProfile.name || 'Người chơi',
     level: isAdmin ? adminMorphLevel : onlineProfile.level,
     isAdmin: !!isAdmin,
-    text: text.trim().slice(0, 80),
+    text: clean,
     roomNum: roomNum || null,
     ts: Date.now()
-  }).catch(() => showToast('⚠️ Không thể gửi lên Kênh Thế Giới (kiểm tra Firebase Rules).'));
+  };
+  if (fbDb) {
+    push(ref(fbDb, 'worldChat'), payload).catch(() => {
+      // Fallback hiển thị cục bộ nếu mạng chậm
+      const localKey = 'loc_' + Date.now();
+      worldChatSeenAt.set(localKey, Date.now());
+      renderWorldChat([...cachedWorldChatMsgs, { ...payload, _key: localKey, _seenAt: Date.now() }], true);
+      showToast('⚠️ Không thể gửi lên Kênh Thế Giới (kiểm tra Firebase Rules).');
+    });
+  } else {
+    const localKey = 'loc_' + Date.now();
+    worldChatSeenAt.set(localKey, Date.now());
+    renderWorldChat([...cachedWorldChatMsgs, { ...payload, _key: localKey, _seenAt: Date.now() }], true);
+  }
 }
 
 document.getElementById('worldChatSendBtn').addEventListener('click', () => {
@@ -1508,7 +1541,7 @@ const W = 400, H = 600, GROUND = 60;
 const G = 1300, FLAP = -400;
 const PIPE_W = 62, SPAWN = 1.5;
 const BIRD_COLORS = ['#f7d51d', '#ff5566', '#4ec0ca', '#a060ff', '#ff9933'];
-const NET_FPS = 30;
+const NET_FPS = 24;
 const GROUP = (new URLSearchParams(location.search).get('group') || 'main')
               .replace(/[^a-z0-9]/gi, '').slice(0, 10) || 'main';
 
@@ -1516,8 +1549,11 @@ let gameMode = 'online';
 let isHost = false, myPeerId = null, myBirdIndex = 0;
 let myName = '', myRoomNum = 1, myJoinedAt = 0;
 let peer = null, connections = [], hostConn = null, inRoom = false;
-let snap = { state: 'waiting', deadT: 0, birds: [], pipes: [], players: [], survivalTime: 0 };
+let snap = { state: 'waiting', deadT: 0, birds: [], pipes: [], players: [], survivalTime: 0, speed: 170, groundX: 0 };
 let hostState = null;
+const clientVisualBirds = new Map();
+let clientLastNetAt = 0;
+let lastOverlaySig = '';
 
 let activeRafId = null;
 function stopActiveLoop() {
@@ -1611,6 +1647,7 @@ function showScreen(id) {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
   document.getElementById('chatBox').classList.toggle('hidden', !(gameMode === 'online' && id === null));
+  lastOverlaySig = '';
   updateStartOverlay();
 }
 
@@ -1628,6 +1665,11 @@ function updateStartOverlay() {
   const isResults = !document.getElementById('resultsScreen').classList.contains('hidden');
   const isWaiting = (st === 'waiting' && !isResults);
   const isPlaying = (st === 'playing' && !isMenu && !isResults);
+  const myBirdForSig = (snap.birds || [])[myBirdIndex];
+  const cdSig = myBirdForSig && myBirdForSig.skillCds ? myBirdForSig.skillCds.map(v => Math.ceil(v || 0)).join(',') : '';
+  const overlaySig = `${st}|${isHost}|${inRoom}|${isMenu}|${isResults}|${(snap.players || []).length}|${myRoomNum}|${myBirdForSig ? myBirdForSig.level + ':' + myBirdForSig.alive : ''}|${cdSig}`;
+  if (overlaySig === lastOverlaySig) return;
+  lastOverlaySig = overlaySig;
 
   const ui = document.getElementById('ui');
   const badge = document.getElementById('modeBadge');
@@ -1843,6 +1885,7 @@ function handleHostDisconnectedMigration() {
 }
 
 function setupHost() {
+  chatMessages.innerHTML = '';
   hostState = createHostState();
   addHostPlayer(myPeerId, myName, isAdmin ? adminMorphLevel : onlineProfile.level, myJoinedAt, isAdmin, isAdmin && adminGodMode);
   myBirdIndex = 0;
@@ -1901,6 +1944,7 @@ function removeHostPlayer(peerId) {
     hostState.state = 'dead';
     hostState.deadT = 0;
   }
+  if (hostState.players.length === 0) chatMessages.innerHTML = '';
   if (gameMode === 'online') cleanupRoomPresence(myRoomNum, peerId);
   return true;
 }
@@ -2050,20 +2094,25 @@ function executeBirdSkill(b, skillIdx = 0) {
   broadcastSnapshot();
 }
 
+function r1(n) { return Math.round((n || 0) * 10) / 10; }
+
 function hostSnapshot() {
   return {
-    state: hostState.state, deadT: hostState.deadT, survivalTime: hostState.survivalTime,
+    state: hostState.state, deadT: r1(hostState.deadT), survivalTime: r1(hostState.survivalTime),
+    speed: r1(currentSpeed()), groundX: r1(hostState.groundX),
     hostPeerId: myPeerId,
     birds: hostState.birds.map(b => ({
-      peerId: b.peerId, x: b.x, y: b.y, vy: b.vy, rot: b.rot, color: b.color, name: b.name,
+      peerId: b.peerId, x: r1(b.x), y: r1(b.y), vy: Math.round(b.vy || 0), rot: Math.round((b.rot || 0) * 100) / 100,
+      color: b.color, name: b.name,
       level: b.level || 1, isAdmin: !!b.isAdmin, godMode: !!b.godMode, score: b.score, alive: b.alive, shield: b.shield,
-      slowTimer: b.slowTimer, x2Timer: b.x2Timer, ghostTimer: b.ghostTimer,
-      skillCds: b.skillCds || [0,0,0], stunTimer: b.stunTimer || 0, enemySlowTimer: b.enemySlowTimer || 0, invuln: b.invuln, wingPhase: b.wingPhase,
-      flapCycle: b.flapCycle || 0, gustLife: b.gustLife || 0
+      slowTimer: r1(b.slowTimer), x2Timer: r1(b.x2Timer), ghostTimer: r1(b.ghostTimer),
+      skillCds: (b.skillCds || [0,0,0]).map(r1), stunTimer: r1(b.stunTimer), enemySlowTimer: r1(b.enemySlowTimer),
+      invuln: r1(b.invuln), wingPhase: Math.round((b.wingPhase || 0) * 100) / 100,
+      flapCycle: Math.round((b.flapCycle || 0) * 100) / 100, gustLife: r1(b.gustLife)
     })),
     pipes: hostState.pipes.map(p => ({
-      x: p.x, top: p.top, gap: p.gap,
-      pu: p.pu && !p.pu.taken ? { type: p.pu.type, x: p.pu.x, y: p.pu.y } : null
+      x: r1(p.x), top: Math.round(p.top), gap: Math.round(p.gap),
+      pu: p.pu && !p.pu.taken ? { type: p.pu.type, x: r1(p.pu.x), y: Math.round(p.pu.y) } : null
     })),
     players: hostState.players.map(p => ({ peerId: p.peerId, name: p.name, color: p.color, birdIndex: p.birdIndex, level: p.level || 1, isAdmin: !!p.isAdmin, joinedAt: p.joinedAt || 0 }))
   };
@@ -2072,7 +2121,12 @@ function hostSnapshot() {
 function broadcastSnapshot() {
   if (!isHost || gameMode === 'offline') return;
   const msg = { type: 'state', snapshot: hostSnapshot() };
-  for (const c of connections) if (c.open) c.send(msg);
+  for (const c of connections) {
+    if (!c.open) continue;
+    // Tránh nghẽn hàng đợi WebRTC gây giật ở máy khác
+    if (c.dataChannel && c.dataChannel.bufferedAmount > 16384) continue;
+    c.send(msg);
+  }
 }
 
 /* =========================================================
@@ -2131,6 +2185,9 @@ function handleClientDisconnect(conn) {
 
 function handleHostMessage(data) {
   if (data.type === 'joined') {
+    chatMessages.innerHTML = '';
+    clientVisualBirds.clear();
+    clientLastNetAt = performance.now();
     myBirdIndex = data.birdIndex;
     snap = data.snapshot;
     showScreen(null);
@@ -2140,8 +2197,11 @@ function handleHostMessage(data) {
     leaveRoom();
   } else if (data.type === 'state') {
     snap = data.snapshot;
+    clientLastNetAt = performance.now();
     const meIdx = (snap.players || []).findIndex(p => p.peerId === myPeerId);
     if (meIdx >= 0) myBirdIndex = meIdx;
+    const activeIds = new Set((snap.birds || []).map(b => b.peerId));
+    for (const k of clientVisualBirds.keys()) if (!activeIds.has(k)) clientVisualBirds.delete(k);
   } else if (data.type === 'chat') {
     appendChat(data.name, data.color, data.text, !!data.isAdmin);
   }
@@ -2469,6 +2529,41 @@ function startClientLoop() {
     if (isHost || !inRoom) return;
     const dt = Math.min((now - lastFrame) / 1000, 0.033); lastFrame = now;
     updateVisualFx(dt);
+
+    // Nội suy mượt 60fps trên máy Client (ống, mặt đất, vị trí & nhịp đập cánh của mọi con chim)
+    const elapsedNet = Math.min(0.075, (now - clientLastNetAt) / 1000);
+    if (snap.state === 'playing') {
+      const spd = snap.speed || 170;
+      if (snap.pipes) {
+        for (const p of snap.pipes) {
+          p.x -= spd * dt;
+          if (p.pu) p.pu.x = p.x + PIPE_W / 2;
+        }
+      }
+      snap.groundX = ((snap.groundX || 0) + spd * dt) % 40;
+    }
+    if (snap.birds) {
+      const lerpFactor = Math.min(1, dt * 20);
+      for (const b of snap.birds) {
+        const predY = (snap.state === 'playing' && b.alive) ? b.y + (b.vy || 0) * elapsedNet * 0.38 : b.y;
+        let vis = clientVisualBirds.get(b.peerId);
+        if (!vis) {
+          vis = { x: b.x, y: b.y, rot: b.rot || 0, flapCycle: b.flapCycle || 0 };
+          clientVisualBirds.set(b.peerId, vis);
+        } else {
+          vis.x += (b.x - vis.x) * lerpFactor;
+          vis.y += (predY - vis.y) * lerpFactor;
+          vis.rot += ((b.rot || 0) - vis.rot) * lerpFactor;
+          if (vis.flapCycle > 0) {
+            vis.flapCycle += dt * 2.75;
+            if (vis.flapCycle >= 1) vis.flapCycle = 0;
+          } else if (b.flapCycle > 0 && b.flapCycle < 0.45) {
+            vis.flapCycle = b.flapCycle;
+          }
+        }
+      }
+    }
+
     const resultsHidden = document.getElementById('resultsScreen').classList.contains('hidden');
     if (snap.state === 'dead' && snap.deadT > 0.5 && resultsHidden) showResults();
     else if ((snap.state === 'playing' || snap.state === 'waiting') && !resultsHidden) showScreen(null);
@@ -2513,7 +2608,7 @@ function drawCover(img) {
 }
 function drawPipe(x, y, w, h, isTop) {
   const capH = 24, capW = w + 10, [c1, c2, c3] = theme.pipe;
-  if (theme.neon) { ctx.save(); ctx.shadowColor = c2; ctx.shadowBlur = 18; }
+  if (theme.neon) { ctx.save(); ctx.shadowColor = c2; ctx.shadowBlur = 0; }
   const g = ctx.createLinearGradient(x, 0, x + w, 0);
   g.addColorStop(0, c1); g.addColorStop(0.4, c2); g.addColorStop(1, c3);
   ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
@@ -2541,23 +2636,23 @@ function drawPowerup(pu, t) {
   const pulse = 1 + Math.sin(t * 4) * 0.15;
   ctx.save(); ctx.translate(pu.x, pu.y); ctx.scale(pulse, pulse);
   if (pu.type === 'coin') {
-    ctx.shadowColor = '#ffd700'; ctx.shadowBlur = 20; ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = '#ffd700'; ctx.shadowBlur = 0; ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0; ctx.strokeStyle = '#b8860b'; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = '#b8860b'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, 1);
   } else if (pu.type === 'ghost') {
-    ctx.shadowColor = '#e0f7fa'; ctx.shadowBlur = 20; ctx.fillStyle = '#e0f7fa';
+    ctx.shadowColor = '#e0f7fa'; ctx.shadowBlur = 0; ctx.fillStyle = '#e0f7fa';
     ctx.beginPath(); ctx.arc(0, 2, 14, Math.PI, 0); ctx.lineTo(14, 14); ctx.lineTo(9, 10); ctx.lineTo(4, 14); ctx.lineTo(0, 10); ctx.lineTo(-4, 14); ctx.lineTo(-9, 10); ctx.lineTo(-14, 14); ctx.closePath(); ctx.fill();
     ctx.shadowBlur = 0; ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-5, 0, 3, 0, Math.PI * 2); ctx.arc(5, 0, 3, 0, Math.PI * 2); ctx.fill();
   } else if (pu.type === 'shield') {
-    ctx.shadowColor = '#00e0ff'; ctx.shadowBlur = 20; ctx.fillStyle = '#00e0ff'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = '#00e0ff'; ctx.shadowBlur = 0; ctx.fillStyle = '#00e0ff'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0; ctx.strokeStyle = '#b0f5ff'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🛡', 0, 1);
   } else if (pu.type === 'x2') {
-    ctx.shadowColor = '#ffcc00'; ctx.shadowBlur = 20; ctx.fillStyle = '#ffcc00'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = '#ffcc00'; ctx.shadowBlur = 0; ctx.fillStyle = '#ffcc00'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0; ctx.strokeStyle = '#fff0a0'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('x2', 0, 1);
   } else if (pu.type === 'slow') {
-    ctx.shadowColor = '#a060ff'; ctx.shadowBlur = 20; ctx.fillStyle = '#a060ff'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = '#a060ff'; ctx.shadowBlur = 0; ctx.fillStyle = '#a060ff'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0; ctx.strokeStyle = '#d4b0ff'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⏱', 0, 1);
   }
@@ -2638,18 +2733,20 @@ function drawWingLayer(wl, sz, flapCycle, t, phase) {
 
 function drawBird(b, isMe, t) {
   const lv = b.level || 1, evo = getEvolution(lv), rig = getRiggedSprite(evo);
+  const vis = (!isHost && clientVisualBirds.get(b.peerId)) || b;
+  const bx = vis.x, by = vis.y, brot = vis.rot || 0, flapCycle = vis.flapCycle || 0;
   const isGhost = b.ghostTimer > 0, alpha = isGhost ? 0.5 : 1;
   const flash = b.invuln > 0 && Math.floor(b.invuln * 12) % 2 === 0;
-  const radius = b.r || 12, sz = evo.size, phase = b.wingPhase || 0, flapCycle = b.flapCycle || 0;
+  const radius = b.r || 12, sz = evo.size, phase = b.wingPhase || 0;
 
-  ctx.save(); ctx.translate(b.x, b.y);
+  ctx.save(); ctx.translate(bx, by);
   if (b.alive) drawAuraStyle3Back(evo, t + phase);
   if ((b.gustLife || 0) > 0.05) {
     ctx.save(); ctx.globalAlpha = b.gustLife * 0.58; ctx.strokeStyle = evo.tier > 0 ? evo.color : '#ffffff'; ctx.lineWidth = 1.8;
     const drop = (1 - b.gustLife) * 14;
     ctx.beginPath(); ctx.arc(-4, 10 + drop, 11 + (1 - b.gustLife) * 7, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); ctx.restore();
   }
-  ctx.rotate((b.rot || 0) * 0.38);
+  ctx.rotate(brot * 0.38);
   ctx.globalAlpha = alpha * (flash ? 0.35 : 1) * (b.alive ? 1 : 0.65);
 
   if (isGhost && b.alive) {
@@ -2662,7 +2759,7 @@ function drawBird(b, isMe, t) {
   }
   if (rig) {
     ctx.save();
-    if (evo.tier > 0) { ctx.shadowColor = evo.color; ctx.shadowBlur = (4 + evo.tier * 2.2) * GLOW_POWER; }
+    // Tối ưu FPS: Hào quang Kiểu 3 150% đã tạo phát sáng mượt mà, bỏ shadowBlur nặng GPU
     if (rig.tailLayer) {
       const tl = rig.tailLayer, tc = tl.cfg;
       const flapKick = flapCycle > 0 ? Math.sin(flapCycle * Math.PI * 2) * tc.amp * 0.75 : 0;
@@ -2678,21 +2775,21 @@ function drawBird(b, isMe, t) {
   ctx.restore();
 
   if (b.shield) {
-    ctx.save(); ctx.strokeStyle = '#00e0ff'; ctx.shadowColor = '#00e0ff'; ctx.shadowBlur = 15; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(b.x, b.y, radius + 14, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.strokeStyle = '#00e0ff'; ctx.shadowColor = '#00e0ff'; ctx.shadowBlur = 0; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(bx, by, radius + 14, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   }
   if ((b.stunTimer || 0) > 0 && b.alive) {
     ctx.save();
     ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
     ctx.fillStyle = '#fde047'; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3;
     const stTxt = `💫 CHOÁNG ${b.stunTimer.toFixed(1)}s`;
-    ctx.strokeText(stTxt, b.x, b.y - 26); ctx.fillText(stTxt, b.x, b.y - 26);
+    ctx.strokeText(stTxt, bx, by - 26); ctx.fillText(stTxt, bx, by - 26);
     ctx.restore();
   } else if ((b.enemySlowTimer || 0) > 0 && b.alive) {
     ctx.save();
     ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
     ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3;
-    ctx.strokeText('🐌 BỊ CHẬM', b.x, b.y - 24); ctx.fillText('🐌 BỊ CHẬM', b.x, b.y - 24);
+    ctx.strokeText('🐌 BỊ CHẬM', bx, by - 24); ctx.fillText('🐌 BỊ CHẬM', bx, by - 24);
     ctx.restore();
   }
 }
@@ -2707,13 +2804,13 @@ function render() {
   }
   ctx.fillStyle = cachedSkyGrad; ctx.fillRect(0, 0, W, H);
   if (bgImage) { drawCover(bgImage); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(0, 0, W, H); }
-  else { if (theme.stars) drawStars(t); drawClouds(hostState ? hostState.groundX : 0); }
+  else { if (theme.stars) drawStars(t); drawClouds(hostState ? hostState.groundX : (snap.groundX || 0)); }
 
   const pipes = snap.pipes || [];
   for (const p of pipes) { drawPipe(p.x, 0, PIPE_W, p.top, true); drawPipe(p.x, p.top + p.gap, PIPE_W, H - GROUND - (p.top + p.gap), false); }
   for (const p of pipes) if (p.pu) drawPowerup(p.pu, t);
 
-  const gx = hostState ? hostState.groundX : 0;
+  const gx = hostState ? hostState.groundX : (snap.groundX || 0);
   ctx.fillStyle = theme.ground; ctx.fillRect(0, H - GROUND, W, GROUND);
   ctx.fillStyle = theme.groundDark; for (let x = -gx; x < W; x += 40) ctx.fillRect(x, H - GROUND, 20, 8);
   ctx.fillStyle = theme.groundLine; ctx.fillRect(0, H - GROUND, W, 3);
@@ -2781,6 +2878,9 @@ function doFlap() {
     }
   } else if (hostConn && hostConn.open) {
     hostConn.send({ type: 'flap' });
+    const visMe = clientVisualBirds.get(myPeerId);
+    if (visMe) visMe.flapCycle = 0.001;
+    beep(600, .08, 'square', .07);
   }
 }
 function doSkill(skillIdx = 0) {
@@ -2868,7 +2968,9 @@ function leaveRoom(returnToLobby = true) {
   const oldPeer = peer;
   peer = null; isHost = false; inRoom = false; connections = []; hostConn = null; hostState = null; myBirdIndex = 0;
   particles = []; skillWaves = [];
-  snap = { state: 'waiting', deadT: 0, birds: [], pipes: [], players: [], survivalTime: 0 };
+  clientVisualBirds.clear();
+  chatMessages.innerHTML = '';
+  snap = { state: 'waiting', deadT: 0, birds: [], pipes: [], players: [], survivalTime: 0, speed: 170, groundX: 0 };
 
   if (wasOnline && oldPeerId) cleanupRoomPresence(oldRoom, oldPeerId);
   if (oldPeer) setTimeout(() => { try { oldPeer.destroy(); } catch (e) {} }, 60);
