@@ -145,6 +145,14 @@
   .evoRow.current{background:linear-gradient(90deg,rgba(247,213,29,.22),rgba(78,192,202,.18));border-color:#f7d51d}
   .evoLv{font-weight:800;color:#ffe066;min-width:44px}
   #toastMsg{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:400;background:rgba(15,23,42,.95);color:#fde047;border:1px solid #facc15;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:none}
+  #serverAnnounceBanner{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:450;width:min(92vw,520px);background:linear-gradient(90deg,#991b1b,#d97706,#991b1b);border:2px solid #fde047;color:#fff;padding:9px 16px;border-radius:12px;font-size:13px;font-weight:800;text-align:center;box-shadow:0 0 24px rgba(250,204,21,.75);pointer-events:none;animation:admPulse 1.2s infinite alternate}
+  @keyframes admPulse{0%{box-shadow:0 0 14px rgba(250,204,21,.55)}100%{box-shadow:0 0 28px rgba(254,240,138,.95)}}
+  .admTag{display:inline-block;background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;font-size:10px;font-weight:900;padding:1px 5px;border-radius:4px;margin-right:4px;border:1px solid #fde047;vertical-align:middle}
+  .admChatText{color:#fde047;font-weight:800;text-shadow:0 0 8px rgba(245,158,11,.55)}
+  #adminFabBtn{position:fixed;top:52px;left:12px;z-index:130;padding:7px 12px;border-radius:999px;border:2px solid #fde047;background:linear-gradient(135deg,#dc2626,#d97706);color:#fff;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(245,158,11,.65)}
+  .morphGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:7px;margin-top:8px}
+  .morphBtn{padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s}
+  .morphBtn:hover,.morphBtn.active{border-color:#fde047;background:rgba(245,158,11,.28)}
 </style>
 </head>
 <body>
@@ -166,6 +174,8 @@
 <div id="gameWrap"><canvas id="c" width="400" height="600"></canvas></div>
 <div id="modeBadge" class="hidden">🦆 Vịt Bay</div>
 <div id="toastMsg" class="hidden"></div>
+<div id="serverAnnounceBanner" class="hidden"></div>
+<button id="adminFabBtn" class="hidden">👑 Quyền ADM</button>
 
 <div id="ui">
   <button id="lbBtn" title="Bảng xếp hạng Top 10">🏆</button>
@@ -241,7 +251,7 @@
       <button id="tabRegisterMode" class="authTab">Tạo tài khoản</button>
     </div>
     <input type="text" id="authNameInput" class="hidden" maxlength="16" placeholder="Tên nhân vật trong game...">
-    <input type="email" id="authEmailInput" placeholder="Email của bạn...">
+    <input type="text" id="authEmailInput" placeholder="Email hoặc tài khoản (vd: admin)...">
     <input type="password" id="authPassInput" placeholder="Mật khẩu (tối thiểu 6 ký tự)...">
     <button id="authSubmitBtn" class="btn btn-primary" style="width:100%">🔑 Đăng nhập tài khoản</button>
 
@@ -343,6 +353,20 @@
   </div>
 </div>
 
+<div id="adminPanel" class="modalPanel">
+  <div class="modalBox">
+    <h2>👑 Bảng Điều Khiển ADMIN</h2>
+    <p class="modalSub">Bất tử, xuyên cột & biến hình tùy ý toàn bộ 11 sinh vật bay</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px">
+      <button id="btnToggleGodMode" class="miniBtn gold">🛡️ Bất Tử & Xuyên Cột: BẬT</button>
+      <button id="btnAdminBroadcast" class="miniBtn red">📢 Phát Thông Báo Toàn SV</button>
+    </div>
+    <div style="font-size:12px;font-weight:800;color:#fde047">🦋 Chọn Hình Dạng Nhân Vật Ngay Lập Tức:</div>
+    <div id="adminMorphGrid" class="morphGrid"></div>
+    <button class="closeBtn" id="adminCloseBtn">Đóng</button>
+  </div>
+</div>
+
 <div id="friendsPanel" class="modalPanel">
   <div class="modalBox">
     <h2>👥 Danh Sách Bạn Bè</h2>
@@ -393,6 +417,13 @@ try {
   fbApp = initializeApp(FIREBASE_CONFIG);
   fbDb = getDatabase(fbApp);
   fbAuth = getAuth(fbApp);
+  onValue(ref(fbDb, 'serverAnnounce'), snapAnn => {
+    const v = snapAnn.val();
+    if (v && v.text && Number(v.ts) > lastAnnounceTs) {
+      lastAnnounceTs = Number(v.ts);
+      showServerAnnouncement(v.text);
+    }
+  }, () => {});
 } catch (e) {
   console.warn('Lỗi cấu hình Firebase:', e);
 }
@@ -604,9 +635,91 @@ function getRiggedSprite(evo) {
    HỒ SƠ ONLINE (SYNC FIREBASE) vs OFFLINE (EXP x30) + BẠN BÈ
    ========================================================= */
 let currentUser = null;
+let isAdmin = false;
+let adminGodMode = true;
+let adminMorphLevel = 50; // Mặc định Rồng Vàng Lv.50, Admin đổi tùy ý 1..50
 let profileViewMode = 'online';
 let authFormMode = 'login'; // 'login' | 'register'
 let pendingOpenOnlineLobby = false;
+let announceTimer = null;
+let lastAnnounceTs = Date.now() - 3000;
+
+function showServerAnnouncement(text) {
+  const el = document.getElementById('serverAnnounceBanner');
+  el.textContent = text;
+  el.classList.remove('hidden');
+  beep(880, .1, 'triangle', .1);
+  setTimeout(() => beep(1174, .16, 'triangle', .1), 110);
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => el.classList.add('hidden'), 5200);
+}
+
+function broadcastAdminLoginAnnouncement(customMsg = null) {
+  const msg = customMsg || `🚨 [THÔNG BÁO TOÀN SERVER] 👑 [ADM] ${onlineProfile.name || 'ADMIN'} vừa đăng nhập vào Vịt Bay Online!`;
+  showServerAnnouncement(msg);
+  if (fbDb) {
+    set(ref(fbDb, 'serverAnnounce'), { text: msg, ts: Date.now() }).catch(() => {});
+    push(ref(fbDb, 'worldChat'), {
+      name: onlineProfile.name || 'ADMIN',
+      level: adminMorphLevel,
+      isAdmin: true,
+      text: customMsg ? customMsg : '👑 ADMIN đã đăng nhập vào máy chủ! Chúc mọi người chơi vui vẻ!',
+      roomNum: inRoom ? myRoomNum : null,
+      ts: Date.now()
+    }).catch(() => {});
+  }
+}
+
+function updateAdminUI() {
+  document.getElementById('adminFabBtn').classList.toggle('hidden', !isAdmin);
+  const godBtn = document.getElementById('btnToggleGodMode');
+  if (godBtn) {
+    godBtn.textContent = adminGodMode ? '🛡️ Bất Tử & Xuyên Cột: BẬT' : '🛡️ Bất Tử & Xuyên Cột: TẮT';
+    godBtn.classList.toggle('gold', adminGodMode);
+  }
+}
+
+function renderAdminMorphGrid() {
+  const grid = document.getElementById('adminMorphGrid');
+  if (!grid) return;
+  grid.innerHTML = EVOLUTIONS.map(ev => {
+    const active = getEvolution(adminMorphLevel).id === ev.id;
+    return `<button class="morphBtn ${active ? 'active' : ''}" data-morph-lv="${ev.minLv}">
+      <span style="font-size:20px">${ev.icon}</span>
+      <span>${ev.name.split(' ').slice(0, 2).join(' ')}</span>
+      <span style="font-size:10px;color:#fde047">Lv.${ev.minLv}</span>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('[data-morph-lv]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lv = parseInt(btn.dataset.morphLv, 10);
+      adminMorphLevel = lv;
+      onlineProfile.level = lv;
+      offlineProfile.level = lv;
+      applyAdminLiveState();
+      renderAdminMorphGrid();
+      renderProfileCard();
+      renderLobbyHeader();
+      showToast(`👑 Đã biến hình thành ${getEvolution(lv).icon} ${getEvolution(lv).name}!`);
+    });
+  });
+}
+
+function applyAdminLiveState() {
+  if (!isAdmin) return;
+  if (isHost && hostState && hostState.birds[myBirdIndex]) {
+    hostState.birds[myBirdIndex].level = adminMorphLevel;
+    hostState.birds[myBirdIndex].isAdmin = true;
+    hostState.birds[myBirdIndex].godMode = adminGodMode;
+    if (hostState.players[myBirdIndex]) {
+      hostState.players[myBirdIndex].level = adminMorphLevel;
+      hostState.players[myBirdIndex].isAdmin = true;
+    }
+    broadcastSnapshot();
+  } else if (!isHost && hostConn && hostConn.open) {
+    hostConn.send({ type: 'adminState', level: adminMorphLevel, godMode: adminGodMode, isAdmin: true });
+  }
+}
 
 const onlineProfile = {
   uid: null,
@@ -832,6 +945,39 @@ document.getElementById('authSubmitBtn').addEventListener('click', async () => {
   const dispName = document.getElementById('authNameInput').value.trim();
   const st = document.getElementById('authFormStatus');
 
+  // Tài khoản ADMIN đặc biệt: admin (hoặc admin@vitbay.vn) / 123456
+  if ((email.toLowerCase() === 'admin' || email.toLowerCase() === 'admin@vitbay.vn') && pass === '123456') {
+    st.textContent = '👑 Đang kích hoạt quyền ADMIN...';
+    isAdmin = true;
+    adminGodMode = true;
+    adminMorphLevel = 50;
+    onlineProfile.name = 'ADMIN';
+    onlineProfile.level = 50;
+    offlineProfile.level = 50;
+    // Thử xác thực phiên Firebase cho admin@vitbay.vn để ghi được lên Firebase Rules (auth != null)
+    if (fbAuth) {
+      try {
+        await signInWithEmailAndPassword(fbAuth, 'admin@vitbay.vn', '123456');
+      } catch (e1) {
+        try {
+          const cred = await createUserWithEmailAndPassword(fbAuth, 'admin@vitbay.vn', '123456');
+          await updateProfile(cred.user, { displayName: 'ADMIN' });
+        } catch (e2) {
+          // Vẫn cho vào Sảnh với phiên Admin nội bộ nếu Firebase Email/Password chưa bật
+          currentUser = { uid: 'admin_local_uid', displayName: 'ADMIN', isAdminLocal: true };
+        }
+      }
+    } else {
+      currentUser = { uid: 'admin_local_uid', displayName: 'ADMIN', isAdminLocal: true };
+    }
+    updateAdminUI();
+    renderProfileCard();
+    renderLobbyHeader();
+    openOnlineLobby();
+    broadcastAdminLoginAnnouncement();
+    return;
+  }
+
   if (!email || pass.length < 6) {
     st.textContent = '⚠️ Vui lòng nhập Email hợp lệ và mật khẩu từ 6 ký tự trở lên.';
     return;
@@ -894,7 +1040,11 @@ if (fbAuth) {
 }
 
 document.getElementById('lobbyLogoutBtn').addEventListener('click', async () => {
+  isAdmin = false;
+  currentUser = null;
+  updateAdminUI();
   if (fbAuth) { try { await signOut(fbAuth); } catch (e) {} }
+  renderProfileCard();
   showScreen('mainMenuScreen');
 });
 
@@ -1009,8 +1159,11 @@ function renderWorldChat(msgs) {
     const addBtn = (m.name && m.name !== onlineProfile.name)
       ? `<button class="wcAddFriendBtn" data-wc-friend="${escapeHtml(m.name)}" data-wc-lv="${m.level || 1}">+Bạn</button>`
       : '';
+    const admBadge = m.isAdmin ? '<span class="admTag">ADM</span>' : '';
+    const nameCol = m.isAdmin ? '#f87171' : '#7dd3fc';
+    const msgSpan = m.isAdmin ? `<span class="admChatText">${escapeHtml(m.text || '')}</span>` : escapeHtml(m.text || '');
     return `<div class="wcLine">
-      <b style="color:#7dd3fc">${evo.icon}[Lv.${m.level || 1}] ${escapeHtml(m.name || '?')}</b>${addBtn}: ${escapeHtml(m.text || '')}${inviteBtn}
+      ${admBadge}<b style="color:${nameCol}">${evo.icon}[Lv.${m.level || 1}] ${escapeHtml(m.name || '?')}</b>${addBtn}: ${msgSpan}${inviteBtn}
     </div>`;
   }).join('');
   box.scrollTop = box.scrollHeight;
@@ -1031,7 +1184,8 @@ function sendWorldChatMessage(text, roomNum = null) {
   if (!text.trim() || !fbDb) return;
   push(ref(fbDb, 'worldChat'), {
     name: onlineProfile.name || 'Người chơi',
-    level: onlineProfile.level,
+    level: isAdmin ? adminMorphLevel : onlineProfile.level,
+    isAdmin: !!isAdmin,
     text: text.trim().slice(0, 80),
     roomNum: roomNum || null,
     ts: Date.now()
@@ -1461,7 +1615,7 @@ function connectAsClient(roomNum) {
     const conn = p.connect(hostId, { reliable: false });
     hostConn = conn;
     conn.on('open', () => {
-      conn.send({ type: 'join', name: myName, level: onlineProfile.level, joinedAt: myJoinedAt });
+      conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
       inRoom = true;
       registerRoomPresence(roomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
     });
@@ -1523,7 +1677,7 @@ function handleHostDisconnectedMigration() {
 
 function setupHost() {
   hostState = createHostState();
-  addHostPlayer(myPeerId, myName, onlineProfile.level, myJoinedAt);
+  addHostPlayer(myPeerId, myName, isAdmin ? adminMorphLevel : onlineProfile.level, myJoinedAt, isAdmin, isAdmin && adminGodMode);
   myBirdIndex = 0;
   registerRoomPresence(myRoomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
 
@@ -1549,7 +1703,7 @@ document.getElementById('startOfflineBtn').addEventListener('click', () => {
 
   isHost = true; myPeerId = 'local'; inRoom = true;
   hostState = createHostState();
-  addHostPlayer('local', myName, offlineProfile.level, Date.now());
+  addHostPlayer('local', myName, isAdmin ? adminMorphLevel : offlineProfile.level, Date.now(), isAdmin, isAdmin && adminGodMode);
   myBirdIndex = 0;
 
   showScreen(null);
@@ -1584,7 +1738,7 @@ function removeHostPlayer(peerId) {
   return true;
 }
 
-function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now()) {
+function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = false, godMode = false) {
   removeHostPlayer(peerId);
   const openPeers = new Set(connections.filter(c => c.open).map(c => c.peer));
   openPeers.add(myPeerId);
@@ -1599,13 +1753,13 @@ function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now()) {
   const safeLv = Math.min(MAX_LEVEL, Math.max(1, Number(level) || 1));
   const bird = {
     peerId, x: 80 + birdIndex * 22, y: H / 2, vy: 0, rot: 0, r: 12,
-    color, name, level: safeLv, alive: true, score: 0, shield: false,
+    color, name, level: safeLv, isAdmin: !!isAdm, godMode: !!godMode, alive: true, score: 0, shield: false,
     slowTimer: 0, x2Timer: 0, ghostTimer: 0, skillCd: 0,
     invuln: hostState.state === 'playing' ? 2 : 0,
     wingPhase: Math.random() * Math.PI * 2, flapCycle: 0, gustLife: 0
   };
   hostState.birds.push(bird);
-  hostState.players.push({ peerId, name, color, birdIndex, level: safeLv, joinedAt });
+  hostState.players.push({ peerId, name, color, birdIndex, level: safeLv, isAdmin: !!isAdm, joinedAt });
   return { birdIndex, color };
 }
 
@@ -1672,7 +1826,7 @@ function hostSnapshot() {
     hostPeerId: myPeerId,
     birds: hostState.birds.map(b => ({
       peerId: b.peerId, x: b.x, y: b.y, vy: b.vy, rot: b.rot, color: b.color, name: b.name,
-      level: b.level || 1, score: b.score, alive: b.alive, shield: b.shield,
+      level: b.level || 1, isAdmin: !!b.isAdmin, godMode: !!b.godMode, score: b.score, alive: b.alive, shield: b.shield,
       slowTimer: b.slowTimer, x2Timer: b.x2Timer, ghostTimer: b.ghostTimer,
       skillCd: b.skillCd || 0, invuln: b.invuln, wingPhase: b.wingPhase,
       flapCycle: b.flapCycle || 0, gustLife: b.gustLife || 0
@@ -1681,7 +1835,7 @@ function hostSnapshot() {
       x: p.x, top: p.top, gap: p.gap,
       pu: p.pu && !p.pu.taken ? { type: p.pu.type, x: p.pu.x, y: p.pu.y } : null
     })),
-    players: hostState.players.map(p => ({ peerId: p.peerId, name: p.name, color: p.color, birdIndex: p.birdIndex, level: p.level || 1, joinedAt: p.joinedAt || 0 }))
+    players: hostState.players.map(p => ({ peerId: p.peerId, name: p.name, color: p.color, birdIndex: p.birdIndex, level: p.level || 1, isAdmin: !!p.isAdmin, joinedAt: p.joinedAt || 0 }))
   };
 }
 
@@ -1696,7 +1850,7 @@ function broadcastSnapshot() {
    ========================================================= */
 function handleClientData(conn, data) {
   if (data.type === 'join') {
-    const result = addHostPlayer(conn.peer, data.name, data.level, data.joinedAt || Date.now());
+    const result = addHostPlayer(conn.peer, data.name, data.level, data.joinedAt || Date.now(), !!data.isAdmin, !!data.godMode);
     if (!result) { conn.send({ type: 'error', msg: 'Phòng đã đầy (5/5)!' }); return; }
     conn.send({ type: 'joined', birdIndex: result.birdIndex, color: result.color, snapshot: hostSnapshot() });
     broadcastSnapshot();
@@ -1723,9 +1877,19 @@ function handleClientData(conn, data) {
   } else if (data.type === 'skill') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
     if (player) executeBirdSkill(hostState.birds[player.birdIndex]);
+  } else if (data.type === 'adminState') {
+    const player = hostState.players.find(p => p.peerId === conn.peer);
+    if (player) {
+      const lv = Math.min(MAX_LEVEL, Math.max(1, Number(data.level) || 1));
+      player.level = lv;
+      player.isAdmin = !!data.isAdmin;
+      const b = hostState.birds[player.birdIndex];
+      if (b) { b.level = lv; b.isAdmin = !!data.isAdmin; b.godMode = !!data.godMode; }
+      broadcastSnapshot();
+    }
   } else if (data.type === 'chat') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
-    if (player) relayChat(player.name, player.color, String(data.text || '').slice(0, 60));
+    if (player) relayChat(player.name, player.color, String(data.text || '').slice(0, 60), !!(data.isAdmin || player.isAdmin));
   }
 }
 
@@ -1749,7 +1913,7 @@ function handleHostMessage(data) {
     const meIdx = (snap.players || []).findIndex(p => p.peerId === myPeerId);
     if (meIdx >= 0) myBirdIndex = meIdx;
   } else if (data.type === 'chat') {
-    appendChat(data.name, data.color, data.text);
+    appendChat(data.name, data.color, data.text, !!data.isAdmin);
   }
 }
 
@@ -2007,14 +2171,17 @@ function hostUpdate(dt) {
       if (!p.passedBy[i] && p.x + PIPE_W < b.x) { p.passedBy[i] = true; b.score += (b.x2Timer > 0 ? 2 : 1); beep(880, .05, 'sine', .05); }
     }
     if (b.y - b.r < 0 || b.y + b.r > H - GROUND) {
-      if (b.invuln > 0) {}
+      if (b.godMode) {
+        b.y = Math.max(b.r + 2, Math.min(b.y, H - GROUND - b.r - 2));
+        if (b.y + b.r >= H - GROUND - 2) b.vy = -260;
+      } else if (b.invuln > 0) {}
       else if (b.shield) { b.shield = false; b.invuln = 0.8; b.y = Math.max(b.r + 1, Math.min(b.y, H - GROUND - b.r - 1)); }
       else { b.alive = false; b.vy = -220; spawnParticles(b.x, b.y, b.color, 12); continue; }
     }
     for (const p of hostState.pipes) {
       if (b.x + b.r > p.x && b.x - b.r < p.x + PIPE_W) {
         if (b.y - b.r < p.top || b.y + b.r > p.top + p.gap) {
-          if (b.invuln > 0 || b.ghostTimer > 0) continue;
+          if (b.godMode || b.invuln > 0 || b.ghostTimer > 0) continue;
           if (b.shield) { b.shield = false; b.invuln = 0.8; continue; }
           b.alive = false; b.vy = -220; spawnParticles(b.x, b.y, b.color, 12); break;
         }
@@ -2322,7 +2489,8 @@ function render() {
     ctx.globalAlpha = p.alive ? 1 : 0.45;
     ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(18, y - 4, 6, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = theme.text; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = 3;
-    const txt = `${hostMark}${evo.icon}[Lv.${p.level}] ${(p.name || '?')}  ${p.score}`;
+    const admMark = p.isAdmin ? '[ADM] ' : '';
+    const txt = `${admMark}${hostMark}${evo.icon}[Lv.${p.level}] ${(p.name || '?')}  ${p.score}`;
     ctx.strokeText(txt, 30, y); ctx.fillText(txt, 30, y);
 
     if (isMe && birds[p.birdIndex]) {
@@ -2371,24 +2539,26 @@ c.addEventListener('touchstart', e => { e.preventDefault(); doFlap(); }, { passi
 
 const chatMessages = document.getElementById('chatMessages');
 const chatInput = document.getElementById('chatInput');
-function appendChat(name, color, text) {
+function appendChat(name, color, text, fromAdmin = false) {
   const div = document.createElement('div'); div.className = 'chatLine';
-  div.innerHTML = `<span class="who" style="color:${color}">${escapeHtml(name)}:</span>${escapeHtml(text)}`;
+  const admPrefix = fromAdmin ? '<span class="admTag">ADM</span>' : '';
+  const bodyHtml = fromAdmin ? `<span class="admChatText">${escapeHtml(text)}</span>` : escapeHtml(text);
+  div.innerHTML = `${admPrefix}<span class="who" style="color:${fromAdmin ? '#f87171' : color}">${escapeHtml(name)}:</span>${bodyHtml}`;
   chatMessages.appendChild(div); chatMessages.scrollTop = chatMessages.scrollHeight;
   if (chatMessages.children.length > 30) chatMessages.removeChild(chatMessages.firstChild);
 }
-function relayChat(name, color, text) {
-  appendChat(name, color, text);
-  const msg = { type: 'chat', name, color, text };
+function relayChat(name, color, text, fromAdmin = false) {
+  appendChat(name, color, text, fromAdmin);
+  const msg = { type: 'chat', name, color, text, isAdmin: fromAdmin };
   for (const c of connections) if (c.open) c.send(msg);
 }
 function sendChat() {
   const text = chatInput.value.trim(); if (!text) return;
   initAudio(); chatInput.value = '';
   const myColor = hostState && hostState.players.find(p => p.peerId === myPeerId)?.color || '#fff';
-  if (gameMode === 'offline') appendChat(myName, myColor, text);
-  else if (isHost) relayChat(myName, myColor, text);
-  else if (hostConn && hostConn.open) hostConn.send({ type: 'chat', text });
+  if (gameMode === 'offline') appendChat(myName, myColor, text, isAdmin);
+  else if (isHost) relayChat(myName, myColor, text, isAdmin);
+  else if (hostConn && hostConn.open) hostConn.send({ type: 'chat', text, isAdmin });
 }
 document.getElementById('chatSendBtn').addEventListener('click', sendChat);
 chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
@@ -2450,7 +2620,26 @@ window.addEventListener('beforeunload', () => {
 document.getElementById('leaveRoomBtn').addEventListener('click', () => leaveRoom(true));
 document.getElementById('leaveBtn2').addEventListener('click', () => leaveRoom(true));
 
+document.getElementById('adminFabBtn').addEventListener('click', () => {
+  renderAdminMorphGrid();
+  updateAdminUI();
+  document.getElementById('adminPanel').classList.add('show');
+});
+document.getElementById('adminCloseBtn').addEventListener('click', () => {
+  document.getElementById('adminPanel').classList.remove('show');
+});
+document.getElementById('btnToggleGodMode').addEventListener('click', () => {
+  adminGodMode = !adminGodMode;
+  updateAdminUI();
+  applyAdminLiveState();
+  showToast(adminGodMode ? '🛡️ Đã BẬT Bất Tử & Xuyên Cột!' : '⚠️ Đã TẮT Bất Tử & Xuyên Cột');
+});
+document.getElementById('btnAdminBroadcast').addEventListener('click', () => {
+  broadcastAdminLoginAnnouncement(`🚨 [THÔNG BÁO TOÀN SERVER] 👑 [ADM] ${onlineProfile.name || 'ADMIN'} đang có mặt! Mời mọi người cùng bay!`);
+});
+
 renderProfileCard();
+updateAdminUI();
 showScreen('mainMenuScreen');
 startMenuLoop();
 </script>
