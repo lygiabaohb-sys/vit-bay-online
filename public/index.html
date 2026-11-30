@@ -55,8 +55,8 @@
   #profileRateNote{font-size:10.5px;color:#fde68a;margin-top:4px;line-height:1.35}
 
   /* ONLINE LOBBY (5 Illustrated Rooms + Dynamic Rooms P6-P50 + World Chat + Friends) */
-  .lobbyWrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:12px}
-  .lobbyHeader{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 14px}
+  .lobbyWrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:7px}
+  .lobbyHeader{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 12px}
   .lobbyUser{display:flex;align-items:center;gap:10px}
   .lobbyUserAvatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #facc15;overflow:hidden}
   .lobbyHeaderBtns{display:flex;flex-wrap:wrap;gap:6px}
@@ -66,16 +66,16 @@
   .miniBtn.red{background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.5);color:#fca5a5}
 
   .lobbySectionTitle{font-size:12.5px;font-weight:800;color:#fde047;letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .roomCardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:9px}
-  .roomCard{border-radius:13px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;position:relative;border:1.5px solid rgba(255,255,255,.2);transition:transform .15s,border-color .15s,box-shadow .15s;overflow:hidden}
-  .roomCard:hover:not(.full){transform:translateY(-2px);border-color:#fde047;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .roomCardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:6px}
+  .roomCard{border-radius:11px;padding:6px 5px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;position:relative;border:1.5px solid rgba(255,255,255,.2);transition:transform .15s,border-color .15s,box-shadow .15s;overflow:hidden}
+  .roomCard:hover:not(.full){transform:translateY(-2px);border-color:#fde047;box-shadow:0 5px 14px rgba(0,0,0,.45)}
   .roomCard.full{opacity:.55;cursor:not-allowed;filter:grayscale(0.4)}
-  .roomCard img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6));margin:2px 0 4px}
-  .roomCard .rcBadge{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.65);color:#fde047;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px}
-  .roomCard .rcCount{position:absolute;top:6px;right:6px;background:rgba(16,185,129,.25);border:1px solid #34d399;color:#6ee7b7;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px}
+  .roomCard img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));margin:12px 0 2px}
+  .roomCard .rcBadge{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.68);color:#fde047;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px}
+  .roomCard .rcCount{position:absolute;top:4px;right:4px;background:rgba(16,185,129,.25);border:1px solid #34d399;color:#6ee7b7;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px}
   .roomCard.full .rcCount{background:rgba(239,68,68,.3);border-color:#f87171;color:#fecaca}
-  .roomCard .rcName{font-size:12px;font-weight:800;color:#fff}
-  .roomCard .rcStatus{font-size:10px;color:rgba(255,255,255,.78);margin-top:2px}
+  .roomCard .rcName{font-size:10.5px;font-weight:800;color:#fff;line-height:1.2}
+  .roomCard .rcStatus{font-size:9.5px;color:rgba(255,255,255,.78);margin-top:1px}
 
   /* Custom Rooms Bar (P6 - P50) */
   .customRoomBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px}
@@ -84,16 +84,19 @@
   .customRoomChip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#e0f2fe;font-size:12px;font-weight:700;cursor:pointer}
   .customRoomChip.full{opacity:.5;cursor:not-allowed;border-color:#f87171;background:rgba(239,68,68,.15)}
 
-  /* World Chat Panel in Lobby */
-  .worldChatBox{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
-  #worldChatMessages{max-height:118px;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:4px;padding-right:4px}
+  /* World Chat Panel in Lobby (Pulled closer to Custom Room bar, no fullscreen chat button) */
+  .worldChatBox{background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:5px;margin-top:-2px}
+  .wcHeaderRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#fde047;font-weight:800}
+  #worldChatMessages{min-height:175px;max-height:235px;overflow-y:auto;font-size:12.5px;display:flex;flex-direction:column;gap:5px;padding-right:4px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
   .wcLine{line-height:1.35;color:#e2e8f0}
   .wcInviteBtn{margin-left:6px;padding:2px 7px;border-radius:6px;border:none;background:#f59e0b;color:#111;font-size:10.5px;font-weight:800;cursor:pointer}
   .wcAddFriendBtn{margin-left:4px;padding:1px 5px;border-radius:5px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#7dd3fc;font-size:10px;cursor:pointer}
   .worldChatInputRow{display:flex;gap:6px}
   .worldChatInputRow input{flex:1;max-width:none;margin:0;padding:8px 10px;font-size:12.5px}
 
-  #ui{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:120}
+  #ui{position:fixed;top:12px;right:64px;display:flex;gap:8px;z-index:120}
+  #fullscreenBtn{position:fixed;top:12px;right:12px;z-index:130;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);padding:8px 12px;border-radius:10px;font-size:16px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s;min-width:44px}
+  #fullscreenBtn:hover{background:rgba(255,255,255,.3)}
   #ui button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:10px;font-size:16px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s;min-width:44px}
   #ui button:hover{background:rgba(255,255,255,.28)}
   #bgFile{display:none}
@@ -104,9 +107,12 @@
   #roomInviteBar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:rgba(10,12,24,.78);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22)}
   #modeBadge{position:fixed;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;z-index:120;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2)}
 
-  #skillBtn{position:fixed;bottom:16px;right:16px;z-index:75;padding:11px 16px;border-radius:999px;border:2px solid #facc15;background:linear-gradient(135deg,#ea580c,#eab308);color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 18px rgba(250,204,21,.55);transition:transform .12s,opacity .2s;display:flex;align-items:center;gap:6px}
-  #skillBtn:active{transform:scale(0.95)}
-  #skillBtn.onCd{background:rgba(15,23,42,.82);border-color:rgba(255,255,255,.25);color:#94a3b8;box-shadow:none;cursor:default}
+  #skillBar{position:fixed;bottom:14px;right:14px;z-index:75;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+  .skillActionBtn{padding:9px 14px;border-radius:999px;border:2px solid #facc15;background:linear-gradient(135deg,#ea580c,#eab308);color:#fff;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 0 16px rgba(250,204,21,.55);transition:transform .12s,opacity .2s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .skillActionBtn.sk2{background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:#7dd3fc;box-shadow:0 0 16px rgba(56,189,248,.55)}
+  .skillActionBtn.sk3{background:linear-gradient(135deg,#b91c1c,#f59e0b);border-color:#fef08a;box-shadow:0 0 18px rgba(254,240,138,.7)}
+  .skillActionBtn:active{transform:scale(0.94)}
+  .skillActionBtn.onCd{background:rgba(15,23,42,.82);border-color:rgba(255,255,255,.25);color:#94a3b8;box-shadow:none;cursor:default}
 
   #chatBox{position:fixed;bottom:10px;left:10px;width:190px;max-width:52vw;z-index:60;display:flex;flex-direction:column;gap:4px}
   #chatBox.collapsed{width:auto}
@@ -183,9 +189,14 @@
   <button id="themeBtn" title="Đổi chủ đề">🎨</button>
   <button id="soundBtn" title="Âm thanh">🔊</button>
 </div>
+<button id="fullscreenBtn" title="Toàn màn hình">⛶</button>
 <input type="file" id="bgFile" accept="image/*">
 <button id="leaveRoomBtn" class="hidden">← Rời phòng</button>
-<button id="skillBtn" class="hidden">⚡ SKILL (E)</button>
+<div id="skillBar" class="hidden">
+  <button id="skillBtn3" class="skillActionBtn sk3 hidden">☄️ SKILL 3 (T)</button>
+  <button id="skillBtn2" class="skillActionBtn sk2 hidden">🌊 SKILL 2 (R)</button>
+  <button id="skillBtn" class="skillActionBtn hidden">⚡ SKILL 1 (E)</button>
+</div>
 
 <div id="gameStartOverlay" class="hidden">
   <div id="roomInviteBar" class="hidden">
@@ -301,10 +312,11 @@
     <div id="customRoomsList" class="customRoomsList"></div>
     <div id="onlineStatus"></div>
 
-    <div class="lobbySectionTitle">
-      <span>🌍 Kênh Chat Thế Giới (Gửi mã phòng & Kết bạn)</span>
-    </div>
-    <div class="worldChatBox">
+    <div id="worldChatBox" class="worldChatBox">
+      <div class="wcHeaderRow">
+        <span>🌍 Kênh Chat Thế Giới <span style="opacity:.75;font-weight:600">(Tự ẩn sau 15s • Kéo để xem tin)</span></span>
+
+      </div>
       <div id="worldChatMessages"><div class="wcLine" style="opacity:.6">Đang kết nối Kênh Chat Thế Giới...</div></div>
       <div class="worldChatInputRow">
         <input type="text" id="worldChatInput" maxlength="80" placeholder="Nhắn lên Kênh Thế Giới...">
@@ -473,19 +485,19 @@ const FIXED_ROOM_THEMES = [
 const EVOLUTIONS = [
   {
     minLv: 1, tier: 0, id: 'duck', icon: '🐣', name: 'Vịt Con Tân Binh',
-    desc: 'Tự nhiên, chưa phát sáng', color: '#f7d51d', size: 42, skill: null,
+    desc: 'Tự nhiên, chưa phát sáng', color: '#f7d51d', size: 42, skills: [],
     wings: [{ layer: 'front', px: 0.48, py: 0.54, dir: 1, rotSign: 1, poly: [[0.12,0.06],[0.49,0.06],[0.48,0.44],[0.50,0.56],[0.35,0.61],[0.15,0.45]] }],
     tail: { tx: 0.16, ty: 0.54, amp: 0.16, poly: [[0.00,0.34],[0.17,0.42],[0.16,0.64],[0.00,0.64]] }
   },
   {
     minLv: 5, tier: 1, id: 'aviator', icon: '🕶️', name: 'Vịt Phi Công',
-    desc: 'Kính phi công & hào quang vàng dịu', color: '#fde047', size: 46, skill: null,
+    desc: 'Kính phi công & hào quang vàng dịu', color: '#fde047', size: 46, skills: [],
     wings: [{ layer: 'front', px: 0.48, py: 0.52, dir: 1, rotSign: 1, poly: [[0.18,0.06],[0.58,0.06],[0.55,0.34],[0.50,0.52],[0.36,0.57],[0.22,0.42]] }],
     tail: { tx: 0.25, ty: 0.48, amp: 0.22, poly: [[0.00,0.30],[0.27,0.38],[0.25,0.66],[0.00,0.66]] }
   },
   {
     minLv: 10, tier: 2, id: 'swallow', icon: '🕊️', name: 'Chim Én Tốc Độ',
-    desc: '2 cánh đối xứng & đuôi én chẻ đôi', color: '#38bdf8', size: 48, skill: null,
+    desc: '2 cánh đối xứng & đuôi én chẻ đôi', color: '#38bdf8', size: 48, skills: [],
     wings: [
       { layer: 'back',  px: 0.62, py: 0.39, dir: 1,  rotSign: 1,  poly: [[0.20,0.12],[0.76,0.12],[0.75,0.38],[0.52,0.42],[0.44,0.38],[0.22,0.28]] },
       { layer: 'front', px: 0.62, py: 0.51, dir: -1, rotSign: -1, poly: [[0.44,0.50],[0.72,0.48],[0.70,0.68],[0.42,0.88],[0.12,0.88],[0.16,0.72],[0.38,0.56]] }
@@ -494,7 +506,7 @@ const EVOLUTIONS = [
   },
   {
     minLv: 15, tier: 3, id: 'eagle', icon: '🦅', name: 'Đại Bàng Hoàng Kim',
-    desc: '2 cánh tách lớp & hào quang hổ phách', color: '#fbbf24', size: 52, skill: null,
+    desc: '2 cánh tách lớp & hào quang hổ phách', color: '#fbbf24', size: 52, skills: [],
     wings: [
       { layer: 'back',  px: 0.64, py: 0.48, dir: 1, rotSign: -0.7, poly: [[0.56,0.10],[0.95,0.10],[0.92,0.44],[0.72,0.50],[0.58,0.46]] },
       { layer: 'front', px: 0.56, py: 0.55, dir: 1, rotSign: 1,    poly: [[0.00,0.06],[0.44,0.06],[0.60,0.46],[0.58,0.59],[0.38,0.62],[0.00,0.44]] }
@@ -503,8 +515,10 @@ const EVOLUTIONS = [
   },
   {
     minLv: 20, tier: 4, id: 'owl', icon: '🦉', name: 'Cú Thần Ánh Trăng',
-    desc: 'Skill: Ánh Trăng Ẩn Thân (xuyên ống 3s)', color: '#c4b5fd', size: 52,
-    skill: { name: 'Ánh Trăng Ẩn Thân', icon: '🌙', cd: 16, desc: 'Xuyên ống 3 giây' },
+    desc: 'Xuyên cột gấp 2 lần item (10s) & bứt tốc', color: '#c4b5fd', size: 52,
+    skills: [
+      { key: 'owl_ghost', name: 'Ánh Trăng Ẩn Thân', icon: '🌙', cd: 18, desc: 'Tàng hình xuyên cột 10s (x2 item) + Vọt lên trước' }
+    ],
     wings: [
       { layer: 'back',  px: 0.62, py: 0.45, dir: 1, rotSign: -0.7, poly: [[0.48,0.00],[0.80,0.00],[0.78,0.42],[0.60,0.46],[0.50,0.36]] },
       { layer: 'front', px: 0.55, py: 0.58, dir: 1, rotSign: 1,    poly: [[0.00,0.02],[0.44,0.02],[0.58,0.44],[0.58,0.64],[0.30,0.68],[0.00,0.48]] }
@@ -513,8 +527,10 @@ const EVOLUTIONS = [
   },
   {
     minLv: 25, tier: 5, id: 'thunderbird', icon: '⚡', name: 'Lôi Điểu Băng Giá',
-    desc: 'Skill: Bão Băng (làm chậm 4s + Khiên)', color: '#38bdf8', size: 54,
-    skill: { name: 'Bão Băng Sét', icon: '❄️', cd: 15, desc: 'Làm chậm 4s + Khiên' },
+    desc: 'Giật sét gây choáng đối thủ 2.5s (mất điều khiển)', color: '#38bdf8', size: 54,
+    skills: [
+      { key: 'thunder_stun', name: 'Lôi Điện Gây Choáng', icon: '⚡', cd: 15, desc: 'Gây choáng đối thủ 2.5s + Khiên Sét + Vọt lên trước' }
+    ],
     wings: [
       { layer: 'back',  px: 0.68, py: 0.44, dir: 1, rotSign: -0.7, poly: [[0.60,0.06],[0.94,0.06],[0.92,0.40],[0.74,0.46],[0.62,0.40]] },
       { layer: 'front', px: 0.58, py: 0.52, dir: 1, rotSign: 1,    poly: [[0.02,0.04],[0.46,0.04],[0.62,0.44],[0.58,0.56],[0.22,0.56],[0.02,0.40]] }
@@ -523,8 +539,10 @@ const EVOLUTIONS = [
   },
   {
     minLv: 30, tier: 6, id: 'phoenix', icon: '🔥', name: 'Phượng Hoàng Lửa',
-    desc: 'Skill: Sóng Lửa (phá 1 ống +3đ + Khiên)', color: '#fb923c', size: 56,
-    skill: { name: 'Sóng Lửa Tái Sinh', icon: '🔥', cd: 15, desc: 'Phá 1 ống (+3đ) + Khiên' },
+    desc: 'Phá cột + Hất văng toàn bộ đối thủ ra xa', color: '#fb923c', size: 56,
+    skills: [
+      { key: 'phoenix_blast', name: 'Hỏa Bạo Hất Văng', icon: '🔥', cd: 15, desc: 'Phá 1 cột (+3đ) + Hất văng đối thủ tụt lại sau + Khiên' }
+    ],
     wings: [
       { layer: 'back',  px: 0.73, py: 0.48, dir: 1, rotSign: -1, poly: [[0.73,0.04],[1.00,0.04],[1.00,0.46],[0.80,0.54],[0.71,0.48],[0.72,0.34]] },
       { layer: 'front', px: 0.53, py: 0.48, dir: 1, rotSign: 1,  poly: [[0.00,0.00],[0.48,0.00],[0.56,0.44],[0.52,0.54],[0.26,0.56],[0.00,0.42]] }
@@ -533,15 +551,19 @@ const EVOLUTIONS = [
   },
   {
     minLv: 35, tier: 7, id: 'pegasus', icon: '🦄', name: 'Thiên Mã Pegasus',
-    desc: 'Skill: Lướt Gió Thần (xuyên ống 3.5s + x2 điểm)', color: '#7dd3fc', size: 56,
-    skill: { name: 'Lướt Gió Thần', icon: '💨', cd: 14, desc: 'Xuyên ống 3.5s + x2 điểm' },
+    desc: 'Xuyên cột gấp 3 lần item (15s) + Vọt dẫn đầu', color: '#7dd3fc', size: 56,
+    skills: [
+      { key: 'pegasus_dash', name: 'Thiên Mã Thần Tốc', icon: '💨', cd: 18, desc: 'Xuyên cột 15s (x3 item) + Vọt lên đầu + x2 điểm 6s' }
+    ],
     wings: [{ layer: 'front', px: 0.54, py: 0.50, dir: 1, rotSign: 1, poly: [[0.08,0.02],[0.64,0.02],[0.62,0.34],[0.54,0.54],[0.34,0.54],[0.08,0.36]] }],
     tail: { tx: 0.32, ty: 0.56, amp: 0.22, poly: [[0.00,0.48],[0.34,0.50],[0.32,0.88],[0.00,0.88]] }
   },
   {
     minLv: 40, tier: 8, id: 'griffin', icon: '🦁', name: 'Điểu Sư Griffin Hoàng Gia',
-    desc: 'Skill: Gầm Vang (phá 2 ống +5đ + Khiên)', color: '#fbbf24', size: 58,
-    skill: { name: 'Gầm Vang Hoàng Gia', icon: '💥', cd: 14, desc: 'Phá 2 ống (+5đ) + Khiên' },
+    desc: 'Gầm vang gây choáng 3s + làm chậm đối thủ', color: '#fbbf24', size: 58,
+    skills: [
+      { key: 'griffin_roar', name: 'Gầm Vang Chấn Động', icon: '🦁', cd: 14, desc: 'Phá 2 cột (+5đ) + Choáng đối thủ 3s & Làm chậm + Khiên' }
+    ],
     wings: [
       { layer: 'back',  px: 0.66, py: 0.42, dir: 1, rotSign: -0.7, poly: [[0.56,0.02],[0.82,0.02],[0.80,0.38],[0.66,0.44],[0.58,0.36]] },
       { layer: 'front', px: 0.56, py: 0.49, dir: 1, rotSign: 1,    poly: [[0.00,0.00],[0.48,0.00],[0.60,0.42],[0.56,0.54],[0.30,0.54],[0.00,0.38]] }
@@ -550,15 +572,22 @@ const EVOLUTIONS = [
   },
   {
     minLv: 45, tier: 9, id: 'azuredragon', icon: '🐉', name: 'Thanh Long Cổ Đại',
-    desc: 'Skill: Cuộn Mây (xuyên 4s + chậm + hút đồ)', color: '#34d399', size: 60,
-    skill: { name: 'Thanh Long Cuộn Mây', icon: '🌪️', cd: 13, desc: 'Xuyên 4s + Chậm + Hút đồ' },
+    desc: '2 Skill chủ động: Xuyên cột 15s & Thủy Long hất văng', color: '#34d399', size: 60,
+    skills: [
+      { key: 'azure_phase', name: 'Long Ảnh Xuyên Không', icon: '🐉', cd: 18, desc: 'Xuyên cột 15s (x3 item) + Vọt lên trước + Hút vật phẩm' },
+      { key: 'azure_wave',  name: 'Thủy Long Cuốn Trôi',  icon: '🌊', cd: 13, desc: 'Hất văng & Làm chậm đối thủ 3.5s + Khiên Thanh Long' }
+    ],
     wings: [{ layer: 'front', px: 0.56, py: 0.48, dir: 1, rotSign: 1, poly: [[0.00,0.06],[0.68,0.06],[0.66,0.32],[0.56,0.50],[0.24,0.52],[0.00,0.44]] }],
     tail: { tx: 0.27, ty: 0.74, amp: 0.20, poly: [[0.00,0.50],[0.28,0.56],[0.27,0.92],[0.00,0.92]] }
   },
   {
     minLv: 50, tier: 10, id: 'goldendragon', icon: '👑', name: 'Rồng Vàng Tối Thượng',
-    desc: 'Skill: Long Thần Hủy Diệt (dọn sạch ống +8đ + Khiên + x2)', color: '#ffd700', size: 64,
-    skill: { name: 'Long Thần Hủy Diệt', icon: '👑', cd: 12, desc: 'Dọn sạch ống (+8đ) + Khiên + x2' },
+    desc: '3 Skill tối thượng: Xuyên 15s, Thiên Lôi choáng & Hủy diệt cột', color: '#ffd700', size: 64,
+    skills: [
+      { key: 'gold_phase',   name: 'Kim Long Bất Bại',   icon: '👑', cd: 18, desc: 'Xuyên cột 15s (x3 item) + Khiên Hoàng Kim + Vọt dẫn đầu' },
+      { key: 'gold_thunder', name: 'Thiên Lôi Trấn Áp',  icon: '⚡', cd: 13, desc: 'Gây choáng toàn bộ đối thủ 3s & Hất văng ra xa' },
+      { key: 'gold_destroy', name: 'Long Thần Hủy Diệt', icon: '☄️', cd: 14, desc: 'Phá sạch toàn bộ cột (+8đ) + x2 điểm 8s' }
+    ],
     wings: [{ layer: 'front', px: 0.54, py: 0.50, dir: 1, rotSign: 1, poly: [[0.00,0.00],[0.64,0.00],[0.62,0.36],[0.54,0.54],[0.24,0.54],[0.00,0.44]] }],
     tail: { tx: 0.19, ty: 0.72, amp: 0.22, poly: [[0.00,0.52],[0.20,0.56],[0.19,0.82],[0.00,0.82]] }
   }
@@ -746,7 +775,26 @@ function getActiveProfile(mode = gameMode) {
   return mode === 'offline' ? offlineProfile : onlineProfile;
 }
 
+function resetOnlineProfileState(clearStorage = false) {
+  onlineProfile.uid = null;
+  onlineProfile.name = '';
+  onlineProfile.photoURL = '';
+  onlineProfile.level = 1;
+  onlineProfile.xp = 0;
+  onlineProfile.bestScore = 0;
+  onlineProfile.totalScore = 0;
+  onlineProfile.gamesPlayed = 0;
+  onlineProfile.friends = [];
+  if (clearStorage) {
+    try {
+      ['chim_online_owner_uid','chim_online_name','chim_online_lv','chim_online_xp','chim_online_best','chim_online_total','chim_online_games','chim_friends'].forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+  }
+}
+
 function saveLocalOnlineProfile() {
+  if (!onlineProfile.uid || isAdmin) return;
+  lsSet('chim_online_owner_uid', String(onlineProfile.uid));
   lsSet('chim_online_lv', String(onlineProfile.level));
   lsSet('chim_online_xp', String(onlineProfile.xp));
   lsSet('chim_online_best', String(onlineProfile.bestScore));
@@ -786,34 +834,62 @@ async function syncOnlineProfileToCloud() {
 
 async function loadAndMergeCloudOnlineProfile(user) {
   if (!user || !fbDb) return;
+  // Tuyệt đối không kế thừa dữ liệu từ tài khoản trước đó!
+  const sameOwnerLocal = (lsGet('chim_online_owner_uid', '') === user.uid);
+  if (!sameOwnerLocal) {
+    onlineProfile.level = 1;
+    onlineProfile.xp = 0;
+    onlineProfile.bestScore = 0;
+    onlineProfile.totalScore = 0;
+    onlineProfile.gamesPlayed = 0;
+    onlineProfile.friends = [];
+  }
+
   try {
     const snapUser = await get(ref(fbDb, 'users/' + user.uid));
     if (snapUser.exists()) {
       const cloud = snapUser.val() || {};
       const cLv = Math.min(MAX_LEVEL, Math.max(1, Number(cloud.level) || 1));
       const cXp = Math.max(0, Number(cloud.xp) || 0);
-      if (cLv > onlineProfile.level || (cLv === onlineProfile.level && cXp > onlineProfile.xp)) {
+      const cBest = Math.max(0, Number(cloud.bestScore) || 0);
+      const cTotal = Math.max(0, Number(cloud.totalScore) || 0);
+      const cGames = Math.max(0, Number(cloud.gamesPlayed) || 0);
+
+      if (sameOwnerLocal) {
+        if (cLv > onlineProfile.level || (cLv === onlineProfile.level && cXp > onlineProfile.xp)) {
+          onlineProfile.level = cLv;
+          onlineProfile.xp = cXp;
+        }
+        onlineProfile.bestScore = Math.max(onlineProfile.bestScore, cBest);
+        onlineProfile.totalScore = Math.max(onlineProfile.totalScore, cTotal);
+        onlineProfile.gamesPlayed = Math.max(onlineProfile.gamesPlayed, cGames);
+      } else {
+        // Tài khoản khác vừa đăng nhập -> lấy 100% dữ liệu chuẩn của chính tài khoản đó trên Cloud
         onlineProfile.level = cLv;
         onlineProfile.xp = cXp;
+        onlineProfile.bestScore = cBest;
+        onlineProfile.totalScore = cTotal;
+        onlineProfile.gamesPlayed = cGames;
+        onlineProfile.friends = Array.isArray(cloud.friends) ? cloud.friends : [];
       }
-      onlineProfile.bestScore = Math.max(onlineProfile.bestScore, Number(cloud.bestScore) || 0);
-      onlineProfile.totalScore = Math.max(onlineProfile.totalScore, Number(cloud.totalScore) || 0);
-      onlineProfile.gamesPlayed = Math.max(onlineProfile.gamesPlayed, Number(cloud.gamesPlayed) || 0);
-      if (Array.isArray(cloud.friends)) {
-        const merged = new Map();
-        [...(onlineProfile.friends || []), ...cloud.friends].forEach(f => {
-          if (f && f.name) merged.set(f.name.toLowerCase(), f);
-        });
-        onlineProfile.friends = Array.from(merged.values());
-      }
+
+      if (cloud.name && !isAdmin) onlineProfile.name = String(cloud.name).slice(0, 16);
       if (cloud.themeIdx !== undefined) {
         themeIdx = Number(cloud.themeIdx) || 0;
         theme = THEMES[THEME_ORDER[themeIdx % THEME_ORDER.length]];
         cachedSkyGrad = null;
         lsSet('chim_theme', String(themeIdx));
       }
+    } else if (!isAdmin) {
+      // Tài khoản mới hoàn toàn -> khởi tạo sạch ở Lv.1
+      onlineProfile.level = 1;
+      onlineProfile.xp = 0;
+      onlineProfile.bestScore = 0;
+      onlineProfile.totalScore = 0;
+      onlineProfile.gamesPlayed = 0;
+      onlineProfile.friends = [];
     }
-    await syncOnlineProfileToCloud();
+    if (!isAdmin) await syncOnlineProfileToCloud();
     renderProfileCard();
     renderLobbyHeader();
   } catch (e) {}
@@ -882,7 +958,7 @@ function renderProfileCard() {
   const ratePct = Math.round(getOnlineExpRate(prof.level) * 100);
 
   lvEl.textContent = isMax ? `Lv.50 MAX` : `Lv.${prof.level} / 50`;
-  titleEl.textContent = `${evo.icon} ${evo.name}` + (evo.skill ? ` • ${evo.skill.icon}` : '');
+  titleEl.textContent = `${evo.icon} ${evo.name}` + (evo.skills.length ? ` • ${evo.skills.map(s=>s.icon).join('')}` : '');
   xpFillEl.style.width = `${pct}%`;
   xpTextEl.textContent = isMax ? `ĐÃ ĐẠT CẤP TỐI ĐA` : `XP: ${prof.xp.toLocaleString()} / ${need.toLocaleString()}`;
   bestEl.textContent = `Kỷ lục: ${prof.bestScore}`;
@@ -1019,21 +1095,34 @@ document.getElementById('googleLoginBtn').addEventListener('click', async () => 
 
 if (fbAuth) {
   onAuthStateChanged(fbAuth, user => {
+    const prevUid = onlineProfile.uid;
     currentUser = user;
     if (user) {
+      if (prevUid && prevUid !== user.uid) {
+        isAdmin = false;
+        adminGodMode = false;
+        resetOnlineProfileState(true);
+      } else if (lsGet('chim_online_owner_uid', '') !== user.uid && !isAdmin) {
+        resetOnlineProfileState(true);
+      }
       onlineProfile.uid = user.uid;
-      onlineProfile.name = (user.displayName || (user.email ? user.email.split('@')[0] : 'Người chơi')).slice(0, 16);
-      onlineProfile.photoURL = user.photoURL || '';
+      if (!isAdmin) {
+        onlineProfile.name = (user.displayName || (user.email ? user.email.split('@')[0] : 'Người chơi')).slice(0, 16);
+        onlineProfile.photoURL = user.photoURL || '';
+      }
+      updateAdminUI();
       renderProfileCard();
       renderLobbyHeader();
-      loadAndMergeCloudOnlineProfile(user);
+      if (!isAdmin) loadAndMergeCloudOnlineProfile(user);
       if (pendingOpenOnlineLobby) {
         pendingOpenOnlineLobby = false;
         openOnlineLobby();
       }
     } else {
-      onlineProfile.uid = null;
-      onlineProfile.photoURL = '';
+      isAdmin = false;
+      adminGodMode = false;
+      resetOnlineProfileState(true);
+      updateAdminUI();
       renderProfileCard();
     }
   });
@@ -1041,11 +1130,17 @@ if (fbAuth) {
 
 document.getElementById('lobbyLogoutBtn').addEventListener('click', async () => {
   isAdmin = false;
+  adminGodMode = false;
   currentUser = null;
+  resetOnlineProfileState(true);
+  document.getElementById('authEmailInput').value = '';
+  document.getElementById('authPassInput').value = '';
+  document.getElementById('authNameInput').value = '';
   updateAdminUI();
   if (fbAuth) { try { await signOut(fbAuth); } catch (e) {} }
   renderProfileCard();
   showScreen('mainMenuScreen');
+  showToast('👋 Đã đăng xuất sạch dữ liệu tài khoản!');
 });
 
 /* =========================================================
@@ -1074,7 +1169,7 @@ function startLobbyRealtimeListeners() {
   onValue(wcQuery, snapshot => {
     const msgs = [];
     snapshot.forEach(ch => msgs.push(ch.val()));
-    renderWorldChat(msgs);
+    renderWorldChat(msgs, false);
   }, () => {
     document.getElementById('worldChatMessages').innerHTML =
       '<div class="wcLine" style="opacity:.7">Kênh Thế Giới cần mở quyền đọc/ghi nhánh <code>worldChat</code> trong Firebase Rules.</div>';
@@ -1145,13 +1240,27 @@ function renderLobbyRooms() {
   }
 }
 
-function renderWorldChat(msgs) {
+let cachedWorldChatMsgs = [];
+
+function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
+  cachedWorldChatMsgs = Array.isArray(msgs) ? msgs : [];
   const box = document.getElementById('worldChatMessages');
-  if (!msgs || msgs.length === 0) {
-    box.innerHTML = '<div class="wcLine" style="opacity:.6">Chưa có tin nhắn. Hãy chào mọi người hoặc gửi mã phòng!</div>';
+  if (!box) return;
+
+  // Kiểm tra người dùng có đang ở gần đáy không (để không giật khi họ đang kéo lên đọc tin cũ)
+  const prevScrollTop = box.scrollTop;
+  const wasNearBottom = forceScroll || (box.scrollHeight - box.scrollTop - box.clientHeight < 42);
+
+  // Chỉ giữ lại các tin nhắn trong vòng 15 giây gần nhất (tự động biến mất sau 15s)
+  const now = Date.now();
+  const visibleMsgs = cachedWorldChatMsgs.filter(m => m && (now - (Number(m.ts) || 0)) < 15000);
+
+  if (visibleMsgs.length === 0) {
+    box.innerHTML = '<div class="wcLine" style="opacity:.6">Chưa có tin nhắn mới (tin nhắn tự ẩn sau 15s)...</div>';
     return;
   }
-  box.innerHTML = msgs.map(m => {
+
+  box.innerHTML = visibleMsgs.map(m => {
     const evo = getEvolution(m.level || 1);
     const inviteBtn = m.roomNum
       ? `<button class="wcInviteBtn" data-wc-join="${m.roomNum}">Vào P${m.roomNum}</button>`
@@ -1162,11 +1271,18 @@ function renderWorldChat(msgs) {
     const admBadge = m.isAdmin ? '<span class="admTag">ADM</span>' : '';
     const nameCol = m.isAdmin ? '#f87171' : '#7dd3fc';
     const msgSpan = m.isAdmin ? `<span class="admChatText">${escapeHtml(m.text || '')}</span>` : escapeHtml(m.text || '');
-    return `<div class="wcLine">
+    const remain = Math.max(1, Math.ceil((15000 - (now - (Number(m.ts) || now))) / 1000));
+    const fadeOpacity = remain <= 3 ? (0.4 + remain * 0.2) : 1;
+    return `<div class="wcLine" style="opacity:${fadeOpacity}">
       ${admBadge}<b style="color:${nameCol}">${evo.icon}[Lv.${m.level || 1}] ${escapeHtml(m.name || '?')}</b>${addBtn}: ${msgSpan}${inviteBtn}
     </div>`;
   }).join('');
-  box.scrollTop = box.scrollHeight;
+
+  if (wasNearBottom) {
+    requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+  } else {
+    box.scrollTop = prevScrollTop;
+  }
 
   box.querySelectorAll('[data-wc-join]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1179,6 +1295,15 @@ function renderWorldChat(msgs) {
     btn.addEventListener('click', () => addFriend(btn.dataset.wcFriend, parseInt(btn.dataset.wcLv, 10) || 1));
   });
 }
+
+// Tự động dọn tin nhắn quá 15 giây mỗi 1 giây
+setInterval(() => {
+  if (cachedWorldChatMsgs.length > 0 && !document.getElementById('onlineLobbyScreen').classList.contains('hidden')) {
+    renderWorldChat(cachedWorldChatMsgs, false);
+  }
+}, 1000);
+
+
 
 function sendWorldChatMessage(text, roomNum = null) {
   if (!text.trim() || !fbDb) return;
@@ -1451,6 +1576,22 @@ document.getElementById('soundBtn').addEventListener('click', () => {
   document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
   if (soundOn) { initAudio(); beep(700, .08, 'sine', .08); }
 });
+const fsBtn = document.getElementById('fullscreenBtn');
+fsBtn.addEventListener('click', () => {
+  try {
+    const docEl = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  } catch (e) {}
+});
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.textContent = document.fullscreenElement ? '🗗' : '⛶';
+});
 document.getElementById('themeBtn').addEventListener('click', () => {
   themeIdx = (themeIdx + 1) % THEME_ORDER.length;
   theme = THEMES[THEME_ORDER[themeIdx]];
@@ -1491,7 +1632,13 @@ function updateStartOverlay() {
   const ui = document.getElementById('ui');
   const badge = document.getElementById('modeBadge');
   const leaveBtn = document.getElementById('leaveRoomBtn');
-  const skillBtn = document.getElementById('skillBtn');
+  const skillBar = document.getElementById('skillBar');
+  const skillBtns = [
+    document.getElementById('skillBtn'),
+    document.getElementById('skillBtn2'),
+    document.getElementById('skillBtn3')
+  ];
+  const skillHotkeys = ['E', 'R', 'T'];
   const inviteBar = document.getElementById('roomInviteBar');
 
   if (isMenu || isWaiting || isResults) { ui.classList.remove('hidden'); badge.classList.remove('hidden'); }
@@ -1506,12 +1653,32 @@ function updateStartOverlay() {
   const myBird = (snap.birds || [])[myBirdIndex];
   if (isPlaying && myBird && myBird.alive) {
     const evo = getEvolution(myBird.level || 1);
-    skillBtn.classList.remove('hidden');
-    if (!evo.skill) { skillBtn.classList.add('onCd'); skillBtn.textContent = '🔒 Skill (Lv.20)'; }
-    else if ((myBird.skillCd || 0) > 0) { skillBtn.classList.add('onCd'); skillBtn.textContent = `${evo.skill.icon} ${Math.ceil(myBird.skillCd)}s`; }
-    else { skillBtn.classList.remove('onCd'); skillBtn.textContent = `${evo.skill.icon} ${evo.skill.name} (E)`; }
+    const cds = myBird.skillCds || [0, 0, 0];
+    skillBar.classList.remove('hidden');
+    if (!evo.skills || evo.skills.length === 0) {
+      skillBtns[0].classList.remove('hidden');
+      skillBtns[0].classList.add('onCd');
+      skillBtns[0].textContent = '🔒 Skill (Lv.20)';
+      skillBtns[1].classList.add('hidden');
+      skillBtns[2].classList.add('hidden');
+    } else {
+      for (let si = 0; si < 3; si++) {
+        const sk = evo.skills[si];
+        const btn = skillBtns[si];
+        if (!sk) { btn.classList.add('hidden'); continue; }
+        btn.classList.remove('hidden');
+        const cdVal = cds[si] || 0;
+        if (cdVal > 0) {
+          btn.classList.add('onCd');
+          btn.textContent = `${sk.icon} ${Math.ceil(cdVal)}s`;
+        } else {
+          btn.classList.remove('onCd');
+          btn.textContent = `${sk.icon} ${sk.name} (${skillHotkeys[si]})`;
+        }
+      }
+    }
   } else {
-    skillBtn.classList.add('hidden');
+    skillBar.classList.add('hidden');
   }
 
   if (isWaiting) {
@@ -1526,7 +1693,7 @@ function updateStartOverlay() {
   } else {
     overlay.classList.add('hidden');
     if (!isMenu && !isResults) {
-      leaveBtn.style.top = '12px'; leaveBtn.style.bottom = 'auto'; leaveBtn.style.right = '12px';
+      leaveBtn.style.top = '12px'; leaveBtn.style.bottom = 'auto'; leaveBtn.style.right = '64px';
       leaveBtn.classList.remove('hidden');
     } else {
       leaveBtn.classList.add('hidden');
@@ -1754,7 +1921,8 @@ function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = f
   const bird = {
     peerId, x: 80 + birdIndex * 22, y: H / 2, vy: 0, rot: 0, r: 12,
     color, name, level: safeLv, isAdmin: !!isAdm, godMode: !!godMode, alive: true, score: 0, shield: false,
-    slowTimer: 0, x2Timer: 0, ghostTimer: 0, skillCd: 0,
+    slowTimer: 0, x2Timer: 0, ghostTimer: 0, skillCds: [0, 0, 0],
+    stunTimer: 0, enemySlowTimer: 0, boostVx: 0, knockVx: 0,
     invuln: hostState.state === 'playing' ? 2 : 0,
     wingPhase: Math.random() * Math.PI * 2, flapCycle: 0, gustLife: 0
   };
@@ -1763,23 +1931,45 @@ function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = f
   return { birdIndex, color };
 }
 
-function executeBirdSkill(b) {
+function applyPvpToOthers(caster, fn) {
+  for (const other of hostState.birds) {
+    if (other === caster || !other.alive) continue;
+    if (other.godMode) continue; // Admin bất tử miễn nhiễm hiệu ứng bất lợi
+    fn(other);
+  }
+}
+
+function executeBirdSkill(b, skillIdx = 0) {
   if (!b || !b.alive || hostState.state !== 'playing') return;
+  if ((b.stunTimer || 0) > 0) return; // Bị choáng không thể tung skill
   const evo = getEvolution(b.level || 1);
-  if (!evo.skill || (b.skillCd || 0) > 0) return;
+  const sk = (evo.skills || [])[skillIdx];
+  if (!sk) return;
+  if (!b.skillCds) b.skillCds = [0, 0, 0];
+  if ((b.skillCds[skillIdx] || 0) > 0) return;
 
-  b.skillCd = evo.skill.cd;
-  skillWaves.push({ x: b.x, y: b.y, r: 14, maxR: 260, color: evo.color, life: 0.55, maxLife: 0.55, label: `${evo.skill.icon} ${evo.skill.name}!` });
-  spawnParticles(b.x, b.y, evo.color, 18);
+  b.skillCds[skillIdx] = sk.cd;
+  skillWaves.push({ x: b.x, y: b.y, r: 14, maxR: 280, color: evo.color, life: 0.6, maxLife: 0.6, label: `${sk.icon} ${sk.name}!` });
+  spawnParticles(b.x, b.y, evo.color, 20);
   beep(740, .1, 'sawtooth', .09);
-  setTimeout(() => beep(1120, .18, 'sine', .1), 80);
+  setTimeout(() => beep(1180, .18, 'sine', .1), 80);
 
-  if (evo.id === 'owl') {
-    b.ghostTimer = Math.max(b.ghostTimer, 3.0);
-  } else if (evo.id === 'thunderbird') {
-    b.slowTimer = Math.max(b.slowTimer, 4.0); b.shield = true;
-  } else if (evo.id === 'phoenix') {
+  if (sk.key === 'owl_ghost') {
+    // Lv.20: Xuyên cột 10s (gấp 2 lần item 5s) + vọt lên trước
+    b.ghostTimer = Math.max(b.ghostTimer, 10.0);
+    b.boostVx = 110;
+  } else if (sk.key === 'thunder_stun') {
+    // Lv.25: Giật sét gây choáng đối thủ 2.5s (mất điều khiển) + Khiên + vọt lên
     b.shield = true;
+    b.boostVx = 95;
+    applyPvpToOthers(b, o => {
+      o.stunTimer = Math.max(o.stunTimer || 0, 2.5);
+      spawnParticles(o.x, o.y, '#38bdf8', 14);
+    });
+  } else if (sk.key === 'phoenix_blast') {
+    // Lv.30: Phá 1 cột (+3đ) + Hất văng đối thủ tụt ra sau + Khiên
+    b.shield = true;
+    b.boostVx = 90;
     const frontIdx = hostState.pipes.findIndex(p => p.x + PIPE_W > b.x);
     if (frontIdx >= 0) {
       const p = hostState.pipes[frontIdx];
@@ -1787,10 +1977,20 @@ function executeBirdSkill(b) {
       hostState.pipes.splice(frontIdx, 1);
       b.score += 3;
     }
-  } else if (evo.id === 'pegasus') {
-    b.ghostTimer = Math.max(b.ghostTimer, 3.5); b.x2Timer = Math.max(b.x2Timer, 5.0);
-  } else if (evo.id === 'griffin') {
+    applyPvpToOthers(b, o => {
+      o.knockVx = -210;
+      o.vy = -180;
+      spawnParticles(o.x, o.y, '#fb923c', 14);
+    });
+  } else if (sk.key === 'pegasus_dash') {
+    // Lv.35: Xuyên cột 15s (gấp 3 lần item 5s) + vọt mạnh lên đầu + x2 điểm 6s
+    b.ghostTimer = Math.max(b.ghostTimer, 15.0);
+    b.x2Timer = Math.max(b.x2Timer, 6.0);
+    b.boostVx = 145;
+  } else if (sk.key === 'griffin_roar') {
+    // Lv.40: Phá 2 cột (+5đ) + Choáng đối thủ 3s + Làm chậm đối thủ + Khiên
     b.shield = true;
+    b.boostVx = 100;
     let destroyed = 0;
     for (let i = hostState.pipes.length - 1; i >= 0 && destroyed < 2; i--) {
       if (hostState.pipes[i].x + PIPE_W > b.x) {
@@ -1800,8 +2000,15 @@ function executeBirdSkill(b) {
       }
     }
     if (destroyed > 0) b.score += 5;
-  } else if (evo.id === 'azuredragon') {
-    b.ghostTimer = Math.max(b.ghostTimer, 4.0); b.slowTimer = Math.max(b.slowTimer, 4.0);
+    applyPvpToOthers(b, o => {
+      o.stunTimer = Math.max(o.stunTimer || 0, 3.0);
+      o.enemySlowTimer = Math.max(o.enemySlowTimer || 0, 3.5);
+      spawnParticles(o.x, o.y, '#fbbf24', 16);
+    });
+  } else if (sk.key === 'azure_phase') {
+    // Lv.45 Skill 1: Xuyên cột 15s (x3 item) + vọt lên + hút toàn bộ vật phẩm
+    b.ghostTimer = Math.max(b.ghostTimer, 15.0);
+    b.boostVx = 140;
     for (const p of hostState.pipes) {
       if (p.pu && !p.pu.taken) {
         p.pu.taken = true; spawnParticles(p.pu.x, p.pu.y, '#34d399', 10);
@@ -1810,8 +2017,31 @@ function executeBirdSkill(b) {
         else if (p.pu.type === 'x2') b.x2Timer = Math.max(b.x2Timer, 8);
       }
     }
-  } else if (evo.id === 'goldendragon') {
-    b.shield = true; b.x2Timer = Math.max(b.x2Timer, 6.0);
+  } else if (sk.key === 'azure_wave') {
+    // Lv.45 Skill 2: Hất văng & làm chậm toàn bộ đối thủ 3.5s + Khiên
+    b.shield = true;
+    applyPvpToOthers(b, o => {
+      o.knockVx = -240;
+      o.enemySlowTimer = Math.max(o.enemySlowTimer || 0, 3.5);
+      o.vy = 160;
+      spawnParticles(o.x, o.y, '#38bdf8', 16);
+    });
+  } else if (sk.key === 'gold_phase') {
+    // Lv.50 Skill 1: Xuyên cột 15s (x3 item) + Khiên Hoàng Kim + Vọt dẫn đầu
+    b.ghostTimer = Math.max(b.ghostTimer, 15.0);
+    b.shield = true;
+    b.boostVx = 165;
+  } else if (sk.key === 'gold_thunder') {
+    // Lv.50 Skill 2: Gây choáng toàn bộ đối thủ 3s & hất văng ra xa
+    applyPvpToOthers(b, o => {
+      o.stunTimer = Math.max(o.stunTimer || 0, 3.0);
+      o.knockVx = -260;
+      o.vy = -190;
+      spawnParticles(o.x, o.y, '#ffd700', 18);
+    });
+  } else if (sk.key === 'gold_destroy') {
+    // Lv.50 Skill 3: Phá sạch toàn bộ cột (+8đ) + x2 điểm 8s
+    b.x2Timer = Math.max(b.x2Timer, 8.0);
     const count = hostState.pipes.length;
     for (const p of hostState.pipes) spawnParticles(p.x + PIPE_W / 2, p.top + p.gap / 2, '#ffd700', 14);
     hostState.pipes = [];
@@ -1828,7 +2058,7 @@ function hostSnapshot() {
       peerId: b.peerId, x: b.x, y: b.y, vy: b.vy, rot: b.rot, color: b.color, name: b.name,
       level: b.level || 1, isAdmin: !!b.isAdmin, godMode: !!b.godMode, score: b.score, alive: b.alive, shield: b.shield,
       slowTimer: b.slowTimer, x2Timer: b.x2Timer, ghostTimer: b.ghostTimer,
-      skillCd: b.skillCd || 0, invuln: b.invuln, wingPhase: b.wingPhase,
+      skillCds: b.skillCds || [0,0,0], stunTimer: b.stunTimer || 0, enemySlowTimer: b.enemySlowTimer || 0, invuln: b.invuln, wingPhase: b.wingPhase,
       flapCycle: b.flapCycle || 0, gustLife: b.gustLife || 0
     })),
     pipes: hostState.pipes.map(p => ({
@@ -1871,12 +2101,12 @@ function handleClientData(conn, data) {
     const player = hostState.players.find(p => p.peerId === conn.peer);
     if (!player) return;
     const b = hostState.birds[player.birdIndex];
-    if (b && b.alive && hostState.state === 'playing') {
+    if (b && b.alive && hostState.state === 'playing' && (b.stunTimer || 0) <= 0) {
       b.vy = FLAP; b.flapCycle = 0.001; b.gustLife = 1.0; beep(600, .08, 'square', .07);
     }
   } else if (data.type === 'skill') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
-    if (player) executeBirdSkill(hostState.birds[player.birdIndex]);
+    if (player) executeBirdSkill(hostState.birds[player.birdIndex], Number(data.skillIdx) || 0);
   } else if (data.type === 'adminState') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
     if (player) {
@@ -2057,7 +2287,7 @@ function openEvolutionModal() {
     const unlocked = prof.level >= ev.minLv, isCur = curEvo.id === ev.id;
     const cls = isCur ? 'evoRow current' : unlocked ? 'evoRow unlocked' : 'evoRow';
     const badge = isCur ? '✅ Đang dùng' : unlocked ? '🔓 Đã mở' : `🔒 Lv.${ev.minLv}`;
-    const skHtml = ev.skill ? `<div style="font-size:10.5px;color:#fde047;margin-top:2px">⚡ ${ev.skill.icon} <b>${ev.skill.name}</b> (${ev.skill.cd}s): ${ev.skill.desc}</div>` : '';
+    const skHtml = (ev.skills || []).map((sk, si) => `<div style="font-size:10.5px;color:#fde047;margin-top:2px">⚡ [S${si+1}] ${sk.icon} <b>${sk.name}</b> (${sk.cd}s): ${sk.desc}</div>`).join('');
     return `<div class="${cls}"><span class="evoLv">Lv.${ev.minLv}</span><div style="flex:1"><div style="font-weight:700">${ev.icon} ${ev.name}</div><div style="font-size:11px;opacity:.7">${ev.desc}</div>${skHtml}</div><span style="font-size:11px;font-weight:700;color:${isCur ? '#ffe066' : unlocked ? '#4ec0ca' : '#94a3b8'}">${badge}</span></div>`;
   }).join('');
   document.getElementById('evolutionPanel').classList.add('show');
@@ -2079,7 +2309,7 @@ function hostStart() {
   for (const b of hostState.birds) {
     b.y = H / 2; b.vy = 0; b.rot = 0; b.alive = true; b.score = 0;
     b.shield = false; b.slowTimer = 0; b.x2Timer = 0; b.ghostTimer = 0;
-    b.skillCd = 0; b.invuln = 1.2; b.flapCycle = 0; b.gustLife = 0;
+    b.skillCds = [0, 0, 0]; b.stunTimer = 0; b.enemySlowTimer = 0; b.boostVx = 0; b.knockVx = 0; b.invuln = 1.2; b.flapCycle = 0; b.gustLife = 0;
   }
   broadcastSnapshot(); updateStartOverlay();
   beep(880, .1, 'sine', .1); setTimeout(() => beep(1100, .12, 'sine', .1), 100);
@@ -2090,7 +2320,7 @@ function hostRestart() {
   for (const b of hostState.birds) {
     b.y = H / 2; b.vy = 0; b.rot = 0; b.alive = true; b.score = 0;
     b.shield = false; b.slowTimer = 0; b.x2Timer = 0; b.ghostTimer = 0;
-    b.skillCd = 0; b.invuln = 1.5; b.flapCycle = 0; b.gustLife = 0;
+    b.skillCds = [0, 0, 0]; b.stunTimer = 0; b.enemySlowTimer = 0; b.boostVx = 0; b.knockVx = 0; b.invuln = 1.5; b.flapCycle = 0; b.gustLife = 0;
   }
   hostState.pipes = []; hostState.spawnTimer = 0; hostState.deadT = 0; hostState.state = 'waiting'; hostState.survivalTime = 0;
   broadcastSnapshot(); showScreen(null);
@@ -2117,7 +2347,11 @@ function hostUpdate(dt) {
     if (b.slowTimer > 0) b.slowTimer = Math.max(0, b.slowTimer - dt);
     if (b.x2Timer > 0) b.x2Timer = Math.max(0, b.x2Timer - dt);
     if (b.ghostTimer > 0) b.ghostTimer = Math.max(0, b.ghostTimer - dt);
-    if (b.skillCd > 0) b.skillCd = Math.max(0, b.skillCd - dt);
+    if (b.skillCds) {
+      for (let si = 0; si < 3; si++) if (b.skillCds[si] > 0) b.skillCds[si] = Math.max(0, b.skillCds[si] - dt);
+    }
+    if (b.stunTimer > 0) b.stunTimer = Math.max(0, b.stunTimer - dt);
+    if (b.enemySlowTimer > 0) b.enemySlowTimer = Math.max(0, b.enemySlowTimer - dt);
     if (b.invuln > 0) b.invuln = Math.max(0, b.invuln - dt);
     if (b.flapCycle > 0) { b.flapCycle += dt * 2.75; if (b.flapCycle >= 1) b.flapCycle = 0; }
     if (b.gustLife > 0) b.gustLife = Math.max(0, b.gustLife - dt * 3.4);
@@ -2150,7 +2384,19 @@ function hostUpdate(dt) {
       const floor = H - GROUND - b.r; if (b.y > floor) { b.y = floor; b.vy = 0; }
       continue;
     }
-    b.vy += G * dt; b.y += b.vy * dt; b.rot = Math.max(-0.5, Math.min(1.4, b.vy / 600));
+    // Trọng lực: bị đối thủ làm chậm sẽ nặng hơn nhẹ; bị choáng rơi chậm hơn để không chết oan ngay lập tức nhưng mất quyền điều khiển
+    const gravMult = (b.stunTimer > 0) ? 0.45 : (b.enemySlowTimer > 0) ? 1.15 : 1.0;
+    b.vy += G * gravMult * dt; b.y += b.vy * dt; b.rot = Math.max(-0.5, Math.min(1.4, b.vy / 600));
+
+    // Vị trí ngang động: người chơi dẫn điểm / dùng skill tăng tốc vọt lên trước; bị tụt điểm / trúng skill làm chậm hoặc hất văng sẽ tụt lại sau lưng
+    const avgScore = hostState.birds.reduce((s, x) => s + x.score, 0) / Math.max(1, hostState.birds.length);
+    const scoreLeadOffset = Math.max(-36, Math.min(68, (b.score - avgScore) * 6.5));
+    const slowPenalty = (b.enemySlowTimer > 0) ? -38 : 0;
+    const targetX = Math.max(46, Math.min(220, 110 + scoreLeadOffset + slowPenalty));
+    b.x += (targetX - b.x) * Math.min(1, dt * 2.4) + ((b.boostVx || 0) + (b.knockVx || 0)) * dt;
+    b.x = Math.max(42, Math.min(235, b.x));
+    b.boostVx = (b.boostVx || 0) * Math.pow(0.18, dt);
+    b.knockVx = (b.knockVx || 0) * Math.pow(0.16, dt);
 
     for (const p of hostState.pipes) {
       if (p.pu && !p.pu.taken) {
@@ -2435,6 +2681,20 @@ function drawBird(b, isMe, t) {
     ctx.save(); ctx.strokeStyle = '#00e0ff'; ctx.shadowColor = '#00e0ff'; ctx.shadowBlur = 15; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(b.x, b.y, radius + 14, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   }
+  if ((b.stunTimer || 0) > 0 && b.alive) {
+    ctx.save();
+    ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#fde047'; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3;
+    const stTxt = `💫 CHOÁNG ${b.stunTimer.toFixed(1)}s`;
+    ctx.strokeText(stTxt, b.x, b.y - 26); ctx.fillText(stTxt, b.x, b.y - 26);
+    ctx.restore();
+  } else if ((b.enemySlowTimer || 0) > 0 && b.alive) {
+    ctx.save();
+    ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3;
+    ctx.strokeText('🐌 BỊ CHẬM', b.x, b.y - 24); ctx.fillText('🐌 BỊ CHẬM', b.x, b.y - 24);
+    ctx.restore();
+  }
 }
 
 function render() {
@@ -2512,27 +2772,34 @@ function render() {
    ========================================================= */
 function doFlap() {
   initAudio();
+  const meSnap = (snap.birds || [])[myBirdIndex];
+  if (meSnap && (meSnap.stunTimer || 0) > 0) return; // Bị choáng mất khả năng điều khiển!
   if (isHost) {
     if (hostState && hostState.state === 'playing') {
       const b = hostState.birds[myBirdIndex];
-      if (b && b.alive) { b.vy = FLAP; b.flapCycle = 0.001; b.gustLife = 1.0; beep(600, .08, 'square', .07); }
+      if (b && b.alive && (b.stunTimer || 0) <= 0) { b.vy = FLAP; b.flapCycle = 0.001; b.gustLife = 1.0; beep(600, .08, 'square', .07); }
     }
   } else if (hostConn && hostConn.open) {
     hostConn.send({ type: 'flap' });
   }
 }
-function doSkill() {
+function doSkill(skillIdx = 0) {
   initAudio();
-  if (isHost) { if (hostState && hostState.state === 'playing') executeBirdSkill(hostState.birds[myBirdIndex]); }
-  else if (hostConn && hostConn.open) hostConn.send({ type: 'skill' });
+  if (isHost) { if (hostState && hostState.state === 'playing') executeBirdSkill(hostState.birds[myBirdIndex], skillIdx); }
+  else if (hostConn && hostConn.open) hostConn.send({ type: 'skill', skillIdx });
 }
-document.getElementById('skillBtn').addEventListener('mousedown', e => { e.stopPropagation(); e.preventDefault(); doSkill(); });
-document.getElementById('skillBtn').addEventListener('touchstart', e => { e.stopPropagation(); e.preventDefault(); doSkill(); }, { passive: false });
+['skillBtn', 'skillBtn2', 'skillBtn3'].forEach((btnId, idx) => {
+  const el = document.getElementById(btnId);
+  el.addEventListener('mousedown', e => { e.stopPropagation(); e.preventDefault(); doSkill(idx); });
+  el.addEventListener('touchstart', e => { e.stopPropagation(); e.preventDefault(); doSkill(idx); }, { passive: false });
+});
 
 addEventListener('keydown', e => {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); doFlap(); }
-  else if (e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); doSkill(); }
+  else if (e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); doSkill(0); }
+  else if (e.code === 'KeyR') { e.preventDefault(); doSkill(1); }
+  else if (e.code === 'KeyT') { e.preventDefault(); doSkill(2); }
 });
 c.addEventListener('mousedown', e => { e.preventDefault(); doFlap(); });
 c.addEventListener('touchstart', e => { e.preventDefault(); doFlap(); }, { passive: false });
