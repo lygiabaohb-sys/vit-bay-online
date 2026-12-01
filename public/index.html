@@ -114,11 +114,16 @@
   .skillActionBtn:active{transform:scale(0.94)}
   .skillActionBtn.onCd{background:rgba(15,23,42,.82);border-color:rgba(255,255,255,.25);color:#94a3b8;box-shadow:none;cursor:default}
 
-  #chatBox{position:fixed;bottom:10px;left:10px;width:190px;max-width:52vw;z-index:60;display:flex;flex-direction:column;gap:4px}
+  #chatBox{position:fixed;bottom:10px;left:10px;width:225px;max-width:60vw;z-index:65;display:flex;flex-direction:column;gap:4px}
   #chatBox.collapsed{width:auto}
-  #chatBox.collapsed #chatMessages,#chatBox.collapsed #chatInputWrap{display:none}
-  #chatToggleBtn{align-self:flex-start;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.28);padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  #chatMessages{background:rgba(0,0,0,.52);border-radius:8px;padding:5px 7px;max-height:68px;overflow-y:auto;font-size:11px;line-height:1.3;display:flex;flex-direction:column;gap:2px;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  #chatBox.collapsed #chatMessages,#chatBox.collapsed #inRoomWorldMessages,#chatBox.collapsed #chatInputWrap,#chatBox.collapsed .chatChannelTabs{display:none}
+  .chatTopBar{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+  #chatToggleBtn{padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+  .chatChannelTabs{display:flex;gap:3px;background:rgba(15,23,42,.78);padding:2px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+  .chatChanBtn{padding:3px 7px;border-radius:999px;border:none;background:transparent;color:#cbd5e1;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .chatChanBtn.active{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff}
+  .chatChanBtn.active.world{background:linear-gradient(135deg,#d97706,#f59e0b);color:#111}
+  #chatMessages,#inRoomWorldMessages{max-height:115px;overflow-y:auto;background:rgba(0,0,0,.5);border-radius:10px;padding:6px 8px;color:#fff;font-size:11.5px;display:flex;flex-direction:column;gap:3px;backdrop-filter:blur(4px)}
   .chatLine .who{font-weight:700;margin-right:4px}
   #chatInputWrap{display:flex;gap:4px}
   #chatInput{flex:1;min-width:0;padding:5px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.58);color:#fff;font-size:12px;outline:none;margin:0}
@@ -226,10 +231,17 @@
 </div>
 
 <div id="chatBox" class="hidden">
-  <button id="chatToggleBtn" title="Thu gọn / Mở rộng chat">💬 Thu gọn</button>
+  <div class="chatTopBar">
+    <button id="chatToggleBtn" title="Thu gọn / Mở rộng chat">💬 Thu gọn</button>
+    <div class="chatChannelTabs">
+      <button id="chatModeRoomBtn" class="chatChanBtn active" type="button">🏠 Phòng</button>
+      <button id="chatModeWorldBtn" class="chatChanBtn" type="button">🌍 Thế Giới</button>
+    </div>
+  </div>
   <div id="chatMessages"></div>
+  <div id="inRoomWorldMessages" class="hidden"></div>
   <div id="chatInputWrap">
-    <input type="text" id="chatInput" maxlength="60" placeholder="Chat phòng...">
+    <input type="text" id="chatInput" maxlength="80" placeholder="Chat trong phòng...">
     <button id="chatSendBtn">Gửi</button>
   </div>
 </div>
@@ -1302,6 +1314,8 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
 
   if (visibleMsgs.length === 0) {
     box.innerHTML = '<div class="wcLine" style="opacity:.6">Chưa có tin nhắn mới (tin nhắn tự ẩn sau 15s)...</div>';
+    const inRoomWorldBox = document.getElementById('inRoomWorldMessages');
+    if (inRoomWorldBox) inRoomWorldBox.innerHTML = '<div class="chatLine" style="opacity:.6">Chưa có tin Thế Giới mới (tự ẩn sau 15s)...</div>';
     return;
   }
 
@@ -1332,6 +1346,23 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
     box.scrollTop = prevScrollTop;
   }
 
+  // Đồng bộ luôn sang ô Kênh Thế Giới bên trong phòng chơi
+  const inRoomWorldBox = document.getElementById('inRoomWorldMessages');
+  if (inRoomWorldBox) {
+    const nearBot2 = forceScroll || (inRoomWorldBox.scrollHeight - inRoomWorldBox.scrollTop - inRoomWorldBox.clientHeight < 48);
+    const prevTop2 = inRoomWorldBox.scrollTop;
+    inRoomWorldBox.innerHTML = visibleMsgs.map(m => {
+      const evo = getEvolution(m.level || 1);
+      if (m.isSystem) return `<div class="chatLine"><span class="wcSysTag">🔔</span><span class="wcSysText">${escapeHtml(m.text || '')}</span></div>`;
+      const admPrefix = m.isAdmin ? '<span class="admTag">ADM</span>' : '';
+      const nameCol = m.isAdmin ? '#f87171' : '#fde047';
+      const body = m.isAdmin ? `<span class="admChatText">${escapeHtml(m.text || '')}</span>` : escapeHtml(m.text || '');
+      return `<div class="chatLine">${admPrefix}<span class="who" style="color:${nameCol}">${evo.icon}${escapeHtml(m.name || '?')}:</span>${body}</div>`;
+    }).join('');
+    if (nearBot2) requestAnimationFrame(() => { inRoomWorldBox.scrollTop = inRoomWorldBox.scrollHeight; });
+    else inRoomWorldBox.scrollTop = prevTop2;
+  }
+
   box.querySelectorAll('[data-wc-join]').forEach(btn => {
     btn.addEventListener('click', () => {
       const rNum = parseInt(btn.dataset.wcJoin, 10);
@@ -1346,7 +1377,8 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
 
 // Tự động dọn tin nhắn quá 15 giây mỗi 1 giây
 setInterval(() => {
-  if (cachedWorldChatMsgs.length > 0 && !document.getElementById('onlineLobbyScreen').classList.contains('hidden')) {
+  const lobbyOpen = !document.getElementById('onlineLobbyScreen').classList.contains('hidden');
+  if (cachedWorldChatMsgs.length > 0 && (lobbyOpen || inRoom)) {
     renderWorldChat(cachedWorldChatMsgs, false);
   }
 }, 1000);
@@ -1875,7 +1907,22 @@ document.getElementById('btnShareWorldChat').addEventListener('click', () => {
 /* =========================================================
    KẾT NỐI PHÒNG ONLINE & TỰ ĐỘNG CHUYỂN CHỦ PHÒNG (HOST MIGRATION)
    ========================================================= */
+let isConnectingRoom = false;
+let clientJoinRetryTimer = null;
+let clientConnectWatchdog = null;
+
+function clearClientJoinTimers() {
+  if (clientJoinRetryTimer) { clearInterval(clientJoinRetryTimer); clientJoinRetryTimer = null; }
+  if (clientConnectWatchdog) { clearTimeout(clientConnectWatchdog); clientConnectWatchdog = null; }
+}
+
 function enterRoom(roomNum) {
+  if (isConnectingRoom) return;
+  isConnectingRoom = true;
+  clearClientJoinTimers();
+  if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+  connections = []; hostConn = null;
+
   gameMode = 'online';
   myName = onlineProfile.name || 'Người chơi';
   myRoomNum = roomNum;
@@ -1883,6 +1930,7 @@ function enterRoom(roomNum) {
   document.getElementById('onlineStatus').textContent = `Đang kết nối phòng P${roomNum}...`;
 
   if (typeof Peer === 'undefined' || window.peerLoadFailed) {
+    isConnectingRoom = false;
     document.getElementById('onlineStatus').textContent = 'Không tải được PeerJS. Thử "Chơi Offline".';
     return;
   }
@@ -1892,20 +1940,22 @@ function enterRoom(roomNum) {
 
   let p;
   try { p = new Peer(hostId, peerOpts); }
-  catch (e) { document.getElementById('onlineStatus').textContent = 'Lỗi: ' + e.message; return; }
+  catch (e) { isConnectingRoom = false; document.getElementById('onlineStatus').textContent = 'Lỗi: ' + e.message; return; }
 
   let settled = false;
   const timeout = setTimeout(() => {
     if (!settled) {
       settled = true;
+      isConnectingRoom = false;
       try { p.destroy(); } catch (e) {}
-      document.getElementById('onlineStatus').textContent = 'Hết thời gian kết nối.';
+      document.getElementById('onlineStatus').textContent = 'Hết thời gian kết nối. Hãy thử bấm lại.';
     }
-  }, 12000);
+  }, 10000);
 
   p.on('open', id => {
     if (settled) return;
     settled = true; clearTimeout(timeout);
+    isConnectingRoom = false;
     peer = p; isHost = true; myPeerId = id; inRoom = true;
     setupHost();
   });
@@ -1918,34 +1968,87 @@ function enterRoom(roomNum) {
       connectAsClient(roomNum);
     } else {
       settled = true; clearTimeout(timeout);
+      isConnectingRoom = false;
       document.getElementById('onlineStatus').textContent = 'Lỗi: ' + err.type;
     }
   });
 }
 
 function connectAsClient(roomNum) {
+  clearClientJoinTimers();
   document.getElementById('onlineStatus').textContent = `Đang vào phòng P${roomNum}...`;
   const hostId = `chimv9-${GROUP}-r${roomNum}`;
   const peerOpts = getAutoPeerOpts();
   let p;
   try { p = new Peer(peerOpts); }
-  catch (e) { document.getElementById('onlineStatus').textContent = 'Lỗi: ' + e.message; return; }
+  catch (e) { isConnectingRoom = false; document.getElementById('onlineStatus').textContent = 'Lỗi: ' + e.message; return; }
+
+  let joinedDone = false;
+  clientConnectWatchdog = setTimeout(() => {
+    if (!joinedDone) {
+      clearClientJoinTimers();
+      isConnectingRoom = false;
+      try { p.destroy(); } catch (e) {}
+      if (peer === p) peer = null;
+      hostConn = null;
+      document.getElementById('onlineStatus').textContent = `⚠️ Không kết nối được Chủ phòng P${roomNum}. Hãy thử lại hoặc chọn phòng khác!`;
+      showToast(`⚠️ Phòng P${roomNum} phản hồi chậm, hãy thử vào lại!`);
+    }
+  }, 9500);
 
   p.on('open', id => {
     peer = p; isHost = false; myPeerId = id;
-    const conn = p.connect(hostId, { reliable: false });
+    // Dùng kênh reliable:true để không bao giờ rớt gói join / respawn / chat / transferHost
+    const conn = p.connect(hostId, { reliable: true });
     hostConn = conn;
+
+    const sendJoinPacket = () => {
+      if (joinedDone || !conn || !conn.open) return;
+      try {
+        conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
+      } catch (e) {}
+    };
+
     conn.on('open', () => {
-      conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
-      inRoom = true;
-      registerRoomPresence(roomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
+      sendJoinPacket();
+      // Tự gửi lại gói join mỗi 800ms (tối đa 6 lần) nếu Host mở kênh chậm hơn Client
+      let tries = 0;
+      clientJoinRetryTimer = setInterval(() => {
+        tries++;
+        if (joinedDone || tries >= 6 || !conn.open) { clearInterval(clientJoinRetryTimer); clientJoinRetryTimer = null; return; }
+        sendJoinPacket();
+      }, 800);
     });
-    conn.on('data', handleHostMessage);
+
+    conn.on('data', data => {
+      if (data && data.type === 'joined') {
+        joinedDone = true;
+        isConnectingRoom = false;
+        inRoom = true;
+        clearClientJoinTimers();
+        registerRoomPresence(roomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
+      }
+      handleHostMessage(data);
+    });
+
+    conn.on('error', () => {
+      if (!joinedDone) {
+        clearClientJoinTimers();
+        isConnectingRoom = false;
+        document.getElementById('onlineStatus').textContent = `⚠️ Lỗi kết nối tới phòng P${roomNum}, hãy thử lại.`;
+      }
+    });
+
     conn.on('close', () => {
+      clearClientJoinTimers();
+      isConnectingRoom = false;
       if (inRoom) handleHostDisconnectedMigration();
     });
   });
+
   p.on('error', err => {
+    clearClientJoinTimers();
+    isConnectingRoom = false;
     document.getElementById('onlineStatus').textContent = 'Không thể vào phòng: ' + err.type;
   });
 }
@@ -2010,11 +2113,13 @@ function setupHost() {
   registerRoomPresence(myRoomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
 
   peer.on('connection', conn => {
-    conn.on('open', () => {
-      connections.push(conn);
-      conn.on('data', data => handleClientData(conn, data));
-      conn.on('close', () => handleClientDisconnect(conn));
-    });
+    const ensureTracked = () => {
+      if (!connections.includes(conn)) connections.push(conn);
+    };
+    conn.on('open', () => { ensureTracked(); });
+    conn.on('data', data => { ensureTracked(); handleClientData(conn, data); });
+    conn.on('close', () => handleClientDisconnect(conn));
+    conn.on('error', () => handleClientDisconnect(conn));
   });
   showScreen(null);
   startHostLoop();
@@ -2101,6 +2206,8 @@ function respawnHostBird(peerId) {
   spawnParticles(b.x, b.y, '#38bdf8', 14);
   skillWaves.push({ x: b.x, y: b.y, r: 10, maxR: 110, color: '#38bdf8', life: 0.45, maxLife: 0.45, label: '🔄 Hồi sinh!' });
   if (peerId === myPeerId) { myDeathAwarded = false; prevMyBirdAlive = true; }
+  snap = hostSnapshot();
+  lastOverlaySig = '';
   broadcastSnapshot();
   updateStartOverlay();
 }
@@ -2179,7 +2286,7 @@ function removeHostPlayer(peerId) {
   }
   const myIdx = hostState.players.findIndex(p => p.peerId === myPeerId);
   myBirdIndex = myIdx >= 0 ? myIdx : 0;
-  if (hostState.state === 'playing' && hostState.birds.length > 0 && hostState.birds.every(b => !b.alive)) {
+  if (gameMode === 'offline' && hostState.state === 'playing' && hostState.birds.length > 0 && hostState.birds.every(b => !b.alive)) {
     hostState.state = 'dead';
     hostState.deadT = 0;
   }
@@ -2190,8 +2297,9 @@ function removeHostPlayer(peerId) {
 
 function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = false, godMode = false) {
   removeHostPlayer(peerId);
-  const openPeers = new Set(connections.filter(c => c.open).map(c => c.peer));
+  const openPeers = new Set(connections.filter(c => c.open || c.peer === peerId).map(c => c.peer));
   openPeers.add(myPeerId);
+  openPeers.add(peerId);
   for (let i = hostState.players.length - 1; i >= 0; i--) {
     if (!openPeers.has(hostState.players[i].peerId)) removeHostPlayer(hostState.players[i].peerId);
   }
@@ -2440,12 +2548,18 @@ function handleHostMessage(data) {
     showToast(data.msg || 'Không thể vào phòng.');
     leaveRoom();
   } else if (data.type === 'state') {
+    const prevAliveMap = new Map((snap.birds || []).map(b => [b.peerId, !!b.alive]));
     snap = data.snapshot;
     clientLastNetAt = performance.now();
     const meIdx = (snap.players || []).findIndex(p => p.peerId === myPeerId);
     if (meIdx >= 0) myBirdIndex = meIdx;
     const activeIds = new Set((snap.birds || []).map(b => b.peerId));
     for (const k of clientVisualBirds.keys()) if (!activeIds.has(k)) clientVisualBirds.delete(k);
+    for (const b of (snap.birds || [])) {
+      if (b.alive && prevAliveMap.get(b.peerId) === false) {
+        clientVisualBirds.set(b.peerId, { x: b.x, y: b.y, rot: 0, flapCycle: 0.001 });
+      }
+    }
   } else if (data.type === 'chat') {
     appendChat(data.name, data.color, data.text, !!data.isAdmin);
   } else if (data.type === 'deathNotice') {
@@ -2804,7 +2918,7 @@ function hostUpdate(dt) {
   }
 
   hostState.pipes = hostState.pipes.filter(p => p.x + PIPE_W > -20);
-  if (hostState.birds.length > 0 && hostState.birds.every(b => !b.alive)) {
+  if (gameMode === 'offline' && hostState.birds.length > 0 && hostState.birds.every(b => !b.alive)) {
     hostState.state = 'dead'; hostState.deadT = 0; broadcastSnapshot();
   }
 }
@@ -3605,10 +3719,33 @@ function relayChat(name, color, text, fromAdmin = false) {
   const msg = { type: 'chat', name, color, text, isAdmin: fromAdmin };
   for (const c of connections) if (c.open) c.send(msg);
 }
+let inRoomChatChannel = 'room'; // 'room' | 'world'
+function setInRoomChatChannel(ch) {
+  inRoomChatChannel = (ch === 'world') ? 'world' : 'room';
+  const isWorld = (inRoomChatChannel === 'world');
+  document.getElementById('chatModeRoomBtn').classList.toggle('active', !isWorld);
+  document.getElementById('chatModeWorldBtn').classList.toggle('active', isWorld);
+  document.getElementById('chatModeWorldBtn').classList.toggle('world', isWorld);
+  document.getElementById('chatMessages').classList.toggle('hidden', isWorld);
+  document.getElementById('inRoomWorldMessages').classList.toggle('hidden', !isWorld);
+  chatInput.placeholder = isWorld ? 'Chat Kênh Thế Giới...' : 'Chat trong phòng...';
+  if (isWorld) {
+    startLobbyRealtimeListeners();
+    renderWorldChat(cachedWorldChatMsgs, true);
+  }
+}
+document.getElementById('chatModeRoomBtn').addEventListener('click', () => setInRoomChatChannel('room'));
+document.getElementById('chatModeWorldBtn').addEventListener('click', () => setInRoomChatChannel('world'));
+
 function sendChat() {
   const text = chatInput.value.trim(); if (!text) return;
   initAudio(); chatInput.value = '';
-  const myColor = hostState && hostState.players.find(p => p.peerId === myPeerId)?.color || '#fff';
+  if (inRoomChatChannel === 'world' && gameMode === 'online') {
+    sendWorldChatMessage(text);
+    return;
+  }
+  const myColor = (hostState && hostState.players.find(p => p.peerId === myPeerId)?.color)
+    || ((snap.players || []).find(p => p.peerId === myPeerId)?.color) || '#fff';
   if (gameMode === 'offline') appendChat(myName, myColor, text, isAdmin);
   else if (isHost) relayChat(myName, myColor, text, isAdmin);
   else if (hostConn && hostConn.open) hostConn.send({ type: 'chat', text, isAdmin });
@@ -3647,6 +3784,8 @@ document.getElementById('againBtn').addEventListener('click', () => {
 
 function leaveRoom(returnToLobby = true) {
   stopActiveLoop();
+  clearClientJoinTimers();
+  isConnectingRoom = false;
   const wasOnline = (gameMode === 'online');
   const oldRoom = myRoomNum;
   const oldPeerId = myPeerId;
@@ -3692,7 +3831,16 @@ function doSelfRespawn() {
     hostConn.send({ type: 'respawn' });
   }
 }
-document.getElementById('selfRespawnBtn').addEventListener('click', e => { e.stopPropagation(); doSelfRespawn(); });
+let lastRespawnClickAt = 0;
+function triggerSelfRespawnSafe(e) {
+  if (e) { e.stopPropagation(); e.preventDefault(); }
+  const now = Date.now();
+  if (now - lastRespawnClickAt < 350) return;
+  lastRespawnClickAt = now;
+  doSelfRespawn();
+}
+document.getElementById('selfRespawnBtn').addEventListener('click', triggerSelfRespawnSafe);
+document.getElementById('selfRespawnBtn').addEventListener('touchstart', triggerSelfRespawnSafe, { passive: false });
 
 function openHostTransferModal() {
   const listEl = document.getElementById('hostTransferList');
