@@ -175,6 +175,15 @@
   .wcSysTag{display:inline-block;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-size:10px;font-weight:900;padding:1px 5px;border-radius:4px;margin-right:4px;border:1px solid #6ee7b7;vertical-align:middle}
   .wcSysText{color:#a7f3d0;font-weight:700}
   .transferRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);margin-bottom:8px}
+  #friendDmBox{margin-top:10px;padding:10px;border-radius:12px;background:rgba(15,23,42,.88);border:1px solid rgba(56,189,248,.45)}
+  #friendDmHeader{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:12.5px;font-weight:800;color:#7dd3fc}
+  #friendDmMessages{max-height:145px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:8px;background:rgba(0,0,0,.38);margin-bottom:7px;font-size:12px}
+  .dmBubble{padding:5px 8px;border-radius:9px;max-width:86%;line-height:1.35;word-break:break-word}
+  .dmBubble.me{align-self:flex-end;background:rgba(14,165,233,.32);border:1px solid rgba(56,189,248,.45);color:#f0f9ff}
+  .dmBubble.them{align-self:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#f8fafc}
+  .dmInputRow{display:flex;gap:6px}
+  .dmInputRow input{flex:1;margin:0;padding:7px 10px;font-size:12.5px;max-width:none}
+  #friendInviteBanner{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:440;width:min(92vw,390px);background:linear-gradient(135deg,rgba(15,23,42,.97),rgba(30,58,138,.96));border:2px solid #38bdf8;color:#fff;padding:10px 12px;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -197,6 +206,13 @@
 <div id="modeBadge" class="hidden">🦆 Vịt Bay</div>
 <div id="toastMsg" class="hidden"></div>
 <div id="serverAnnounceBanner" class="hidden"></div>
+<div id="friendInviteBanner" class="hidden">
+  <div id="friendInviteText" style="flex:1;font-weight:700;line-height:1.35"></div>
+  <div style="display:flex;gap:5px;flex-shrink:0">
+    <button id="friendInviteActionBtn" class="miniBtn gold">🚪 Vào ngay</button>
+    <button id="friendInviteCloseBtn" class="miniBtn red">✕</button>
+  </div>
+</div>
 <div id="roomDeathTicker" class="hidden"><span id="roomDeathTickerText"></span></div>
 <div id="selfRespawnWrap" class="hidden">
   <button id="selfRespawnBtn">🔄 Chơi lại từ đầu</button>
@@ -205,6 +221,8 @@
 <button id="adminFabBtn" class="hidden">👑 Quyền ADM</button>
 
 <div id="ui">
+  <button id="uiFriendsBtn" title="Danh sách Bạn bè">👥</button>
+  <button id="uiSkinBtn" title="Chọn ngoại hình chim">🦋</button>
   <button id="lbBtn" title="Bảng xếp hạng Top 10">🏆</button>
   <button id="bgBtn" title="Tải ảnh nền">🖼️</button>
   <button id="themeBtn" title="Đổi chủ đề">🎨</button>
@@ -279,6 +297,10 @@
     <button id="menuLbBtn" class="btn btn-gold">🏆 Bảng Top 10</button>
     <button id="menuEvoBtn" class="btn btn-secondary">🐉 11 Bậc & Skill</button>
   </div>
+  <div class="menuRowBtns" style="margin-top:4px">
+    <button id="menuSkinBtn" class="btn btn-secondary">🦋 Chọn Ngoại Hình</button>
+    <button id="menuFriendsBtn" class="btn btn-secondary">👥 Danh Sách Bạn Bè</button>
+  </div>
 </div>
 
 <!-- 2. ONLINE AUTH SCREEN (HIỆN KHI ẤN CHƠI ONLINE NẾU CHƯA ĐĂNG NHẬP) -->
@@ -317,6 +339,7 @@
         </div>
       </div>
       <div class="lobbyHeaderBtns">
+        <button id="lobbySkinBtn" class="miniBtn gold">🦋 Ngoại hình</button>
         <button id="lobbyFriendsBtn" class="miniBtn">👥 Bạn Bè (<span id="friendCountBadge">0</span>)</button>
         <button id="lobbyLogoutBtn" class="miniBtn red">Đăng xuất</button>
         <button id="backFromLobbyBtn" class="miniBtn">← Menu</button>
@@ -428,8 +451,22 @@
       <div style="font-size:11px;color:#7dd3fc;font-weight:700;margin-bottom:5px">Người chơi cùng phòng hiện tại:</div>
       <div id="inRoomPlayersForFriend"></div>
     </div>
-    <div style="font-size:11px;color:#fde047;font-weight:700;margin-bottom:5px">Bạn bè đã lưu:</div>
+    <div style="font-size:11px;color:#fde047;font-weight:700;margin-bottom:5px">Bạn bè đã lưu (bấm Nhắn tin hoặc Mời vào phòng):</div>
     <div id="friendsListContainer"></div>
+    <div id="friendDmBox" class="hidden">
+      <div id="friendDmHeader">
+        <span id="friendDmTitle">💬 Nhắn tin</span>
+        <div style="display:flex;gap:5px">
+          <button id="friendDmInviteBtn" class="miniBtn gold" type="button">📨 Mời phòng</button>
+          <button id="friendDmCloseBtn" class="miniBtn red" type="button">✕</button>
+        </div>
+      </div>
+      <div id="friendDmMessages"><div class="empty" style="padding:8px">Chưa có tin nhắn nào</div></div>
+      <div class="dmInputRow">
+        <input type="text" id="friendDmInput" maxlength="100" placeholder="Nhập tin nhắn gửi bạn...">
+        <button id="friendDmSendBtn" class="miniBtn gold" type="button">Gửi</button>
+      </div>
+    </div>
     <button class="closeBtn" id="friendsCloseBtn">Đóng</button>
   </div>
 </div>
@@ -775,10 +812,12 @@ function applyAdminLiveState() {
   if (!isAdmin) return;
   if (isHost && hostState && hostState.birds[myBirdIndex]) {
     hostState.birds[myBirdIndex].level = adminMorphLevel;
+    hostState.birds[myBirdIndex].skinLevel = adminMorphLevel;
     hostState.birds[myBirdIndex].isAdmin = true;
     hostState.birds[myBirdIndex].godMode = adminGodMode;
     if (hostState.players[myBirdIndex]) {
       hostState.players[myBirdIndex].level = adminMorphLevel;
+      hostState.players[myBirdIndex].skinLevel = adminMorphLevel;
       hostState.players[myBirdIndex].isAdmin = true;
     }
     broadcastSnapshot();
@@ -799,9 +838,12 @@ const onlineProfile = {
   friends: (() => { try { return JSON.parse(lsGet('chim_friends', '[]')) || []; } catch (e) { return []; } })()
 };
 
+onlineProfile.skinLevel = parseInt(lsGet('chim_online_skin_lv', '0'), 10) || 0;
+
 const offlineProfile = {
   name: lsGet('chim_offline_name', '') || '',
   level: Math.min(MAX_LEVEL, Math.max(1, parseInt(lsGet('chim_offline_lv', '1'), 10) || 1)),
+  skinLevel: parseInt(lsGet('chim_offline_skin_lv', '0'), 10) || 0,
   xp: Math.max(0, parseInt(lsGet('chim_offline_xp', '0'), 10) || 0),
   bestScore: Math.max(0, parseInt(lsGet('chim_offline_best', '0'), 10) || 0),
   totalScore: Math.max(0, parseInt(lsGet('chim_offline_total', '0'), 10) || 0),
@@ -810,6 +852,49 @@ const offlineProfile = {
 
 function getActiveProfile(mode = gameMode) {
   return mode === 'offline' ? offlineProfile : onlineProfile;
+}
+
+function getEffectiveSkinLevel(mode = gameMode) {
+  if (isAdmin) return adminMorphLevel;
+  const prof = getActiveProfile(mode);
+  const lv = Math.min(MAX_LEVEL, Math.max(1, Number(prof.level) || 1));
+  const chosen = Number(prof.skinLevel) || 0;
+  if (chosen >= 1 && chosen <= lv) return chosen;
+  return lv;
+}
+
+function selectBirdSkin(minLv, mode = profileViewMode) {
+  const prof = getActiveProfile(mode);
+  const lv = Math.min(MAX_LEVEL, Math.max(1, Number(prof.level) || 1));
+  const target = Number(minLv) || 0;
+  if (target > 0 && target > lv && !isAdmin) {
+    showToast(`🔒 Cần đạt Lv.${target} để mở khóa ngoại hình này!`);
+    return;
+  }
+  if (isAdmin && target > 0) {
+    adminMorphLevel = target;
+    applyAdminLiveState();
+  } else {
+    prof.skinLevel = target;
+    if (mode === 'offline') saveLocalOfflineProfile();
+    else syncOnlineProfileToCloud();
+    // Cập nhật ngay trong phòng nếu đang chơi cùng chế độ
+    if (inRoom && gameMode === mode) {
+      const effSkin = getEffectiveSkinLevel(mode);
+      if (isHost && hostState && hostState.birds[myBirdIndex]) {
+        hostState.birds[myBirdIndex].skinLevel = effSkin;
+        if (hostState.players[myBirdIndex]) hostState.players[myBirdIndex].skinLevel = effSkin;
+        broadcastSnapshot();
+      } else if (!isHost && hostConn && hostConn.open) {
+        hostConn.send({ type: 'setSkin', skinLevel: effSkin });
+      }
+    }
+  }
+  renderProfileCard();
+  renderLobbyHeader();
+  openEvolutionModal();
+  const ev = getEvolution(target > 0 ? target : lv);
+  showToast(target === 0 ? `🔄 Đã bật tự động ngoại hình theo cấp (${ev.icon} ${ev.name})` : `🦋 Đã đổi ngoại hình: ${ev.icon} ${ev.name}!`);
 }
 
 function resetOnlineProfileState(clearStorage = false) {
@@ -821,10 +906,11 @@ function resetOnlineProfileState(clearStorage = false) {
   onlineProfile.bestScore = 0;
   onlineProfile.totalScore = 0;
   onlineProfile.gamesPlayed = 0;
+  onlineProfile.skinLevel = 0;
   onlineProfile.friends = [];
   if (clearStorage) {
     try {
-      ['chim_online_owner_uid','chim_online_name','chim_online_lv','chim_online_xp','chim_online_best','chim_online_total','chim_online_games','chim_friends'].forEach(k => localStorage.removeItem(k));
+      ['chim_online_owner_uid','chim_online_name','chim_online_lv','chim_online_skin_lv','chim_online_xp','chim_online_best','chim_online_total','chim_online_games','chim_friends'].forEach(k => localStorage.removeItem(k));
     } catch (e) {}
   }
 }
@@ -833,6 +919,7 @@ function saveLocalOnlineProfile() {
   if (!onlineProfile.uid || isAdmin) return;
   lsSet('chim_online_owner_uid', String(onlineProfile.uid));
   lsSet('chim_online_lv', String(onlineProfile.level));
+  lsSet('chim_online_skin_lv', String(onlineProfile.skinLevel || 0));
   lsSet('chim_online_xp', String(onlineProfile.xp));
   lsSet('chim_online_best', String(onlineProfile.bestScore));
   lsSet('chim_online_total', String(onlineProfile.totalScore));
@@ -843,6 +930,7 @@ function saveLocalOnlineProfile() {
 
 function saveLocalOfflineProfile() {
   lsSet('chim_offline_lv', String(offlineProfile.level));
+  lsSet('chim_offline_skin_lv', String(offlineProfile.skinLevel || 0));
   lsSet('chim_offline_xp', String(offlineProfile.xp));
   lsSet('chim_offline_best', String(offlineProfile.bestScore));
   lsSet('chim_offline_total', String(offlineProfile.totalScore));
@@ -858,6 +946,7 @@ async function syncOnlineProfileToCloud() {
       name: onlineProfile.name,
       photoURL: onlineProfile.photoURL || '',
       level: onlineProfile.level,
+      skinLevel: onlineProfile.skinLevel || 0,
       xp: onlineProfile.xp,
       bestScore: onlineProfile.bestScore,
       totalScore: onlineProfile.totalScore,
@@ -911,6 +1000,7 @@ async function loadAndMergeCloudOnlineProfile(user) {
       }
 
       if (cloud.name && !isAdmin) onlineProfile.name = String(cloud.name).slice(0, 16);
+      if (cloud.skinLevel !== undefined) onlineProfile.skinLevel = Math.min(onlineProfile.level, Math.max(0, Number(cloud.skinLevel) || 0));
       if (cloud.themeIdx !== undefined) {
         themeIdx = Number(cloud.themeIdx) || 0;
         theme = THEMES[THEME_ORDER[themeIdx % THEME_ORDER.length]];
@@ -975,7 +1065,7 @@ function awardMatchProgress(score, survivalTime) {
 function renderProfileCard() {
   const isOffView = (profileViewMode === 'offline');
   const prof = isOffView ? offlineProfile : onlineProfile;
-  const evo = getEvolution(prof.level);
+  const evo = getEvolution(getEffectiveSkinLevel(profileViewMode));
 
   document.getElementById('tabOnlineProfile').classList.toggle('active', !isOffView);
   document.getElementById('tabOfflineProfile').classList.toggle('active', isOffView);
@@ -1021,7 +1111,7 @@ function renderProfileCard() {
 }
 
 function renderLobbyHeader() {
-  const evo = getEvolution(onlineProfile.level);
+  const evo = getEvolution(getEffectiveSkinLevel('online'));
   document.getElementById('lobbyUserName').textContent = onlineProfile.name || 'Người chơi';
   document.getElementById('lobbyUserLv').textContent = `Lv.${onlineProfile.level}`;
   document.getElementById('lobbyUserTitle').textContent = `${evo.icon} ${evo.name}`;
@@ -1170,6 +1260,7 @@ document.getElementById('lobbyLogoutBtn').addEventListener('click', async () => 
   adminGodMode = false;
   currentUser = null;
   welcomedOnlineUid = '';
+  inboxSubscribedKey = '';
   resetOnlineProfileState(true);
   document.getElementById('authEmailInput').value = '';
   document.getElementById('authPassInput').value = '';
@@ -1546,22 +1637,30 @@ function renderFriendsModal() {
     const roomNum = findFriendCurrentRoom(f.name);
     const statusHtml = roomNum
       ? `<span style="color:#6ee7b7;font-size:11px">🟢 Đang ở P${roomNum}</span>`
-      : `<span style="color:#94a3b8;font-size:11px">⚪ Ngoại tuyến / Sảnh</span>`;
+      : `<span style="color:#94a3b8;font-size:11px">⚪ Sảnh / Ngoại tuyến</span>`;
     const joinBtn = roomNum && (!inRoom || myRoomNum !== roomNum)
-      ? `<button class="miniBtn gold" data-join-fr-room="${roomNum}">Vào P${roomNum}</button>`
+      ? `<button class="miniBtn" data-join-fr-room="${roomNum}">Vào P${roomNum}</button>`
       : '';
-    return `<div class="friendRow">
+    return `<div class="friendRow" style="flex-wrap:wrap;gap:6px">
       <div>
         <div style="font-weight:700">${getEvolution(f.level || 1).icon} ${escapeHtml(f.name)}</div>
         ${statusHtml}
       </div>
-      <div style="display:flex;gap:5px">
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="miniBtn" data-dm-fr="${escapeHtml(f.name)}">💬 Nhắn</button>
+        <button class="miniBtn gold" data-inv-fr="${escapeHtml(f.name)}">📨 Mời phòng</button>
         ${joinBtn}
         <button class="miniBtn red" data-del-fr="${escapeHtml(f.name)}">✕</button>
       </div>
     </div>`;
   }).join('');
 
+  listEl.querySelectorAll('[data-dm-fr]').forEach(btn => {
+    btn.addEventListener('click', () => openFriendDm(btn.dataset.dmFr));
+  });
+  listEl.querySelectorAll('[data-inv-fr]').forEach(btn => {
+    btn.addEventListener('click', () => inviteFriendToRoom(btn.dataset.invFr));
+  });
   listEl.querySelectorAll('[data-join-fr-room]').forEach(btn => {
     btn.addEventListener('click', () => {
       const rNum = parseInt(btn.dataset.joinFrRoom, 10);
@@ -1575,12 +1674,182 @@ function renderFriendsModal() {
   });
 }
 
+function safeFbKey(name) {
+  return String(name || '').trim().toLowerCase().replace(/[.#$\[\]\/ ]+/g, '_').slice(0, 32);
+}
+function dmPairKey(nameA, nameB) {
+  return [safeFbKey(nameA), safeFbKey(nameB)].sort().join('__');
+}
+
+let activeDmFriend = null;
+let activeDmUnsub = null;
+let inboxSubscribedKey = '';
+let inboxStartTs = Date.now();
+let pendingInviteBannerTimer = null;
+
+function startFriendInboxListener() {
+  if (!fbDb || !onlineProfile.name) return;
+  const myKey = safeFbKey(onlineProfile.name);
+  if (!myKey || inboxSubscribedKey === myKey) return;
+  inboxSubscribedKey = myKey;
+  inboxStartTs = Date.now() - 2000;
+  onValue(query(ref(fbDb, 'inbox/' + myKey), limitToLast(5)), snapshot => {
+    const items = [];
+    snapshot.forEach(ch => { const v = ch.val(); if (v) items.push(v); });
+    const latest = items[items.length - 1];
+    if (!latest || (Number(latest.ts) || 0) <= inboxStartTs) return;
+    inboxStartTs = Number(latest.ts) || Date.now();
+    showIncomingFriendBanner(latest);
+  });
+}
+
+function showIncomingFriendBanner(item) {
+  const banner = document.getElementById('friendInviteBanner');
+  const txtEl = document.getElementById('friendInviteText');
+  const actBtn = document.getElementById('friendInviteActionBtn');
+  if (!banner || !txtEl || !actBtn) return;
+  if (item.type === 'invite' && item.roomNum) {
+    txtEl.textContent = `📨 ${item.from} mời bạn vào phòng P${item.roomNum}!`;
+    actBtn.textContent = `🚪 Vào P${item.roomNum}`;
+    actBtn.onclick = () => {
+      banner.classList.add('hidden');
+      if (inRoom) leaveRoom(false);
+      enterRoom(Number(item.roomNum));
+    };
+  } else {
+    txtEl.textContent = `💬 ${item.from}: ${String(item.text || '').slice(0, 55)}`;
+    actBtn.textContent = '💬 Trả lời';
+    actBtn.onclick = () => {
+      banner.classList.add('hidden');
+      openFriendsModal();
+      openFriendDm(item.from);
+    };
+  }
+  banner.classList.remove('hidden');
+  beep(880, .09, 'sine', .08);
+  clearTimeout(pendingInviteBannerTimer);
+  pendingInviteBannerTimer = setTimeout(() => banner.classList.add('hidden'), 11000);
+}
+document.getElementById('friendInviteCloseBtn').addEventListener('click', () => {
+  document.getElementById('friendInviteBanner').classList.add('hidden');
+});
+
+function renderDmThread(msgs) {
+  const box = document.getElementById('friendDmMessages');
+  if (!box) return;
+  const myLower = (onlineProfile.name || '').toLowerCase();
+  if (!msgs || msgs.length === 0) {
+    box.innerHTML = '<div class="empty" style="padding:8px">Chưa có tin nhắn nào. Hãy gửi lời chào hoặc mời vào phòng!</div>';
+    return;
+  }
+  box.innerHTML = msgs.map(m => {
+    const isMe = String(m.from || '').toLowerCase() === myLower;
+    const invBtn = m.roomNum
+      ? `<div style="margin-top:4px"><button class="miniBtn gold" data-dm-join-room="${Number(m.roomNum)}">🚪 Vào phòng P${Number(m.roomNum)}</button></div>`
+      : '';
+    return `<div class="dmBubble ${isMe ? 'me' : 'them'}"><b style="font-size:10.5px;opacity:.8">${escapeHtml(m.from || '?')}</b><div>${escapeHtml(m.text || '')}</div>${invBtn}</div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+  box.querySelectorAll('[data-dm-join-room]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rNum = parseInt(btn.dataset.dmJoinRoom, 10);
+      document.getElementById('friendsPanel').classList.remove('show');
+      if (inRoom) leaveRoom(false);
+      enterRoom(rNum);
+    });
+  });
+}
+
+function openFriendDm(friendName) {
+  if (!currentUser && !isAdmin) {
+    showToast('⚠️ Hãy đăng nhập Online để nhắn tin cho bạn bè!');
+    return;
+  }
+  activeDmFriend = friendName;
+  document.getElementById('friendDmTitle').textContent = `💬 Nhắn tin với ${friendName}`;
+  document.getElementById('friendDmBox').classList.remove('hidden');
+  document.getElementById('friendDmMessages').innerHTML = '<div class="empty" style="padding:8px">Đang tải tin nhắn...</div>';
+  if (activeDmUnsub) { try { activeDmUnsub(); } catch (e) {} activeDmUnsub = null; }
+  if (fbDb) {
+    const pKey = dmPairKey(onlineProfile.name, friendName);
+    activeDmUnsub = onValue(query(ref(fbDb, 'dm/' + pKey), limitToLast(25)), snapDm => {
+      const list = [];
+      snapDm.forEach(ch => { const v = ch.val(); if (v) list.push(v); });
+      renderDmThread(list);
+    });
+  } else {
+    renderDmThread([]);
+  }
+}
+
+function sendFriendDm(text, roomNum = null) {
+  if (!activeDmFriend) return;
+  const clean = String(text || '').trim().slice(0, 100);
+  if (!clean) return;
+  const payload = {
+    from: onlineProfile.name || 'Người chơi',
+    to: activeDmFriend,
+    text: clean,
+    roomNum: roomNum || null,
+    type: roomNum ? 'invite' : 'dm',
+    ts: Date.now()
+  };
+  if (fbDb) {
+    const pKey = dmPairKey(onlineProfile.name, activeDmFriend);
+    push(ref(fbDb, 'dm/' + pKey), payload).catch(() => {});
+    const targetKey = safeFbKey(activeDmFriend);
+    if (targetKey) push(ref(fbDb, 'inbox/' + targetKey), payload).catch(() => {});
+  } else {
+    renderDmThread([payload]);
+  }
+}
+
+function inviteFriendToRoom(friendName) {
+  if (!currentUser && !isAdmin) {
+    showToast('⚠️ Hãy đăng nhập Online trước khi mời bạn!');
+    return;
+  }
+  if (!inRoom || gameMode !== 'online') {
+    showToast(`⚠️ Hãy vào 1 phòng trước để mời ${friendName} vào chơi cùng!`);
+    return;
+  }
+  const prev = activeDmFriend;
+  activeDmFriend = friendName;
+  sendFriendDm(`Mời bạn vào phòng P${myRoomNum} bay chung nhé!`, myRoomNum);
+  activeDmFriend = prev;
+  showToast(`📨 Đã gửi lời mời vào phòng P${myRoomNum} tới ${friendName}!`);
+}
+
+document.getElementById('friendDmSendBtn').addEventListener('click', () => {
+  const inp = document.getElementById('friendDmInput');
+  if (!inp.value.trim()) return;
+  sendFriendDm(inp.value.trim());
+  inp.value = '';
+});
+document.getElementById('friendDmInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); document.getElementById('friendDmSendBtn').click(); }
+});
+document.getElementById('friendDmInviteBtn').addEventListener('click', () => {
+  if (activeDmFriend) inviteFriendToRoom(activeDmFriend);
+});
+document.getElementById('friendDmCloseBtn').addEventListener('click', () => {
+  document.getElementById('friendDmBox').classList.add('hidden');
+  activeDmFriend = null;
+  if (activeDmUnsub) { try { activeDmUnsub(); } catch (e) {} activeDmUnsub = null; }
+});
+
 function openFriendsModal() {
+  startFriendInboxListener();
   renderFriendsModal();
   document.getElementById('friendsPanel').classList.add('show');
 }
 document.getElementById('lobbyFriendsBtn').addEventListener('click', openFriendsModal);
 document.getElementById('btnInRoomFriends').addEventListener('click', openFriendsModal);
+document.getElementById('uiFriendsBtn').addEventListener('click', openFriendsModal);
+document.getElementById('menuFriendsBtn').addEventListener('click', openFriendsModal);
+document.getElementById('uiSkinBtn').addEventListener('click', openEvolutionModal);
+document.getElementById('lobbySkinBtn').addEventListener('click', openEvolutionModal);
+document.getElementById('menuSkinBtn').addEventListener('click', openEvolutionModal);
 document.getElementById('friendsCloseBtn').addEventListener('click', () => document.getElementById('friendsPanel').classList.remove('show'));
 document.getElementById('btnAddFriendSubmit').addEventListener('click', () => {
   const inp = document.getElementById('addFriendNameInput');
@@ -1597,6 +1866,7 @@ function openOnlineLobby() {
   renderLobbyRooms();
   document.getElementById('onlineStatus').textContent = '';
   showScreen('onlineLobbyScreen');
+  startFriendInboxListener();
   setTimeout(() => announcePlayerOnlineWorldChat(), 450);
 }
 
@@ -2005,7 +2275,7 @@ function connectAsClient(roomNum) {
     const sendJoinPacket = () => {
       if (joinedDone || !conn || !conn.open) return;
       try {
-        conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
+        conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, skinLevel: getEffectiveSkinLevel('online'), joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
       } catch (e) {}
     };
 
@@ -2108,7 +2378,7 @@ function handleHostDisconnectedMigration() {
 function setupHost() {
   chatMessages.innerHTML = '';
   hostState = createHostState();
-  addHostPlayer(myPeerId, myName, isAdmin ? adminMorphLevel : onlineProfile.level, myJoinedAt, isAdmin, isAdmin && adminGodMode);
+  addHostPlayer(myPeerId, myName, isAdmin ? adminMorphLevel : onlineProfile.level, myJoinedAt, isAdmin, isAdmin && adminGodMode, getEffectiveSkinLevel('online'));
   myBirdIndex = 0;
   registerRoomPresence(myRoomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
 
@@ -2136,7 +2406,7 @@ document.getElementById('startOfflineBtn').addEventListener('click', () => {
 
   isHost = true; myPeerId = 'local'; inRoom = true;
   hostState = createHostState();
-  addHostPlayer('local', myName, isAdmin ? adminMorphLevel : offlineProfile.level, Date.now(), isAdmin, isAdmin && adminGodMode);
+  addHostPlayer('local', myName, isAdmin ? adminMorphLevel : offlineProfile.level, Date.now(), isAdmin, isAdmin && adminGodMode, getEffectiveSkinLevel('offline'));
   myBirdIndex = 0;
 
   showScreen(null);
@@ -2295,7 +2565,7 @@ function removeHostPlayer(peerId) {
   return true;
 }
 
-function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = false, godMode = false) {
+function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = false, godMode = false, skinLevel = 0) {
   removeHostPlayer(peerId);
   const openPeers = new Set(connections.filter(c => c.open || c.peer === peerId).map(c => c.peer));
   openPeers.add(myPeerId);
@@ -2309,16 +2579,17 @@ function addHostPlayer(peerId, name, level = 1, joinedAt = Date.now(), isAdm = f
   const color = available[Math.floor(Math.random() * available.length)] || BIRD_COLORS[0];
   const birdIndex = hostState.birds.length;
   const safeLv = Math.min(MAX_LEVEL, Math.max(1, Number(level) || 1));
+  const safeSkin = (Number(skinLevel) >= 1 && (isAdm || Number(skinLevel) <= safeLv)) ? Number(skinLevel) : safeLv;
   const bird = {
     peerId, x: 80 + birdIndex * 22, y: H / 2, vy: 0, rot: 0, r: 12,
-    color, name, level: safeLv, isAdmin: !!isAdm, godMode: !!godMode, alive: true, score: 0, shield: false,
+    color, name, level: safeLv, skinLevel: safeSkin, isAdmin: !!isAdm, godMode: !!godMode, alive: true, score: 0, shield: false,
     slowTimer: 0, x2Timer: 0, ghostTimer: 0, skillCds: [0, 0, 0],
     stunTimer: 0, enemySlowTimer: 0, boostVx: 0, knockVx: 0,
     invuln: hostState.state === 'playing' ? 2 : 0,
     wingPhase: Math.random() * Math.PI * 2, flapCycle: 0, gustLife: 0
   };
   hostState.birds.push(bird);
-  hostState.players.push({ peerId, name, color, birdIndex, level: safeLv, isAdmin: !!isAdm, joinedAt });
+  hostState.players.push({ peerId, name, color, birdIndex, level: safeLv, skinLevel: safeSkin, isAdmin: !!isAdm, joinedAt });
   return { birdIndex, color };
 }
 
@@ -2454,7 +2725,7 @@ function hostSnapshot() {
     birds: hostState.birds.map(b => ({
       peerId: b.peerId, x: r1(b.x), y: r1(b.y), vy: Math.round(b.vy || 0), rot: Math.round((b.rot || 0) * 100) / 100,
       color: b.color, name: b.name,
-      level: b.level || 1, isAdmin: !!b.isAdmin, godMode: !!b.godMode, score: b.score, alive: b.alive, shield: b.shield,
+      level: b.level || 1, skinLevel: b.skinLevel || b.level || 1, isAdmin: !!b.isAdmin, godMode: !!b.godMode, score: b.score, alive: b.alive, shield: b.shield,
       slowTimer: r1(b.slowTimer), x2Timer: r1(b.x2Timer), ghostTimer: r1(b.ghostTimer),
       skillCds: (b.skillCds || [0,0,0]).map(r1), stunTimer: r1(b.stunTimer), enemySlowTimer: r1(b.enemySlowTimer),
       invuln: r1(b.invuln), wingPhase: Math.round((b.wingPhase || 0) * 100) / 100,
@@ -2464,7 +2735,7 @@ function hostSnapshot() {
       x: r1(p.x), top: Math.round(p.top), gap: Math.round(p.gap),
       pu: p.pu && !p.pu.taken ? { type: p.pu.type, x: r1(p.pu.x), y: Math.round(p.pu.y) } : null
     })),
-    players: hostState.players.map(p => ({ peerId: p.peerId, name: p.name, color: p.color, birdIndex: p.birdIndex, level: p.level || 1, isAdmin: !!p.isAdmin, joinedAt: p.joinedAt || 0 }))
+    players: hostState.players.map(p => ({ peerId: p.peerId, name: p.name, color: p.color, birdIndex: p.birdIndex, level: p.level || 1, skinLevel: p.skinLevel || p.level || 1, isAdmin: !!p.isAdmin, joinedAt: p.joinedAt || 0 }))
   };
 }
 
@@ -2484,7 +2755,7 @@ function broadcastSnapshot() {
    ========================================================= */
 function handleClientData(conn, data) {
   if (data.type === 'join') {
-    const result = addHostPlayer(conn.peer, data.name, data.level, data.joinedAt || Date.now(), !!data.isAdmin, !!data.godMode);
+    const result = addHostPlayer(conn.peer, data.name, data.level, data.joinedAt || Date.now(), !!data.isAdmin, !!data.godMode, data.skinLevel || 0);
     if (!result) { conn.send({ type: 'error', msg: 'Phòng đã đầy (5/5)!' }); return; }
     conn.send({ type: 'joined', birdIndex: result.birdIndex, color: result.color, snapshot: hostSnapshot() });
     broadcastSnapshot();
@@ -2495,6 +2766,16 @@ function handleClientData(conn, data) {
       const lv = Math.min(MAX_LEVEL, Math.max(1, Number(data.level) || 1));
       player.level = lv;
       if (hostState.birds[player.birdIndex]) hostState.birds[player.birdIndex].level = lv;
+      broadcastSnapshot();
+    }
+  } else if (data.type === 'setSkin') {
+    const player = hostState.players.find(p => p.peerId === conn.peer);
+    if (player) {
+      const b = hostState.birds[player.birdIndex];
+      const maxAllow = player.isAdmin ? MAX_LEVEL : (player.level || 1);
+      const sk = Math.min(maxAllow, Math.max(1, Number(data.skinLevel) || maxAllow));
+      player.skinLevel = sk;
+      if (b) b.skinLevel = sk;
       broadcastSnapshot();
     }
   } else if (data.type === 'leave') {
@@ -2520,7 +2801,7 @@ function handleClientData(conn, data) {
       player.level = lv;
       player.isAdmin = !!data.isAdmin;
       const b = hostState.birds[player.birdIndex];
-      if (b) { b.level = lv; b.isAdmin = !!data.isAdmin; b.godMode = !!data.godMode; }
+      if (b) { b.level = lv; b.skinLevel = lv; b.isAdmin = !!data.isAdmin; b.godMode = !!data.godMode; }
       broadcastSnapshot();
     }
   } else if (data.type === 'chat') {
@@ -2710,16 +2991,29 @@ async function loadLeaderboardOnline() {
 
 function openLeaderboard() { document.getElementById('leaderboardPanel').classList.add('show'); loadLeaderboardOnline(); }
 function openEvolutionModal() {
-  const prof = getActiveProfile(profileViewMode);
-  const curEvo = getEvolution(prof.level);
-  document.getElementById('evoSub').textContent = `Đang xem ${profileViewMode === 'offline' ? 'Offline (EXP x30)' : 'Online (EXP x5)'} — Hiện tại: Lv.${prof.level}`;
+  const activeMode = inRoom ? gameMode : profileViewMode;
+  const prof = getActiveProfile(activeMode);
+  const effSkinLv = getEffectiveSkinLevel(activeMode);
+  const curEvo = getEvolution(effSkinLv);
+  const isAuto = !(prof.skinLevel && prof.skinLevel > 0);
+  document.getElementById('evoSub').innerHTML = `Chế độ <b>${activeMode === 'offline' ? 'Offline' : 'Online'}</b> (Lv.${prof.level}) — Ngoại hình hiện tại: <b>${curEvo.icon} ${curEvo.name}</b> ${!isAuto ? '<button id="btnAutoSkinReset" class="miniBtn" style="margin-left:6px">🔄 Theo cấp</button>' : ''}<br><span style="opacity:.75;font-size:11px">Chọn lại bất kỳ ngoại hình nào đã mở khóa (vẫn giữ nguyên cấp độ & Skill)</span>`;
   document.getElementById('evoList').innerHTML = EVOLUTIONS.map(ev => {
-    const unlocked = prof.level >= ev.minLv, isCur = curEvo.id === ev.id;
+    const unlocked = isAdmin || (prof.level >= ev.minLv);
+    const isCur = curEvo.id === ev.id;
     const cls = isCur ? 'evoRow current' : unlocked ? 'evoRow unlocked' : 'evoRow';
-    const badge = isCur ? '✅ Đang dùng' : unlocked ? '🔓 Đã mở' : `🔒 Lv.${ev.minLv}`;
+    const actionHtml = isCur
+      ? `<span style="font-size:11px;font-weight:800;color:#ffe066">✅ Đang mặc</span>`
+      : unlocked
+        ? `<button class="miniBtn gold" data-pick-skin="${ev.minLv}">✨ Chọn</button>`
+        : `<span style="font-size:11px;font-weight:700;color:#94a3b8">🔒 Lv.${ev.minLv}</span>`;
     const skHtml = (ev.skills || []).map((sk, si) => `<div style="font-size:10.5px;color:#fde047;margin-top:2px">⚡ [S${si+1}] ${sk.icon} <b>${sk.name}</b> (${sk.cd}s): ${sk.desc}</div>`).join('');
-    return `<div class="${cls}"><span class="evoLv">Lv.${ev.minLv}</span><div style="flex:1"><div style="font-weight:700">${ev.icon} ${ev.name}</div><div style="font-size:11px;opacity:.7">${ev.desc}</div>${skHtml}</div><span style="font-size:11px;font-weight:700;color:${isCur ? '#ffe066' : unlocked ? '#4ec0ca' : '#94a3b8'}">${badge}</span></div>`;
+    return `<div class="${cls}"><span class="evoLv">Lv.${ev.minLv}</span><div style="flex:1"><div style="font-weight:700">${ev.icon} ${ev.name}</div><div style="font-size:11px;opacity:.7">${ev.desc}</div>${skHtml}</div>${actionHtml}</div>`;
   }).join('');
+  document.getElementById('evoList').querySelectorAll('[data-pick-skin]').forEach(btn => {
+    btn.addEventListener('click', () => selectBirdSkin(parseInt(btn.dataset.pickSkin, 10), activeMode));
+  });
+  const autoBtn = document.getElementById('btnAutoSkinReset');
+  if (autoBtn) autoBtn.addEventListener('click', () => selectBirdSkin(0, activeMode));
   document.getElementById('evolutionPanel').classList.add('show');
 }
 document.getElementById('lbBtn').addEventListener('click', openLeaderboard);
@@ -3480,7 +3774,7 @@ function drawWingLayer(wl, sz, flapCycle, t, phase) {
 }
 
 function drawBird(b, isMe, t) {
-  const lv = b.level || 1, evo = getEvolution(lv), rig = getRiggedSprite(evo);
+  const lv = b.skinLevel || b.level || 1, evo = getEvolution(lv), rig = getRiggedSprite(evo);
   const vis = (!isHost && clientVisualBirds.get(b.peerId)) || b;
   const bx = vis.x, by = vis.y, brot = vis.rot || 0, flapCycle = vis.flapCycle || 0;
   const isGhost = b.ghostTimer > 0, alpha = isGhost ? 0.5 : 1;
