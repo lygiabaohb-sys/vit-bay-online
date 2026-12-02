@@ -94,18 +94,19 @@
   .worldChatInputRow{display:flex;gap:6px}
   .worldChatInputRow input{flex:1;max-width:none;margin:0;padding:8px 10px;font-size:12.5px}
 
-  #ui{position:fixed;top:12px;right:64px;display:flex;gap:8px;z-index:120}
-  #fullscreenBtn{position:fixed;top:12px;right:12px;z-index:130;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);padding:8px 12px;border-radius:10px;font-size:16px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s;min-width:44px}
-  #fullscreenBtn:hover{background:rgba(255,255,255,.3)}
-  #ui button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:10px;font-size:16px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:.2s;min-width:44px}
-  #ui button:hover{background:rgba(255,255,255,.28)}
+  #ui{position:fixed;top:10px;right:58px;display:flex;gap:6px;z-index:120}
+  #fullscreenBtn{position:fixed;top:10px;right:10px;z-index:130;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:7px 10px;border-radius:10px;font-size:16px;cursor:pointer;transition:.2s;min-width:40px;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+  #fullscreenBtn:hover{background:rgba(255,255,255,.15)}
+  #ui button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:7px 10px;border-radius:10px;font-size:16px;cursor:pointer;transition:.2s;min-width:40px;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+  #ui button:hover{background:rgba(255,255,255,.15)}
   #bgFile{display:none}
-  #leaveRoomBtn{position:fixed;z-index:70;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:600;transition:all .2s}
+  #leaveRoomBtn{position:fixed;z-index:70;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.32);padding:7px 12px;border-radius:10px;font-size:12.5px;cursor:pointer;font-weight:700;transition:all .2s;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+  #leaveRoomBtn:hover{background:rgba(255,255,255,.14)}
   #gameStartOverlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:55;pointer-events:none;gap:8px}
   #gameStartOverlay > *{pointer-events:auto}
   #gameStartHint{color:#ffe066;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,0.9);font-weight:700;text-align:center}
   #roomInviteBar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:rgba(10,12,24,.78);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22)}
-  #modeBadge{position:fixed;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;z-index:120;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2)}
+  #modeBadge{position:fixed;top:10px;left:10px;background:transparent;color:#fff;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;z-index:120;border:1px solid rgba(255,255,255,.25);text-shadow:0 1px 5px rgba(0,0,0,.92)}
 
   #skillBar{position:fixed;bottom:14px;right:14px;z-index:75;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
   .skillActionBtn{padding:9px 14px;border-radius:999px;border:2px solid #facc15;background:linear-gradient(135deg,#ea580c,#eab308);color:#fff;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 0 16px rgba(250,204,21,.55);transition:transform .12s,opacity .2s;display:flex;align-items:center;gap:5px;white-space:nowrap}
@@ -160,7 +161,7 @@
   @keyframes admPulse{0%{box-shadow:0 0 14px rgba(250,204,21,.55)}100%{box-shadow:0 0 28px rgba(254,240,138,.95)}}
   .admTag{display:inline-block;background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;font-size:10px;font-weight:900;padding:1px 5px;border-radius:4px;margin-right:4px;border:1px solid #fde047;vertical-align:middle}
   .admChatText{color:#fde047;font-weight:800;text-shadow:0 0 8px rgba(245,158,11,.55)}
-  #adminFabBtn{position:fixed;top:52px;right:12px;z-index:130;padding:7px 12px;border-radius:999px;border:2px solid #fde047;background:linear-gradient(135deg,#dc2626,#d97706);color:#fff;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(245,158,11,.65)}
+  #adminFabBtn{position:fixed;top:52px;right:10px;z-index:130;padding:6px 11px;border-radius:999px;border:1.5px solid #fde047;background:transparent;color:#fde047;font-size:11.5px;font-weight:800;cursor:pointer;text-shadow:0 1px 5px rgba(0,0,0,.9)}
   .morphGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:7px;margin-top:8px}
   .morphBtn{padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s}
   .morphBtn:hover,.morphBtn.active{border-color:#fde047;background:rgba(245,158,11,.28)}
@@ -184,6 +185,30 @@
   .dmInputRow{display:flex;gap:6px}
   .dmInputRow input{flex:1;margin:0;padding:7px 10px;font-size:12.5px;max-width:none}
   #friendInviteBanner{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:440;width:min(92vw,390px);background:linear-gradient(135deg,rgba(15,23,42,.97),rgba(30,58,138,.96));border:2px solid #38bdf8;color:#fff;padding:10px 12px;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+  .rcSpecBtn{margin-top:4px;padding:2px 7px;border-radius:999px;border:1px solid rgba(125,211,252,.6);background:rgba(15,23,42,.72);color:#7dd3fc;font-size:10px;font-weight:800;cursor:pointer}
+  .rcSpecBtn:hover{background:rgba(14,165,233,.45);color:#fff}
+  #spectatorBanner{position:fixed;bottom:14px;right:14px;z-index:80;background:rgba(15,23,42,.78);color:#7dd3fc;border:1px solid rgba(125,211,252,.5);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;pointer-events:none}
+  .lobbyPresenceBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.35);margin-bottom:8px;font-size:11.5px}
+  .lobbyPresenceNames{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;width:100%}
+  .waiterChip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2e8f0;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:600;cursor:pointer}
+  .waiterChip:hover{border-color:#fde047;color:#fde047}
+  .caroLobbyBox{background:rgba(30,41,59,.62);border:1px solid rgba(250,204,21,.38);border-radius:12px;padding:9px 10px;margin-bottom:8px}
+  .caroRoomsList{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .caroRoomChip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:9px;background:rgba(15,23,42,.78);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:700}
+  #caroScreen{z-index:115;padding:52px 10px 14px;justify-content:flex-start}
+  .caroWrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .caroTopBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:7px 10px;border-radius:12px}
+  .caroPlayersBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:800}
+  .caroPlayerPill{flex:1;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .caroPlayerPill.turnX{border-color:#ef4444;background:rgba(239,68,68,.2);box-shadow:0 0 12px rgba(239,68,68,.4)}
+  .caroPlayerPill.turnO{border-color:#38bdf8;background:rgba(56,189,248,.2);box-shadow:0 0 12px rgba(56,189,248,.4)}
+  .caroThemeRow{width:100%;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+  .caroThemeBtn{padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#e2e8f0;font-size:10.5px;font-weight:700;cursor:pointer}
+  .caroThemeBtn.active{border-color:#fde047;background:rgba(250,204,21,.24);color:#fde047}
+  #caroCanvas{width:min(94vw,390px);height:min(94vw,390px);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation}
+  .caroChatBox{width:100%;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:6px 8px}
+  #caroChatMessages{max-height:74px;overflow-y:auto;font-size:11.5px;display:flex;flex-direction:column;gap:2px;margin-bottom:5px}
+  #caroJoinReqBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(180,83,9,.92),rgba(217,119,6,.92));border:1.5px solid #fde047;color:#fff;font-size:12px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -231,6 +256,7 @@
 <button id="fullscreenBtn" title="Toàn màn hình">⛶</button>
 <input type="file" id="bgFile" accept="image/*">
 <button id="leaveRoomBtn" class="hidden">← Rời phòng</button>
+<div id="spectatorBanner" class="hidden">👁️ Đang xem trận đấu (Khán giả)</div>
 <div id="skillBar" class="hidden">
   <button id="skillBtn3" class="skillActionBtn sk3 hidden">☄️ SKILL 3 (T)</button>
   <button id="skillBtn2" class="skillActionBtn sk2 hidden">🌊 SKILL 2 (R)</button>
@@ -346,9 +372,13 @@
       </div>
     </div>
 
+    <div class="lobbyPresenceBar">
+      <span id="lobbyWaitingCount" style="color:#6ee7b7;font-weight:800">🟢 Khu vực chờ: 1 người online</span>
+      <span id="lobbyOnlineCount" style="font-size:11px;color:#fde047;font-weight:700">Sảnh tối đa 50 phòng</span>
+      <div id="lobbyWaitingList" class="lobbyPresenceNames"></div>
+    </div>
     <div class="lobbySectionTitle">
-      <span>🏰 5 Phòng Chờ Chính (Tối đa 5 người/phòng)</span>
-      <span id="lobbyOnlineCount" style="font-size:11px;color:#6ee7b7">Sảnh tối đa 50 phòng</span>
+      <span>🏰 5 Phòng Chờ Chính Vịt Bay (Tối đa 5 người • Có 👁️ Khán giả)</span>
     </div>
     <div id="fixedRoomsGrid" class="roomCardsGrid"></div>
 
@@ -362,6 +392,18 @@
     </div>
     <div id="customRoomsList" class="customRoomsList"></div>
     <div id="onlineStatus"></div>
+
+    <div class="caroLobbyBox">
+      <div class="lobbySectionTitle" style="margin:0 0 6px">
+        <span>♟️ Minigame Cờ Caro (5 ô thắng • Auto 2 người • Có 👁️ Khán giả)</span>
+        <span id="caroOnlineCount" style="font-size:11px;color:#fde047">0 phòng</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <button id="btnAutoCaro" class="miniBtn gold" style="padding:7px 12px;font-size:12px">♟️ Chơi Cờ Caro (Auto ghép 2 người)</button>
+        <span style="font-size:11px;color:#cbd5e1">Bấm để tự tạo / tự vào phòng đấu 1v1</span>
+      </div>
+      <div id="caroRoomsList" class="caroRoomsList"></div>
+    </div>
 
     <div id="worldChatBox" class="worldChatBox">
       <div class="wcHeaderRow">
@@ -384,6 +426,47 @@
   <input type="text" id="offlineNameInput" maxlength="16" placeholder="Tên của bạn (tùy chọn)...">
   <button id="startOfflineBtn" class="btn btn-primary" style="margin-top:8px">▶ Vào phòng</button>
   <button id="backFromOfflineBtn" class="btn btn-secondary" style="margin-top:8px">← Quay lại</button>
+</div>
+
+<!-- 4B. CARO MINIGAME SCREEN (AUTO 2 NGƯỜI + 6 PHÔNG NỀN + KHÁN GIẢ) -->
+<div id="caroScreen" class="overlay overlayTop hidden">
+  <div class="caroWrap">
+    <div class="caroTopBar">
+      <span id="caroRoomTitle" style="font-weight:900;font-size:13.5px;color:#fde047">♟️ Cờ Caro</span>
+      <span id="caroSpecBadge" style="font-size:11.5px;font-weight:800;color:#7dd3fc">👁️ Khán giả: 0</span>
+      <button id="caroLeaveBtn" class="miniBtn red">← Rời bàn</button>
+    </div>
+    <div class="caroPlayersBar">
+      <div id="caroP1Pill" class="caroPlayerPill">❌ Đang chờ...</div>
+      <div style="font-size:11px;font-weight:900;color:#fde047">VS</div>
+      <div id="caroP2Pill" class="caroPlayerPill">⭕ Đang chờ...</div>
+    </div>
+    <div id="caroJoinReqBar" class="hidden">
+      <span id="caroJoinReqText">🙋 Có người muốn vào chơi cùng!</span>
+      <div style="display:flex;gap:5px">
+        <button id="caroReqAcceptBtn" class="miniBtn" style="background:#16a34a;border-color:#86efac;color:#fff" type="button">✅ OK</button>
+        <button id="caroReqRejectBtn" class="miniBtn red" type="button">❌ Từ chối</button>
+      </div>
+    </div>
+    <div id="caroStatusText" style="font-size:12.5px;font-weight:800;color:#fde047;text-align:center">⏳ Đang tìm đối thủ...</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+      <button id="caroStartBtn" class="miniBtn gold hidden" style="padding:7px 14px;font-size:12.5px" type="button">▶ Bắt đầu trận đấu</button>
+      <button id="caroCallBotBtn" class="miniBtn hidden" style="padding:7px 12px;font-size:12px;border-color:#7dd3fc;color:#7dd3fc" type="button">🤖 Gọi Bot chơi cùng</button>
+    </div>
+    <div id="caroThemeRow" class="caroThemeRow"></div>
+    <canvas id="caroCanvas" width="390" height="390"></canvas>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button id="caroRematchBtn" class="miniBtn gold hidden" type="button">🔄 Chơi ván mới</button>
+      <button id="caroShareWorldBtn" class="miniBtn" type="button">📢 Rủ Kênh Thế Giới</button>
+    </div>
+    <div class="caroChatBox">
+      <div id="caroChatMessages"><div class="chatLine" style="opacity:.6">Chat trong phòng Cờ Caro...</div></div>
+      <div style="display:flex;gap:5px">
+        <input type="text" id="caroChatInput" maxlength="70" placeholder="Nhắn trong phòng Cờ Caro..." style="margin:0;flex:1;padding:6px 8px;font-size:12px;max-width:none">
+        <button id="caroChatSendBtn" class="miniBtn gold">Gửi</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- 5. RESULTS SCREEN -->
@@ -878,15 +961,20 @@ function selectBirdSkin(minLv, mode = profileViewMode) {
     prof.skinLevel = target;
     if (mode === 'offline') saveLocalOfflineProfile();
     else syncOnlineProfileToCloud();
-    // Cập nhật ngay trong phòng nếu đang chơi cùng chế độ
-    if (inRoom && gameMode === mode) {
+    // Cập nhật ngay ngoại hình + thuộc tính + bộ Skill trong phòng
+    if (inRoom && !isSpectator && gameMode === mode) {
       const effSkin = getEffectiveSkinLevel(mode);
       if (isHost && hostState && hostState.birds[myBirdIndex]) {
         hostState.birds[myBirdIndex].skinLevel = effSkin;
+        hostState.birds[myBirdIndex].skillCds = [0, 0, 0];
         if (hostState.players[myBirdIndex]) hostState.players[myBirdIndex].skinLevel = effSkin;
+        snap = hostSnapshot();
+        lastOverlaySig = '';
         broadcastSnapshot();
+        updateStartOverlay();
       } else if (!isHost && hostConn && hostConn.open) {
         hostConn.send({ type: 'setSkin', skinLevel: effSkin });
+        lastOverlaySig = '';
       }
     }
   }
@@ -894,7 +982,7 @@ function selectBirdSkin(minLv, mode = profileViewMode) {
   renderLobbyHeader();
   openEvolutionModal();
   const ev = getEvolution(target > 0 ? target : lv);
-  showToast(target === 0 ? `🔄 Đã bật tự động ngoại hình theo cấp (${ev.icon} ${ev.name})` : `🦋 Đã đổi ngoại hình: ${ev.icon} ${ev.name}!`);
+  showToast(target === 0 ? `🔄 Tự động theo cấp: ${ev.icon} ${ev.name} (đủ thuộc tính & Skill)` : `🦋 Đã chọn ${ev.icon} ${ev.name} (kèm thuộc tính & Skill)!`);
 }
 
 function resetOnlineProfileState(clearStorage = false) {
@@ -1261,6 +1349,7 @@ document.getElementById('lobbyLogoutBtn').addEventListener('click', async () => 
   currentUser = null;
   welcomedOnlineUid = '';
   inboxSubscribedKey = '';
+  removeLobbyPresence();
   resetOnlineProfileState(true);
   document.getElementById('authEmailInput').value = '';
   document.getElementById('authPassInput').value = '';
@@ -1275,15 +1364,78 @@ document.getElementById('lobbyLogoutBtn').addEventListener('click', async () => 
 /* =========================================================
    QUẢN LÝ 50 PHÒNG REALTIME (FIREBASE), CHAT THẾ GIỚI & BẠN BÈ
    ========================================================= */
-let roomsRegistry = {}; // { '1': { count, hostUid, hostName, players: {...} }, ... }
+let roomsRegistry = {}; // { '1': { count, hostUid, hostName, players: {...}, spectators: {...} }, ... }
+let lobbyOnlineRegistry = {}; // { uidKey: { name, level, status, ts } }
+let caroRoomsRegistry = {}; // { C1: { p1, p2, board, turn, winner, winLine, spectators, chat, ... } }
 let lobbySubscriptionsStarted = false;
 let currentRoomPresenceRef = null;
+let myLobbyPresenceKey = '';
+
+function getMyPresenceKey() {
+  if (currentUser && currentUser.uid) return String(currentUser.uid).replace(/[.#$\[\]\/]/g, '_');
+  if (isAdmin) return 'admin_local_uid';
+  return safeFbKey(onlineProfile.name || 'guest') || 'guest';
+}
+
+function updateLobbyPresence(status = 'lobby') {
+  if (!fbDb || (!currentUser && !isAdmin)) return;
+  const k = getMyPresenceKey();
+  myLobbyPresenceKey = k;
+  const pRef = ref(fbDb, 'rooms/_lobbyOnline/' + k);
+  set(pRef, {
+    name: onlineProfile.name || 'Người chơi',
+    level: isAdmin ? adminMorphLevel : (onlineProfile.level || 1),
+    status,
+    ts: Date.now()
+  }).catch(() => {});
+  try { onDisconnect(pRef).remove(); } catch (e) {}
+}
+
+function removeLobbyPresence() {
+  if (!fbDb || !myLobbyPresenceKey) return;
+  remove(ref(fbDb, 'rooms/_lobbyOnline/' + myLobbyPresenceKey)).catch(() => {});
+  myLobbyPresenceKey = '';
+}
+
+function renderLobbyWaitingPresence() {
+  const cntEl = document.getElementById('lobbyWaitingCount');
+  const listEl = document.getElementById('lobbyWaitingList');
+  if (!cntEl || !listEl) return;
+  const now = Date.now();
+  const entries = Object.values(lobbyOnlineRegistry || {}).filter(v => v && v.name && (now - (Number(v.ts) || now)) < 6 * 3600 * 1000);
+  const waiting = entries.filter(v => v.status === 'lobby');
+  const totalAll = entries.length;
+  cntEl.textContent = `🟢 Khu vực chờ: ${waiting.length} người • Tổng online: ${totalAll}`;
+  if (waiting.length === 0) {
+    listEl.innerHTML = '<span style="font-size:10.5px;opacity:.65">Chưa có ai ở khu vực chờ</span>';
+  } else {
+    listEl.innerHTML = waiting.slice(0, 12).map(w => {
+      const ev = getEvolution(w.level || 1);
+      return `<button class="waiterChip" data-waiter-add="${escapeHtml(w.name)}" data-waiter-lv="${w.level || 1}" title="Bấm để kết bạn">${ev.icon} ${escapeHtml(w.name)} (Lv.${w.level || 1})</button>`;
+    }).join('') + (waiting.length > 12 ? `<span style="font-size:10.5px;opacity:.7">+${waiting.length - 12} khác</span>` : '');
+    listEl.querySelectorAll('[data-waiter-add]').forEach(btn => {
+      btn.addEventListener('click', () => addFriend(btn.dataset.waiterAdd, parseInt(btn.dataset.waiterLv, 10) || 1));
+    });
+  }
+}
 
 function startLobbyRealtimeListeners() {
   if (lobbySubscriptionsStarted || !fbDb) return;
   lobbySubscriptionsStarted = true;
 
-  // 1. Theo dõi số người theo thời gian thực của toàn bộ 50 phòng
+  // 0. Theo dõi số người online trong khu vực chờ theo thời gian thực
+  onValue(ref(fbDb, 'rooms/_lobbyOnline'), snapshot => {
+    lobbyOnlineRegistry = snapshot.val() || {};
+    renderLobbyWaitingPresence();
+  }, () => {});
+
+  // 0B. Theo dõi các phòng Minigame Cờ Caro
+  onValue(ref(fbDb, 'rooms/_caro'), snapshot => {
+    caroRoomsRegistry = snapshot.val() || {};
+    renderCaroLobbyList();
+  }, () => {});
+
+  // 1. Theo dõi số người theo thời gian thực của toàn bộ 50 phòng Vịt Bay
   onValue(ref(fbDb, 'rooms'), snapshot => {
     roomsRegistry = snapshot.val() || {};
     renderLobbyRooms();
@@ -1324,61 +1476,82 @@ function getRoomPlayerCount(roomNum) {
   if (!r || !r.players) return 0;
   return Object.keys(r.players).length;
 }
+function getRoomSpectatorCount(roomNum) {
+  const r = roomsRegistry[String(roomNum)];
+  if (!r || !r.spectators) return 0;
+  return Object.keys(r.spectators).length;
+}
 
 function renderLobbyRooms() {
-  // 5 phòng cố định có hình minh họa đẹp mắt
+  // 5 phòng cố định có hình minh họa đẹp mắt + nút Xem (Khán giả)
   const fixedEl = document.getElementById('fixedRoomsGrid');
   fixedEl.innerHTML = FIXED_ROOM_THEMES.map(rt => {
     const cnt = getRoomPlayerCount(rt.num);
+    const specCnt = getRoomSpectatorCount(rt.num);
     const isFull = cnt >= MAX_PLAYERS;
     const sprSrc = document.getElementById(rt.spr)?.src || '';
-    const statusTxt = isFull ? 'Đã đầy (5/5)' : cnt === 0 ? 'Trống — Vào làm Chủ' : `Đang chờ (${cnt}/5)`;
+    const statusTxt = isFull ? 'Đã đầy (5/5)' : cnt === 0 ? 'Trống — Vào làm Chủ' : `Đang chơi (${cnt}/5)`;
+    const specBtn = cnt > 0 ? `<button class="rcSpecBtn" data-spec-room="${rt.num}" type="button">👁️ Xem${specCnt > 0 ? ' (' + specCnt + ')' : ''}</button>` : '';
     return `<div class="roomCard ${isFull ? 'full' : ''}" data-join-room="${rt.num}" style="background:${rt.bg}">
       <span class="rcBadge">P${rt.num}</span>
       <span class="rcCount">${cnt}/${MAX_PLAYERS}</span>
       <img src="${sprSrc}" alt="${rt.title}">
       <div class="rcName">${rt.title}</div>
       <div class="rcStatus">${statusTxt}</div>
+      ${specBtn}
     </div>`;
   }).join('');
 
+  fixedEl.querySelectorAll('[data-spec-room]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      enterRoom(parseInt(btn.dataset.specRoom, 10), true);
+    });
+  });
   fixedEl.querySelectorAll('[data-join-room]').forEach(el => {
     el.addEventListener('click', () => {
       const rNum = parseInt(el.dataset.joinRoom, 10);
       if (getRoomPlayerCount(rNum) >= MAX_PLAYERS) {
-        showToast(`❌ Phòng P${rNum} đã đầy (5/5)! Hãy tạo phòng mới P6–P50.`);
+        showToast(`❌ Phòng P${rNum} đã đầy (5/5)! Bấm "👁️ Xem" để làm khán giả hoặc tạo phòng mới P6–P50.`);
         return;
       }
-      enterRoom(rNum);
+      enterRoom(rNum, false);
     });
   });
 
   // Các phòng tự tạo P6 -> P50 đang có người
   const customEl = document.getElementById('customRoomsList');
   const activeCustom = [];
-  let totalOnline = 0;
+  let totalInRooms = 0;
   for (let n = 1; n <= MAX_ROOMS; n++) {
     const cnt = getRoomPlayerCount(n);
-    totalOnline += cnt;
-    if (n >= 6 && cnt > 0) activeCustom.push({ num: n, cnt, hostName: roomsRegistry[String(n)]?.hostName || 'Chủ phòng' });
+    const specCnt = getRoomSpectatorCount(n);
+    totalInRooms += cnt + specCnt;
+    if (n >= 6 && cnt > 0) activeCustom.push({ num: n, cnt, specCnt, hostName: roomsRegistry[String(n)]?.hostName || 'Chủ phòng' });
   }
-  document.getElementById('lobbyOnlineCount').textContent = `🟢 ${totalOnline} người trong sảnh • Tối đa ${MAX_ROOMS} phòng`;
+  document.getElementById('lobbyOnlineCount').textContent = `🏰 Trong phòng Vịt Bay: ${totalInRooms} • Tối đa ${MAX_ROOMS} phòng`;
 
   if (activeCustom.length === 0) {
     customEl.innerHTML = '<span style="font-size:11.5px;color:#94a3b8">Chưa có phòng tự tạo nào (P6–P50). Khi 5 phòng chính đầy, bấm "Tạo Phòng Mới" ở trên!</span>';
   } else {
     customEl.innerHTML = activeCustom.map(rm => {
       const full = rm.cnt >= MAX_PLAYERS;
-      return `<button class="customRoomChip ${full ? 'full' : ''}" data-join-custom="${rm.num}">
-        🏷️ P${rm.num} (${escapeHtml(rm.hostName)}) <b>${rm.cnt}/${MAX_PLAYERS}</b>
-      </button>`;
+      return `<div class="caroRoomChip">
+        <button class="customRoomChip ${full ? 'full' : ''}" data-join-custom="${rm.num}" style="border:none;padding:2px 4px;background:transparent">
+          🏷️ P${rm.num} (${escapeHtml(rm.hostName)}) <b>${rm.cnt}/${MAX_PLAYERS}</b>
+        </button>
+        <button class="rcSpecBtn" style="margin:0" data-spec-custom="${rm.num}" type="button">👁️ Xem${rm.specCnt > 0 ? ' (' + rm.specCnt + ')' : ''}</button>
+      </div>`;
     }).join('');
     customEl.querySelectorAll('[data-join-custom]').forEach(btn => {
       btn.addEventListener('click', () => {
         const rNum = parseInt(btn.dataset.joinCustom, 10);
-        if (getRoomPlayerCount(rNum) >= MAX_PLAYERS) { showToast(`❌ Phòng P${rNum} đã đầy 5/5!`); return; }
-        enterRoom(rNum);
+        if (getRoomPlayerCount(rNum) >= MAX_PLAYERS) { showToast(`❌ Phòng P${rNum} đã đầy 5/5! Bạn có thể bấm 👁️ Xem.`); return; }
+        enterRoom(rNum, false);
       });
+    });
+    customEl.querySelectorAll('[data-spec-custom]').forEach(btn => {
+      btn.addEventListener('click', () => enterRoom(parseInt(btn.dataset.specCustom, 10), true));
     });
   }
 }
@@ -1602,7 +1775,7 @@ function removeFriend(name) {
 function findFriendCurrentRoom(friendName) {
   const target = friendName.toLowerCase();
   for (const [rKey, rVal] of Object.entries(roomsRegistry || {})) {
-    if (!rVal || !rVal.players) continue;
+    if (rKey.startsWith('_') || !rVal || !rVal.players) continue;
     for (const pl of Object.values(rVal.players)) {
       if (pl && String(pl.name || '').toLowerCase() === target) return parseInt(rKey, 10);
     }
@@ -1693,7 +1866,7 @@ function startFriendInboxListener() {
   if (!myKey || inboxSubscribedKey === myKey) return;
   inboxSubscribedKey = myKey;
   inboxStartTs = Date.now() - 2000;
-  onValue(query(ref(fbDb, 'inbox/' + myKey), limitToLast(5)), snapshot => {
+  onValue(query(ref(fbDb, 'rooms/_inbox/' + myKey), limitToLast(5)), snapshot => {
     const items = [];
     snapshot.forEach(ch => { const v = ch.val(); if (v) items.push(v); });
     const latest = items[items.length - 1];
@@ -1772,7 +1945,7 @@ function openFriendDm(friendName) {
   if (activeDmUnsub) { try { activeDmUnsub(); } catch (e) {} activeDmUnsub = null; }
   if (fbDb) {
     const pKey = dmPairKey(onlineProfile.name, friendName);
-    activeDmUnsub = onValue(query(ref(fbDb, 'dm/' + pKey), limitToLast(25)), snapDm => {
+    activeDmUnsub = onValue(query(ref(fbDb, 'rooms/_dm/' + pKey), limitToLast(25)), snapDm => {
       const list = [];
       snapDm.forEach(ch => { const v = ch.val(); if (v) list.push(v); });
       renderDmThread(list);
@@ -1796,9 +1969,9 @@ function sendFriendDm(text, roomNum = null) {
   };
   if (fbDb) {
     const pKey = dmPairKey(onlineProfile.name, activeDmFriend);
-    push(ref(fbDb, 'dm/' + pKey), payload).catch(() => {});
+    push(ref(fbDb, 'rooms/_dm/' + pKey), payload).catch(() => {});
     const targetKey = safeFbKey(activeDmFriend);
-    if (targetKey) push(ref(fbDb, 'inbox/' + targetKey), payload).catch(() => {});
+    if (targetKey) push(ref(fbDb, 'rooms/_inbox/' + targetKey), payload).catch(() => {});
   } else {
     renderDmThread([payload]);
   }
@@ -1866,18 +2039,23 @@ function openOnlineLobby() {
   renderLobbyRooms();
   document.getElementById('onlineStatus').textContent = '';
   showScreen('onlineLobbyScreen');
+  updateLobbyPresence('lobby');
   startFriendInboxListener();
+  renderLobbyWaitingPresence();
+  renderCaroLobbyList();
   setTimeout(() => announcePlayerOnlineWorldChat(), 450);
 }
 
 /* Đăng ký / Xóa hiện diện phòng trên Firebase (Tự động xóa phòng P6–P50 khi trống) */
-function registerRoomPresence(roomNum, peerId, name, level, joinedAt) {
+function registerRoomPresence(roomNum, peerId, name, level, joinedAt, asSpectator = false) {
   if (!fbDb || gameMode !== 'online') return;
+  updateLobbyPresence('vitbay');
   const pKey = peerId.replace(/[.#$\[\]\/]/g, '_');
-  const pRef = ref(fbDb, `rooms/${roomNum}/players/${pKey}`);
-  currentRoomPresenceRef = { roomNum, pKey, pRef };
+  const subPath = asSpectator ? 'spectators' : 'players';
+  const pRef = ref(fbDb, `rooms/${roomNum}/${subPath}/${pKey}`);
+  currentRoomPresenceRef = { roomNum, pKey, pRef, asSpectator };
   set(pRef, { peerId, name, level, joinedAt }).catch(() => {});
-  if (isHost) {
+  if (isHost && !asSpectator) {
     set(ref(fbDb, `rooms/${roomNum}/hostName`), name).catch(() => {});
   }
   try { onDisconnect(pRef).remove(); } catch (e) {}
@@ -1887,7 +2065,10 @@ async function cleanupRoomPresence(roomNum, peerId) {
   if (!fbDb || !roomNum) return;
   try {
     const pKey = (peerId || '').replace(/[.#$\[\]\/]/g, '_');
-    if (pKey) await remove(ref(fbDb, `rooms/${roomNum}/players/${pKey}`));
+    if (pKey) {
+      await remove(ref(fbDb, `rooms/${roomNum}/players/${pKey}`));
+      await remove(ref(fbDb, `rooms/${roomNum}/spectators/${pKey}`));
+    }
     // Kiểm tra lại số người trong phòng: nếu phòng >= 6 và không còn ai -> tự động xóa phòng!
     if (roomNum >= 6) {
       const s = await get(ref(fbDb, `rooms/${roomNum}/players`));
@@ -1910,7 +2091,7 @@ const GROUP = (new URLSearchParams(location.search).get('group') || 'main')
               .replace(/[^a-z0-9]/gi, '').slice(0, 10) || 'main';
 
 let gameMode = 'online';
-let isHost = false, myPeerId = null, myBirdIndex = 0;
+let isHost = false, isSpectator = false, myPeerId = null, myBirdIndex = 0;
 let myName = '', myRoomNum = 1, myJoinedAt = 0;
 let peer = null, connections = [], hostConn = null, inRoom = false;
 let snap = { state: 'waiting', deadT: 0, birds: [], pipes: [], monsters: [], players: [], survivalTime: 0, speed: 170, groundX: 0, sceneryDist: 0, dayTime: 0 };
@@ -2051,7 +2232,7 @@ const stars = Array.from({ length: 80 }, () => ({ x: Math.random() * W, y: Math.
    QUẢN LÝ MÀN HÌNH & UI
    ========================================================= */
 function showScreen(id) {
-  ['mainMenuScreen', 'onlineAuthScreen', 'onlineLobbyScreen', 'offlineSetupScreen', 'resultsScreen'].forEach(s => {
+  ['mainMenuScreen', 'onlineAuthScreen', 'onlineLobbyScreen', 'offlineSetupScreen', 'caroScreen', 'resultsScreen'].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
   document.getElementById('chatBox').classList.toggle('hidden', !(gameMode === 'online' && id === null));
@@ -2068,14 +2249,16 @@ function updateStartOverlay() {
   const isMenu = !document.getElementById('mainMenuScreen').classList.contains('hidden') ||
                  !document.getElementById('onlineAuthScreen').classList.contains('hidden') ||
                  !document.getElementById('onlineLobbyScreen').classList.contains('hidden') ||
-                 !document.getElementById('offlineSetupScreen').classList.contains('hidden');
+                 !document.getElementById('offlineSetupScreen').classList.contains('hidden') ||
+                 !document.getElementById('caroScreen').classList.contains('hidden');
 
   const isResults = !document.getElementById('resultsScreen').classList.contains('hidden');
-  const isWaiting = (st === 'waiting' && !isResults);
+  const isWaiting = (st === 'waiting' && !isResults && !isMenu);
   const isPlaying = (st === 'playing' && !isMenu && !isResults);
-  const myBirdForSig = (snap.birds || [])[myBirdIndex];
+  const myBirdForSig = isSpectator ? null : (snap.birds || [])[myBirdIndex];
   const cdSig = myBirdForSig && myBirdForSig.skillCds ? myBirdForSig.skillCds.map(v => Math.ceil(v || 0)).join(',') : '';
-  const overlaySig = `${st}|${isHost}|${inRoom}|${isMenu}|${isResults}|${(snap.players || []).length}|${myRoomNum}|${myBirdForSig ? myBirdForSig.level + ':' + myBirdForSig.alive : ''}|${cdSig}`;
+  const specCnt = Number(snap.spectatorCount) || 0;
+  const overlaySig = `${st}|${isHost}|${isSpectator}|${inRoom}|${isMenu}|${isResults}|${(snap.players || []).length}|${specCnt}|${myRoomNum}|${myBirdForSig ? (myBirdForSig.skinLevel || myBirdForSig.level) + ':' + myBirdForSig.alive : ''}|${cdSig}`;
   if (overlaySig === lastOverlaySig) return;
   lastOverlaySig = overlaySig;
 
@@ -2096,13 +2279,22 @@ function updateStartOverlay() {
 
   const prof = getActiveProfile(inRoom ? gameMode : profileViewMode);
   const cntInRoom = (snap.players || []).length;
+  const specBadgePart = (gameMode === 'online' && specCnt > 0) ? ` • 👁️ ${specCnt}` : '';
   badge.textContent = inRoom
-    ? (gameMode === 'online' ? `🌐 Phòng P${myRoomNum} (${cntInRoom}/5) ${isHost ? '👑' : ''}` : `🎮 Offline x30 • Lv.${offlineProfile.level}`)
-    : `${getEvolution(prof.level).icon} Lv.${prof.level}`;
+    ? (gameMode === 'online'
+        ? (isSpectator ? `👁️ Xem P${myRoomNum} (${cntInRoom}/5 • 👁️ ${Math.max(1, specCnt)})` : `🌐 P${myRoomNum} (${cntInRoom}/5${specBadgePart}) ${isHost ? '👑' : ''}`)
+        : `🎮 Offline x30 • Lv.${offlineProfile.level}`)
+    : `${getEvolution(getEffectiveSkinLevel(profileViewMode)).icon} Lv.${prof.level}`;
 
-  const myBird = (snap.birds || [])[myBirdIndex];
-  if (isPlaying && myBird && myBird.alive) {
-    const evo = getEvolution(myBird.level || 1);
+  const specBannerEl = document.getElementById('spectatorBanner');
+  if (specBannerEl) {
+    specBannerEl.classList.toggle('hidden', !(inRoom && isSpectator && !isMenu));
+    specBannerEl.textContent = `👁️ Khán giả (Đang xem: ${Math.max(1, specCnt)} người)`;
+  }
+
+  const myBird = isSpectator ? null : (snap.birds || [])[myBirdIndex];
+  if (isPlaying && !isSpectator && myBird && myBird.alive) {
+    const evo = getEvolution(myBird.skinLevel || myBird.level || 1);
     const cds = myBird.skillCds || [0, 0, 0];
     skillBar.classList.remove('hidden');
     if (!evo.skills || evo.skills.length === 0) {
@@ -2133,7 +2325,7 @@ function updateStartOverlay() {
 
   const selfRespawnWrap = document.getElementById('selfRespawnWrap');
   if (selfRespawnWrap) {
-    const showSelfRespawn = (inRoom && !isMenu && !isResults && isPlaying && myBird && !myBird.alive);
+    const showSelfRespawn = (inRoom && !isSpectator && !isMenu && !isResults && isPlaying && myBird && !myBird.alive);
     selfRespawnWrap.classList.toggle('hidden', !showSelfRespawn);
   }
 
@@ -2186,9 +2378,10 @@ function clearClientJoinTimers() {
   if (clientConnectWatchdog) { clearTimeout(clientConnectWatchdog); clientConnectWatchdog = null; }
 }
 
-function enterRoom(roomNum) {
+function enterRoom(roomNum, asSpectator = false) {
   if (isConnectingRoom) return;
   isConnectingRoom = true;
+  isSpectator = !!asSpectator;
   clearClientJoinTimers();
   if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
   connections = []; hostConn = null;
@@ -2197,11 +2390,18 @@ function enterRoom(roomNum) {
   myName = onlineProfile.name || 'Người chơi';
   myRoomNum = roomNum;
   myJoinedAt = Date.now();
-  document.getElementById('onlineStatus').textContent = `Đang kết nối phòng P${roomNum}...`;
+  document.getElementById('onlineStatus').textContent = asSpectator
+    ? `👁️ Đang vào xem phòng P${roomNum}...`
+    : `Đang kết nối phòng P${roomNum}...`;
 
   if (typeof Peer === 'undefined' || window.peerLoadFailed) {
     isConnectingRoom = false;
     document.getElementById('onlineStatus').textContent = 'Không tải được PeerJS. Thử "Chơi Offline".';
+    return;
+  }
+
+  if (asSpectator) {
+    connectAsClient(roomNum, true);
     return;
   }
 
@@ -2244,9 +2444,10 @@ function enterRoom(roomNum) {
   });
 }
 
-function connectAsClient(roomNum) {
+function connectAsClient(roomNum, asSpectator = false) {
   clearClientJoinTimers();
-  document.getElementById('onlineStatus').textContent = `Đang vào phòng P${roomNum}...`;
+  isSpectator = !!asSpectator;
+  document.getElementById('onlineStatus').textContent = asSpectator ? `👁️ Đang vào xem phòng P${roomNum}...` : `Đang vào phòng P${roomNum}...`;
   const hostId = `chimv9-${GROUP}-r${roomNum}`;
   const peerOpts = getAutoPeerOpts();
   let p;
@@ -2275,7 +2476,11 @@ function connectAsClient(roomNum) {
     const sendJoinPacket = () => {
       if (joinedDone || !conn || !conn.open) return;
       try {
-        conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, skinLevel: getEffectiveSkinLevel('online'), joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
+        if (asSpectator) {
+          conn.send({ type: 'spectate', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level });
+        } else {
+          conn.send({ type: 'join', name: myName, level: isAdmin ? adminMorphLevel : onlineProfile.level, skinLevel: getEffectiveSkinLevel('online'), joinedAt: myJoinedAt, isAdmin: !!isAdmin, godMode: !!(isAdmin && adminGodMode) });
+        }
       } catch (e) {}
     };
 
@@ -2291,12 +2496,12 @@ function connectAsClient(roomNum) {
     });
 
     conn.on('data', data => {
-      if (data && data.type === 'joined') {
+      if (data && (data.type === 'joined' || data.type === 'spectating')) {
         joinedDone = true;
         isConnectingRoom = false;
         inRoom = true;
         clearClientJoinTimers();
-        registerRoomPresence(roomNum, myPeerId, myName, onlineProfile.level, myJoinedAt);
+        registerRoomPresence(roomNum, myPeerId, myName, onlineProfile.level, myJoinedAt, data.type === 'spectating');
       }
       handleHostMessage(data);
     });
@@ -2312,7 +2517,10 @@ function connectAsClient(roomNum) {
     conn.on('close', () => {
       clearClientJoinTimers();
       isConnectingRoom = false;
-      if (inRoom) handleHostDisconnectedMigration();
+      if (inRoom) {
+        if (isSpectator) { showToast('👁️ Chủ phòng đã rời đi, quay lại sảnh.'); leaveRoom(true); }
+        else handleHostDisconnectedMigration();
+      }
     });
   });
 
@@ -2418,7 +2626,7 @@ document.getElementById('startOfflineBtn').addEventListener('click', () => {
    ========================================================= */
 function createHostState() {
   return {
-    state: 'waiting', pipes: [], monsters: [], birds: [], players: [],
+    state: 'waiting', pipes: [], monsters: [], birds: [], players: [], spectators: [],
     spawnTimer: 0, groundX: 0, sceneryDist: 0, dayTime: 0, deadT: 0, survivalTime: 0, nextMonsterId: 1
   };
 }
@@ -2604,7 +2812,7 @@ function applyPvpToOthers(caster, fn) {
 function executeBirdSkill(b, skillIdx = 0) {
   if (!b || !b.alive || hostState.state !== 'playing') return;
   if ((b.stunTimer || 0) > 0) return; // Bị choáng không thể tung skill
-  const evo = getEvolution(b.level || 1);
+  const evo = getEvolution(b.skinLevel || b.level || 1);
   const sk = (evo.skills || [])[skillIdx];
   if (!sk) return;
   if (!b.skillCds) b.skillCds = [0, 0, 0];
@@ -2721,6 +2929,7 @@ function hostSnapshot() {
     sceneryDist: Math.round(hostState.sceneryDist || 0),
     dayTime: r1(hostState.dayTime || 0),
     hostPeerId: myPeerId,
+    spectatorCount: (hostState.spectators || []).length,
     monsters: (hostState.monsters || []).map(m => ({ id: m.id, kind: m.kind, x: r1(m.x), y: r1(m.y), r: m.r, ph: r1(m.ph) })),
     birds: hostState.birds.map(b => ({
       peerId: b.peerId, x: r1(b.x), y: r1(b.y), vy: Math.round(b.vy || 0), rot: Math.round((b.rot || 0) * 100) / 100,
@@ -2760,6 +2969,12 @@ function handleClientData(conn, data) {
     conn.send({ type: 'joined', birdIndex: result.birdIndex, color: result.color, snapshot: hostSnapshot() });
     broadcastSnapshot();
     beep(660, .08, 'sine', .07);
+  } else if (data.type === 'spectate') {
+    hostState.spectators = (hostState.spectators || []).filter(s => s.peerId !== conn.peer);
+    hostState.spectators.push({ peerId: conn.peer, name: String(data.name || 'Khán giả').slice(0, 16) });
+    conn.send({ type: 'spectating', snapshot: hostSnapshot() });
+    relayChat('Hệ thống', '#7dd3fc', `👁️ ${String(data.name || 'Khán giả').slice(0, 16)} đã vào xem trận đấu! (Khán giả: ${hostState.spectators.length})`);
+    broadcastSnapshot();
   } else if (data.type === 'setLevel') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
     if (player) {
@@ -2775,12 +2990,14 @@ function handleClientData(conn, data) {
       const maxAllow = player.isAdmin ? MAX_LEVEL : (player.level || 1);
       const sk = Math.min(maxAllow, Math.max(1, Number(data.skinLevel) || maxAllow));
       player.skinLevel = sk;
-      if (b) b.skinLevel = sk;
+      if (b) { b.skinLevel = sk; b.skillCds = [0, 0, 0]; }
       broadcastSnapshot();
     }
   } else if (data.type === 'leave') {
     connections = connections.filter(c => c !== conn);
-    if (removeHostPlayer(conn.peer)) broadcastSnapshot();
+    const hadSpec = (hostState.spectators || []).some(s => s.peerId === conn.peer);
+    if (hadSpec) hostState.spectators = hostState.spectators.filter(s => s.peerId !== conn.peer);
+    if (removeHostPlayer(conn.peer) || hadSpec) broadcastSnapshot();
     try { conn.close(); } catch (e) {}
   } else if (data.type === 'flap') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
@@ -2807,17 +3024,24 @@ function handleClientData(conn, data) {
   } else if (data.type === 'chat') {
     const player = hostState.players.find(p => p.peerId === conn.peer);
     if (player) relayChat(player.name, player.color, String(data.text || '').slice(0, 60), !!(data.isAdmin || player.isAdmin));
+    else {
+      const spec = (hostState.spectators || []).find(s => s.peerId === conn.peer);
+      if (spec) relayChat(`👁️ ${spec.name}`, '#7dd3fc', String(data.text || '').slice(0, 60), false);
+    }
   }
 }
 
 function handleClientDisconnect(conn) {
   connections = connections.filter(c => c !== conn);
   if (!hostState) return;
-  if (removeHostPlayer(conn.peer)) broadcastSnapshot();
+  const hadSpec = (hostState.spectators || []).some(s => s.peerId === conn.peer);
+  if (hadSpec) hostState.spectators = hostState.spectators.filter(s => s.peerId !== conn.peer);
+  if (removeHostPlayer(conn.peer) || hadSpec) broadcastSnapshot();
 }
 
 function handleHostMessage(data) {
   if (data.type === 'joined') {
+    isSpectator = false;
     chatMessages.innerHTML = '';
     clientVisualBirds.clear();
     clientLastNetAt = performance.now();
@@ -2825,6 +3049,16 @@ function handleHostMessage(data) {
     snap = data.snapshot;
     showScreen(null);
     startClientLoop();
+  } else if (data.type === 'spectating') {
+    isSpectator = true;
+    chatMessages.innerHTML = '';
+    clientVisualBirds.clear();
+    clientLastNetAt = performance.now();
+    myBirdIndex = -1;
+    snap = data.snapshot;
+    showScreen(null);
+    startClientLoop();
+    showToast(`👁️ Đang xem phòng P${myRoomNum} ở chế độ Khán giả!`);
   } else if (data.type === 'error') {
     showToast(data.msg || 'Không thể vào phòng.');
     leaveRoom();
@@ -2996,7 +3230,7 @@ function openEvolutionModal() {
   const effSkinLv = getEffectiveSkinLevel(activeMode);
   const curEvo = getEvolution(effSkinLv);
   const isAuto = !(prof.skinLevel && prof.skinLevel > 0);
-  document.getElementById('evoSub').innerHTML = `Chế độ <b>${activeMode === 'offline' ? 'Offline' : 'Online'}</b> (Lv.${prof.level}) — Ngoại hình hiện tại: <b>${curEvo.icon} ${curEvo.name}</b> ${!isAuto ? '<button id="btnAutoSkinReset" class="miniBtn" style="margin-left:6px">🔄 Theo cấp</button>' : ''}<br><span style="opacity:.75;font-size:11px">Chọn lại bất kỳ ngoại hình nào đã mở khóa (vẫn giữ nguyên cấp độ & Skill)</span>`;
+  document.getElementById('evoSub').innerHTML = `Chế độ <b>${activeMode === 'offline' ? 'Offline' : 'Online'}</b> (Lv.${prof.level}) — Ngoại hình hiện tại: <b>${curEvo.icon} ${curEvo.name}</b> ${!isAuto ? '<button id="btnAutoSkinReset" class="miniBtn" style="margin-left:6px">🔄 Theo cấp</button>' : ''}<br><span style="opacity:.75;font-size:11px">Chọn ngoại hình đã mở khóa — đi kèm trọn bộ thuộc tính & Skill của sinh vật đó (giữ nguyên cấp độ hiện tại)</span>`;
   document.getElementById('evoList').innerHTML = EVOLUTIONS.map(ev => {
     const unlocked = isAdmin || (prof.level >= ev.minLv);
     const isCur = curEvo.id === ev.id;
@@ -3300,6 +3534,7 @@ function startClientLoop() {
 }
 
 function checkMidMatchMyDeath() {
+  if (isSpectator) return;
   const myB = (snap.birds || [])[myBirdIndex];
   if (!myB) return;
   if (snap.state === 'playing') {
@@ -3906,7 +4141,8 @@ function render() {
     ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 9); ctx.fill(); ctx.stroke();
 
     ctx.fillStyle = '#fde047'; ctx.font = '800 10.5px system-ui'; ctx.textAlign = 'left';
-    ctx.fillText('🏆 BXH PHÒNG', bx + 8, by + 13);
+    const specCntHud = Number(snap.spectatorCount) || 0;
+    ctx.fillText(specCntHud > 0 ? `🏆 BXH • 👁️${specCntHud}` : '🏆 BXH PHÒNG', bx + 8, by + 13);
     ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'right';
     ctx.fillText('ĐIỂM', bx + bw - 8, by + 13);
 
@@ -3914,7 +4150,7 @@ function render() {
     for (let idx = 0; idx < sorted.length; idx++) {
       const p = sorted[idx];
       const isMe = p.birdIndex === myBirdIndex;
-      const evo = getEvolution(p.level);
+      const evo = getEvolution(p.skinLevel || p.level);
       const rankMark = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
       const hostMark = (p.peerId && p.peerId === snap.hostPeerId && gameMode === 'online') ? '👑' : '';
       const rawName = (p.isAdmin ? '[ADM]' : '') + hostMark + (p.name || '?');
@@ -3962,6 +4198,7 @@ function render() {
    INPUT & IN-ROOM CHAT
    ========================================================= */
 function doFlap() {
+  if (isSpectator) return;
   initAudio();
   const meSnap = (snap.birds || [])[myBirdIndex];
   if (meSnap && (meSnap.stunTimer || 0) > 0) return; // Bị choáng mất khả năng điều khiển!
@@ -3978,6 +4215,7 @@ function doFlap() {
   }
 }
 function doSkill(skillIdx = 0) {
+  if (isSpectator) return;
   initAudio();
   if (isHost) { if (hostState && hostState.state === 'playing') executeBirdSkill(hostState.birds[myBirdIndex], skillIdx); }
   else if (hostConn && hostConn.open) hostConn.send({ type: 'skill', skillIdx });
@@ -4088,7 +4326,7 @@ function leaveRoom(returnToLobby = true) {
     try { hostConn.send({ type: 'leave' }); } catch (e) {}
   }
   const oldPeer = peer;
-  peer = null; isHost = false; inRoom = false; connections = []; hostConn = null; hostState = null; myBirdIndex = 0;
+  peer = null; isHost = false; isSpectator = false; inRoom = false; connections = []; hostConn = null; hostState = null; myBirdIndex = 0;
   particles = []; skillWaves = [];
   clientVisualBirds.clear();
   chatMessages.innerHTML = '';
@@ -4191,6 +4429,622 @@ document.getElementById('btnToggleGodMode').addEventListener('click', () => {
 });
 document.getElementById('btnAdminBroadcast').addEventListener('click', () => {
   broadcastAdminLoginAnnouncement(`🚨 [THÔNG BÁO TOÀN SERVER] 👑 [ADM] ${onlineProfile.name || 'ADMIN'} đang có mặt! Mời mọi người cùng bay!`);
+});
+
+/* =========================================================
+   MINIGAME CỜ CARO (15x15 • 5 Ô THẮNG • BOT AI • DUYỆT VÀO PHÒNG • CHỦ PHÒNG BẮT ĐẦU • KHÁN GIẢ)
+   ========================================================= */
+const CARO_SIZE = 15;
+const CARO_THEMES = [
+  { id: 'wood',   name: '🪵 Gỗ Cổ Điển',  bg1: '#deb887', bg2: '#c99b63', grid: '#6b4423', star: '#4a2e14', xCol: '#dc2626', oCol: '#1d4ed8', winCol: '#fde047' },
+  { id: 'jade',   name: '🌿 Ngọc Bích',    bg1: '#d1fae5', bg2: '#a7f3d0', grid: '#047857', star: '#064e3b', xCol: '#e11d48', oCol: '#0284c7', winCol: '#f59e0b' },
+  { id: 'neon',   name: '🌌 Đêm Neon',     bg1: '#0f172a', bg2: '#1e1b4b', grid: '#38bdf8', star: '#fde047', xCol: '#fb7185', oCol: '#38bdf8', winCol: '#fde047' },
+  { id: 'bamboo', name: '📜 Giấy Tre',     bg1: '#fef3c7', bg2: '#fde68a', grid: '#92400e', star: '#78350f', xCol: '#b91c1c', oCol: '#0f766e', winCol: '#f97316' },
+  { id: 'ice',    name: '❄️ Băng Giá',     bg1: '#e0f2fe', bg2: '#bae6fd', grid: '#0369a1', star: '#0c4a6e', xCol: '#dc2626', oCol: '#4f46e5', winCol: '#f59e0b' },
+  { id: 'sakura', name: '🌸 Anh Đào',      bg1: '#fce7f3', bg2: '#fbcfe8', grid: '#be185d', star: '#831843', xCol: '#be123c', oCol: '#2563eb', winCol: '#eab308' }
+];
+let caroThemeIdx = Math.max(0, parseInt(lsGet('chim_caro_theme', '0'), 10) || 0) % CARO_THEMES.length;
+let activeCaroRoomId = null;
+let activeCaroRole = null; // 'X' (Chủ phòng) | 'O' (Khách) | 'req' (Đang xin vào) | 'spec' (Khán giả)
+let activeCaroData = null;
+let activeCaroUnsub = null;
+let caroMyKey = '';
+let caroBotTimer = null;
+
+const caroCanvas = document.getElementById('caroCanvas');
+const caroCtx = caroCanvas.getContext('2d');
+
+function renderCaroThemeButtons() {
+  const row = document.getElementById('caroThemeRow');
+  if (!row) return;
+  row.innerHTML = CARO_THEMES.map((th, idx) =>
+    `<button class="caroThemeBtn ${idx === caroThemeIdx ? 'active' : ''}" data-caro-th="${idx}" type="button">${th.name}</button>`
+  ).join('');
+  row.querySelectorAll('[data-caro-th]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      caroThemeIdx = parseInt(btn.dataset.caroTh, 10) || 0;
+      lsSet('chim_caro_theme', String(caroThemeIdx));
+      renderCaroThemeButtons();
+      drawCaroBoard();
+    });
+  });
+}
+
+function renderCaroLobbyList() {
+  const listEl = document.getElementById('caroRoomsList');
+  const cntEl = document.getElementById('caroOnlineCount');
+  if (!listEl || !cntEl) return;
+  const entries = Object.entries(caroRoomsRegistry || {}).filter(([, r]) => r && (r.p1 || (r.p2 && !r.p2.isBot)));
+  cntEl.textContent = `${entries.length} phòng đang mở`;
+  if (entries.length === 0) {
+    listEl.innerHTML = '<span style="font-size:11px;color:#94a3b8">Chưa có bàn Cờ Caro nào — bấm nút trên để tự tạo bàn (có thể gọi Bot hoặc chờ người)!</span>';
+    return;
+  }
+  listEl.innerHTML = entries.map(([rid, r]) => {
+    const hasBot = !!(r.p2 && r.p2.isBot);
+    const humanCnt = (r.p1 ? 1 : 0) + (r.p2 && !r.p2.isBot ? 1 : 0);
+    const sCnt = r.spectators ? Object.keys(r.spectators).length : 0;
+    const p1Name = r.p1 ? r.p1.name : 'Trống';
+    let joinBtn = '';
+    if (humanCnt < 2 && !hasBot) {
+      joinBtn = `<button class="miniBtn gold" style="padding:3px 7px;font-size:10.5px" data-caro-join="${escapeHtml(rid)}">🎮 Vào đấu</button>`;
+    } else if (hasBot) {
+      joinBtn = `<button class="miniBtn gold" style="padding:3px 7px;font-size:10.5px" data-caro-join="${escapeHtml(rid)}">🙋 Xin vào đấu</button>`;
+    }
+    const statusTag = hasBot ? '🤖 Đấu Bot (1/2)' : `<b>${humanCnt}/2</b>`;
+    return `<div class="caroRoomChip">
+      <span>♟️ ${escapeHtml(rid)} (${escapeHtml(p1Name)}) ${statusTag}</span>
+      ${joinBtn}
+      <button class="rcSpecBtn" style="margin:0" data-caro-spec="${escapeHtml(rid)}" type="button">👁️ Xem${sCnt > 0 ? ' (' + sCnt + ')' : ''}</button>
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('[data-caro-join]').forEach(btn => {
+    btn.addEventListener('click', () => joinCaroRoom(btn.dataset.caroJoin, false));
+  });
+  listEl.querySelectorAll('[data-caro-spec]').forEach(btn => {
+    btn.addEventListener('click', () => joinCaroRoom(btn.dataset.caroSpec, true));
+  });
+}
+
+async function autoMatchCaro() {
+  if (!fbDb) { showToast('⚠️ Cần kết nối Firebase để chơi Cờ Caro Online!'); return; }
+  showToast('♟️ Đang tìm / tạo bàn Cờ Caro...');
+  try {
+    const snapAll = await get(ref(fbDb, 'rooms/_caro'));
+    if (snapAll.exists()) caroRoomsRegistry = snapAll.val() || {};
+  } catch (e) {}
+
+  const entries = Object.entries(caroRoomsRegistry || {});
+  // 1. Ưu tiên tìm phòng đang có 1 người chờ đối thủ (chưa gọi Bot)
+  for (const [rid, r] of entries) {
+    if (r && r.p1 && !r.p2) {
+      await joinCaroRoom(rid, false);
+      return;
+    }
+  }
+  // 2. Nếu không có phòng trống -> tự động tạo bàn mới C1, C2... (để người chơi có thể chờ hoặc gọi Bot)
+  let idx = 1;
+  while (caroRoomsRegistry && caroRoomsRegistry['C' + idx] && (caroRoomsRegistry['C' + idx].p1 || (caroRoomsRegistry['C' + idx].p2 && !caroRoomsRegistry['C' + idx].p2.isBot))) idx++;
+  await joinCaroRoom('C' + idx, false);
+}
+
+async function joinCaroRoom(roomId, asSpectator = false) {
+  if (!fbDb) { showToast('⚠️ Chưa kết nối được máy chủ Firebase.'); return; }
+  try {
+    await leaveCaroRoom(false);
+    activeCaroRoomId = roomId;
+    caroMyKey = getMyPresenceKey() + '_' + Math.floor(Math.random() * 999);
+    const myNm = onlineProfile.name || 'Người chơi';
+    const rRef = ref(fbDb, 'rooms/_caro/' + roomId);
+    const snapR = await get(rRef);
+    const cur = snapR.exists() ? snapR.val() : null;
+
+    if (asSpectator) {
+      activeCaroRole = 'spec';
+      const sRef = ref(fbDb, `rooms/_caro/${roomId}/spectators/${caroMyKey}`);
+      await set(sRef, { name: myNm, ts: Date.now() });
+      try { onDisconnect(sRef).remove(); } catch (e) {}
+    } else if (!cur || (!cur.p1 && (!cur.p2 || cur.p2.isBot))) {
+      // Tạo bàn mới làm Chủ phòng (X), chưa bắt đầu
+      activeCaroRole = 'X';
+      await set(rRef, {
+        p1: { key: caroMyKey, name: myNm },
+        p2: null,
+        started: false,
+        joinRequest: null,
+        turn: 'X',
+        winner: '',
+        winLine: null,
+        lastMove: null,
+        board: {},
+        createdAt: Date.now()
+      });
+      try { onDisconnect(ref(fbDb, `rooms/_caro/${roomId}/p1`)).remove(); } catch (e) {}
+    } else if (!cur.p1) {
+      activeCaroRole = 'X';
+      const p1Ref = ref(fbDb, `rooms/_caro/${roomId}/p1`);
+      await set(p1Ref, { key: caroMyKey, name: myNm });
+      await set(ref(fbDb, `rooms/_caro/${roomId}/started`), false);
+      try { onDisconnect(p1Ref).remove(); } catch (e) {}
+    } else if (!cur.p2) {
+      // Vào làm Người chơi 2 (O), chờ Chủ phòng ấn Bắt đầu
+      activeCaroRole = 'O';
+      const p2Ref = ref(fbDb, `rooms/_caro/${roomId}/p2`);
+      await set(p2Ref, { key: caroMyKey, name: myNm, isBot: false });
+      await set(ref(fbDb, `rooms/_caro/${roomId}/started`), false);
+      try { onDisconnect(p2Ref).remove(); } catch (e) {}
+      showToast(`✅ Đã vào bàn ${roomId}! Chờ chủ phòng ấn Bắt đầu.`);
+    } else if (cur.p2 && cur.p2.isBot) {
+      // Chủ phòng đang chơi với Bot -> gửi yêu cầu xin vào chơi để Chủ phòng chọn OK / Từ chối
+      activeCaroRole = 'req';
+      const reqRef = ref(fbDb, `rooms/_caro/${roomId}/joinRequest`);
+      await set(reqRef, { key: caroMyKey, name: myNm, status: 'pending', ts: Date.now() });
+      try { onDisconnect(reqRef).remove(); } catch (e) {}
+      showToast(`🙋 Đã gửi yêu cầu vào bàn ${roomId}, đang chờ chủ phòng duyệt...`);
+    } else {
+      // Đủ 2 người thật -> vào làm Khán giả
+      activeCaroRole = 'spec';
+      const sRef = ref(fbDb, `rooms/_caro/${roomId}/spectators/${caroMyKey}`);
+      await set(sRef, { name: myNm, ts: Date.now() });
+      try { onDisconnect(sRef).remove(); } catch (e) {}
+      showToast(`👁️ Bàn ${roomId} đã đủ 2 người — bạn đang xem ở chế độ Khán giả!`);
+    }
+
+    updateLobbyPresence('caro');
+    renderCaroThemeButtons();
+    showScreen('caroScreen');
+    drawCaroBoard();
+
+    activeCaroUnsub = onValue(rRef, snapVal => {
+      activeCaroData = snapVal.val() || null;
+      if (!activeCaroData) {
+        showToast('♟️ Bàn Cờ Caro đã đóng.');
+        leaveCaroRoom(true);
+        return;
+      }
+
+      // Xử lý phản hồi cho người đang xin vào bàn đấu Bot
+      if (activeCaroRole === 'req') {
+        if (activeCaroData.p2 && !activeCaroData.p2.isBot && activeCaroData.p2.key === caroMyKey) {
+          activeCaroRole = 'O';
+          try { onDisconnect(ref(fbDb, `rooms/_caro/${roomId}/p2`)).remove(); } catch (e) {}
+          showToast('✅ Chủ phòng đã đồng ý! Chờ chủ phòng ấn Bắt đầu.');
+        } else if (activeCaroData.joinRequest && activeCaroData.joinRequest.key === caroMyKey && activeCaroData.joinRequest.status === 'rejected') {
+          showToast('❌ Chủ phòng đã từ chối yêu cầu vào bàn.');
+          leaveCaroRoom(true);
+          return;
+        }
+      }
+
+      updateCaroUI();
+      drawCaroBoard();
+      scheduleCaroBotMoveIfNeeded();
+    });
+  } catch (err) {
+    console.error('Caro join error:', err);
+    activeCaroRoomId = null;
+    activeCaroRole = null;
+    showToast('⚠️ Không tạo được bàn Caro (' + (err && err.code ? err.code : 'kiểm tra kết nối Firebase') + ')');
+  }
+}
+
+async function leaveCaroRoom(backToLobby = true) {
+  if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
+  if (activeCaroUnsub) { try { activeCaroUnsub(); } catch (e) {} activeCaroUnsub = null; }
+  const rid = activeCaroRoomId;
+  const role = activeCaroRole;
+  const key = caroMyKey;
+  const lastData = activeCaroData;
+  activeCaroRoomId = null;
+  activeCaroRole = null;
+  activeCaroData = null;
+
+  if (fbDb && rid) {
+    try {
+      if (role === 'X') {
+        if (lastData && lastData.p2 && lastData.p2.isBot) {
+          // Chủ phòng thoát lúc đang đấu với Bot -> xóa luôn bàn
+          await remove(ref(fbDb, `rooms/_caro/${rid}`));
+        } else {
+          await remove(ref(fbDb, `rooms/_caro/${rid}/p1`));
+          await set(ref(fbDb, `rooms/_caro/${rid}/started`), false);
+        }
+      } else if (role === 'O') {
+        await remove(ref(fbDb, `rooms/_caro/${rid}/p2`));
+        await set(ref(fbDb, `rooms/_caro/${rid}/started`), false);
+      } else if (role === 'req') {
+        if (lastData && lastData.joinRequest && lastData.joinRequest.key === key) {
+          await remove(ref(fbDb, `rooms/_caro/${rid}/joinRequest`));
+        }
+      } else if (role === 'spec' && key) {
+        await remove(ref(fbDb, `rooms/_caro/${rid}/spectators/${key}`));
+      }
+      const check = await get(ref(fbDb, `rooms/_caro/${rid}`));
+      const v = check.val();
+      if (!v || (!v.p1 && (!v.p2 || v.p2.isBot))) await remove(ref(fbDb, `rooms/_caro/${rid}`));
+    } catch (e) {}
+  }
+  if (backToLobby) openOnlineLobby();
+}
+
+function checkCaroWin(boardMap, r, c, sym) {
+  const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+  for (const [dr, dc] of dirs) {
+    const line = [[r, c]];
+    for (let s = 1; s < 5; s++) {
+      const nr = r + dr * s, nc = c + dc * s;
+      if (boardMap[`${nr}_${nc}`] === sym) line.push([nr, nc]); else break;
+    }
+    for (let s = 1; s < 5; s++) {
+      const nr = r - dr * s, nc = c - dc * s;
+      if (boardMap[`${nr}_${nc}`] === sym) line.unshift([nr, nc]); else break;
+    }
+    if (line.length >= 5) return line.slice(0, 5);
+  }
+  return null;
+}
+
+/* Bot AI thông minh cho Cờ Caro (công + thủ chặn 3, chặn 4, ăn 5 ngay) */
+function evalCaroPoint(boardMap, r, c, sym) {
+  const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+  let total = 0;
+  for (const [dr, dc] of dirs) {
+    let count = 1, openEnds = 0;
+    let nr = r + dr, nc = c + dc;
+    while (nr >= 0 && nr < CARO_SIZE && nc >= 0 && nc < CARO_SIZE && boardMap[`${nr}_${nc}`] === sym) {
+      count++; nr += dr; nc += dc;
+    }
+    if (nr >= 0 && nr < CARO_SIZE && nc >= 0 && nc < CARO_SIZE && !boardMap[`${nr}_${nc}`]) openEnds++;
+
+    nr = r - dr; nc = c - dc;
+    while (nr >= 0 && nr < CARO_SIZE && nc >= 0 && nc < CARO_SIZE && boardMap[`${nr}_${nc}`] === sym) {
+      count++; nr -= dr; nc -= dc;
+    }
+    if (nr >= 0 && nr < CARO_SIZE && nc >= 0 && nc < CARO_SIZE && !boardMap[`${nr}_${nc}`]) openEnds++;
+
+    if (count >= 5) total += 1000000;
+    else if (count === 4) total += openEnds === 2 ? 60000 : (openEnds === 1 ? 12000 : 0);
+    else if (count === 3) total += openEnds === 2 ? 6500 : (openEnds === 1 ? 900 : 0);
+    else if (count === 2) total += openEnds === 2 ? 420 : (openEnds === 1 ? 80 : 0);
+    else total += openEnds * 8;
+  }
+  return total;
+}
+
+function computeCaroBotMove(boardMap) {
+  const keys = Object.keys(boardMap || {});
+  if (keys.length === 0) return { r: 7, c: 7 };
+  const cands = new Set();
+  for (const k of keys) {
+    const [r, c] = k.split('_').map(Number);
+    if (!Number.isFinite(r) || !Number.isFinite(c)) continue;
+    for (let dr = -2; dr <= 2; dr++) {
+      for (let dc = -2; dc <= 2; dc++) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < CARO_SIZE && nc >= 0 && nc < CARO_SIZE && !boardMap[`${nr}_${nc}`]) {
+          cands.add(`${nr}_${nc}`);
+        }
+      }
+    }
+  }
+  let best = null, bestScore = -1;
+  for (const ck of cands) {
+    const [r, c] = ck.split('_').map(Number);
+    const atk = evalCaroPoint(boardMap, r, c, 'O');
+    const def = evalCaroPoint(boardMap, r, c, 'X');
+    const centerBonus = 14 - (Math.abs(r - 7) + Math.abs(c - 7));
+    const sc = atk * 1.08 + def * 1.02 + centerBonus + Math.random() * 4;
+    if (sc > bestScore) { bestScore = sc; best = { r, c }; }
+  }
+  return best || { r: 7, c: 7 };
+}
+
+function scheduleCaroBotMoveIfNeeded() {
+  if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
+  if (!activeCaroRoomId || !activeCaroData || !fbDb) return;
+  if (activeCaroRole !== 'X') return;
+  const d = activeCaroData;
+  if (!d.started || d.winner || !d.p2 || !d.p2.isBot || d.turn !== 'O') return;
+  caroBotTimer = setTimeout(async () => {
+    caroBotTimer = null;
+    if (!activeCaroRoomId || !activeCaroData || activeCaroRole !== 'X') return;
+    const cur = activeCaroData;
+    if (!cur.started || cur.winner || !cur.p2 || !cur.p2.isBot || cur.turn !== 'O') return;
+    const board = { ...(cur.board || {}) };
+    const mv = computeCaroBotMove(board);
+    const key = `${mv.r}_${mv.c}`;
+    if (board[key]) return;
+    board[key] = 'O';
+    const winLine = checkCaroWin(board, mv.r, mv.c, 'O');
+    try {
+      beep(680, .06, 'sine', .07);
+      await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board/${key}`), 'O');
+      await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), { r: mv.r, c: mv.c });
+      if (winLine) {
+        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), 'O');
+        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), winLine);
+        beep(320, .2, 'sawtooth', .09);
+      } else {
+        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+      }
+    } catch (e) {}
+  }, 420);
+}
+
+function updateCaroUI() {
+  if (!activeCaroData) return;
+  const d = activeCaroData;
+  const specCnt = d.spectators ? Object.keys(d.spectators).length : 0;
+  const roleTag = activeCaroRole === 'spec' ? ' (Khán giả)' : (activeCaroRole === 'req' ? ' (Chờ duyệt)' : (activeCaroRole === 'X' ? ' (Chủ phòng)' : ''));
+  document.getElementById('caroRoomTitle').textContent = `♟️ Bàn Cờ Caro ${activeCaroRoomId}${roleTag}`;
+  document.getElementById('caroSpecBadge').textContent = `👁️ Khán giả: ${specCnt}`;
+
+  const p1El = document.getElementById('caroP1Pill');
+  const p2El = document.getElementById('caroP2Pill');
+  p1El.textContent = d.p1 ? `👑❌ ${d.p1.name}` : '❌ Chờ chủ phòng...';
+  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⭕'} ${d.p2.name}` : '⭕ Chờ đối thủ...';
+  p1El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'X' ? ' turnX' : '');
+  p2El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'O' ? ' turnO' : '');
+
+  // Thanh yêu cầu vào phòng (chỉ hiện cho Chủ phòng khi có người xin vào lúc đang chơi với Bot)
+  const reqBar = document.getElementById('caroJoinReqBar');
+  const reqTxt = document.getElementById('caroJoinReqText');
+  const hasPendingReq = (activeCaroRole === 'X' && d.joinRequest && d.joinRequest.status === 'pending');
+  reqBar.classList.toggle('hidden', !hasPendingReq);
+  if (hasPendingReq) {
+    reqTxt.textContent = `🙋 ${d.joinRequest.name} muốn vào chơi cùng (kết thúc ván Bot)?`;
+  }
+
+  // Nút Gọi Bot & Nút Chủ phòng Bắt đầu
+  const startBtn = document.getElementById('caroStartBtn');
+  const botBtn = document.getElementById('caroCallBotBtn');
+  const remBtn = document.getElementById('caroRematchBtn');
+  const stEl = document.getElementById('caroStatusText');
+
+  const isHostX = (activeCaroRole === 'X');
+  const hasHumanP2 = !!(d.p2 && !d.p2.isBot);
+  const hasBotP2 = !!(d.p2 && d.p2.isBot);
+
+  botBtn.classList.toggle('hidden', !(isHostX && !d.p2));
+  startBtn.classList.toggle('hidden', !(isHostX && hasHumanP2 && !d.started));
+
+  if (activeCaroRole === 'req') {
+    stEl.textContent = '🙋 Đã gửi yêu cầu vào chơi — Đang chờ chủ phòng chọn OK / Từ chối...';
+    remBtn.classList.add('hidden');
+  } else if (d.winner) {
+    const wName = d.winner === 'X' ? (d.p1?.name || 'X') : (d.p2?.name || 'O');
+    stEl.textContent = `🏆 ${d.winner === 'X' ? '❌' : '⭕'} ${wName} CHIẾN THẮNG!`;
+    remBtn.classList.toggle('hidden', !isHostX);
+  } else if (!d.p1 || !d.p2) {
+    stEl.textContent = isHostX
+      ? '⏳ Đang chờ người chơi khác — hoặc bấm "🤖 Gọi Bot chơi cùng"!'
+      : '⏳ Đang chờ đủ 2 người chơi...';
+    remBtn.classList.add('hidden');
+  } else if (!d.started) {
+    stEl.textContent = isHostX
+      ? `✅ ${d.p2.name} đã sẵn sàng! Hãy ấn "▶ Bắt đầu trận đấu".`
+      : `⏳ Đã đủ 2 người — Chờ chủ phòng ${d.p1.name} ấn Bắt đầu...`;
+    remBtn.classList.add('hidden');
+  } else {
+    const curName = d.turn === 'X' ? d.p1.name : d.p2.name;
+    const isMyTurn = (activeCaroRole === d.turn);
+    if (hasBotP2 && d.turn === 'O') {
+      stEl.textContent = '🤖 Bot Caro đang suy nghĩ nước đi...';
+    } else {
+      stEl.textContent = isMyTurn ? `✨ Đến lượt bạn (${d.turn === 'X' ? '❌' : '⭕'})!` : `⏱️ Đang chờ lượt của ${d.turn === 'X' ? '❌' : '⭕'} ${curName}...`;
+    }
+    remBtn.classList.add('hidden');
+  }
+
+  // Render chat trong phòng Caro
+  const chatBox = document.getElementById('caroChatMessages');
+  const chats = d.chat ? Object.values(d.chat).slice(-20) : [];
+  if (chats.length === 0) {
+    chatBox.innerHTML = '<div class="chatLine" style="opacity:.6">Chưa có tin nhắn trong bàn Caro...</div>';
+  } else {
+    chatBox.innerHTML = chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('');
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+}
+
+function drawCaroBoard() {
+  const th = CARO_THEMES[caroThemeIdx] || CARO_THEMES[0];
+  const size = caroCanvas.width;
+  const pad = 16;
+  const cell = (size - pad * 2) / (CARO_SIZE - 1);
+
+  const g = caroCtx.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+  caroCtx.fillStyle = g;
+  caroCtx.fillRect(0, 0, size, size);
+
+  caroCtx.strokeStyle = th.grid;
+  caroCtx.lineWidth = 1;
+  for (let i = 0; i < CARO_SIZE; i++) {
+    const pos = pad + i * cell;
+    caroCtx.beginPath(); caroCtx.moveTo(pad, pos); caroCtx.lineTo(size - pad, pos); caroCtx.stroke();
+    caroCtx.beginPath(); caroCtx.moveTo(pos, pad); caroCtx.lineTo(pos, size - pad); caroCtx.stroke();
+  }
+  caroCtx.fillStyle = th.star;
+  for (const [sr, sc] of [[3,3],[3,11],[7,7],[11,3],[11,11]]) {
+    caroCtx.beginPath(); caroCtx.arc(pad + sc * cell, pad + sr * cell, 3.2, 0, Math.PI * 2); caroCtx.fill();
+  }
+
+  const board = (activeCaroData && activeCaroData.board) || {};
+  const last = activeCaroData && activeCaroData.lastMove;
+
+  for (const [k, sym] of Object.entries(board)) {
+    const [r, c] = k.split('_').map(Number);
+    if (!Number.isFinite(r) || !Number.isFinite(c)) continue;
+    const x = pad + c * cell;
+    const y = pad + r * cell;
+    const rad = cell * 0.36;
+
+    if (last && last.r === r && last.c === c) {
+      caroCtx.save();
+      caroCtx.fillStyle = 'rgba(250,204,21,0.34)';
+      caroCtx.beginPath(); caroCtx.arc(x, y, cell * 0.46, 0, Math.PI * 2); caroCtx.fill();
+      caroCtx.restore();
+    }
+
+    caroCtx.save();
+    caroCtx.lineCap = 'round';
+    if (sym === 'X') {
+      caroCtx.strokeStyle = '#fff'; caroCtx.lineWidth = 5.4;
+      caroCtx.beginPath(); caroCtx.moveTo(x - rad, y - rad); caroCtx.lineTo(x + rad, y + rad); caroCtx.moveTo(x + rad, y - rad); caroCtx.lineTo(x - rad, y + rad); caroCtx.stroke();
+      caroCtx.strokeStyle = th.xCol; caroCtx.lineWidth = 3.4;
+      caroCtx.beginPath(); caroCtx.moveTo(x - rad, y - rad); caroCtx.lineTo(x + rad, y + rad); caroCtx.moveTo(x + rad, y - rad); caroCtx.lineTo(x - rad, y + rad); caroCtx.stroke();
+    } else if (sym === 'O') {
+      caroCtx.strokeStyle = '#fff'; caroCtx.lineWidth = 5.4;
+      caroCtx.beginPath(); caroCtx.arc(x, y, rad, 0, Math.PI * 2); caroCtx.stroke();
+      caroCtx.strokeStyle = th.oCol; caroCtx.lineWidth = 3.4;
+      caroCtx.beginPath(); caroCtx.arc(x, y, rad, 0, Math.PI * 2); caroCtx.stroke();
+    }
+    caroCtx.restore();
+  }
+
+  if (activeCaroData && Array.isArray(activeCaroData.winLine) && activeCaroData.winLine.length >= 2) {
+    const first = activeCaroData.winLine[0];
+    const end = activeCaroData.winLine[activeCaroData.winLine.length - 1];
+    caroCtx.save();
+    caroCtx.strokeStyle = th.winCol;
+    caroCtx.lineWidth = 5;
+    caroCtx.lineCap = 'round';
+    caroCtx.beginPath();
+    caroCtx.moveTo(pad + first[1] * cell, pad + first[0] * cell);
+    caroCtx.lineTo(pad + end[1] * cell, pad + end[0] * cell);
+    caroCtx.stroke();
+    caroCtx.restore();
+  }
+}
+
+caroCanvas.addEventListener('click', async e => {
+  if (!activeCaroRoomId || !activeCaroData || !fbDb) return;
+  if (activeCaroRole !== 'X' && activeCaroRole !== 'O') return;
+  if (!activeCaroData.p1 || !activeCaroData.p2 || activeCaroData.winner) return;
+  if (!activeCaroData.started) {
+    showToast(activeCaroRole === 'X' ? '▶ Hãy ấn "Bắt đầu trận đấu" trước khi đánh!' : '⏳ Chờ chủ phòng ấn Bắt đầu!');
+    return;
+  }
+  if (activeCaroData.turn !== activeCaroRole) { showToast('⏳ Chưa tới lượt của bạn!'); return; }
+
+  const rect = caroCanvas.getBoundingClientRect();
+  const scale = caroCanvas.width / rect.width;
+  const mx = (e.clientX - rect.left) * scale;
+  const my = (e.clientY - rect.top) * scale;
+  const pad = 16;
+  const cell = (caroCanvas.width - pad * 2) / (CARO_SIZE - 1);
+  const c = Math.round((mx - pad) / cell);
+  const r = Math.round((my - pad) / cell);
+  if (r < 0 || r >= CARO_SIZE || c < 0 || c >= CARO_SIZE) return;
+
+  const board = { ...(activeCaroData.board || {}) };
+  const key = `${r}_${c}`;
+  if (board[key]) return;
+  board[key] = activeCaroRole;
+  const winLine = checkCaroWin(board, r, c, activeCaroRole);
+  const nextTurn = activeCaroRole === 'X' ? 'O' : 'X';
+
+  beep(activeCaroRole === 'X' ? 560 : 680, .06, 'sine', .07);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board/${key}`), activeCaroRole);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), { r, c });
+  if (winLine) {
+    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), activeCaroRole);
+    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), winLine);
+    beep(980, .18, 'triangle', .1);
+  } else {
+    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), nextTurn);
+  }
+});
+
+// Chủ phòng bấm Gọi Bot chơi cùng
+document.getElementById('caroCallBotBtn').addEventListener('click', async () => {
+  if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X') return;
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/p2`), { key: 'BOT_AI', name: '🤖 Bot Caro', isBot: true });
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board`), {});
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/started`), true);
+  showToast('🤖 Bot Caro đã vào bàn! Bạn đi trước (❌).');
+});
+
+// Chủ phòng bấm Bắt đầu trận đấu 2 người
+document.getElementById('caroStartBtn').addEventListener('click', async () => {
+  if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X') return;
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board`), {});
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/started`), true);
+  beep(880, .1, 'sine', .09);
+  showToast('▶ Trận đấu Cờ Caro bắt đầu! Chủ phòng (❌) đi trước.');
+});
+
+// Chủ phòng duyệt yêu cầu vào chơi (OK -> kết thúc ván Bot, về phòng chờ 2 người)
+document.getElementById('caroReqAcceptBtn').addEventListener('click', async () => {
+  if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X' || !activeCaroData || !activeCaroData.joinRequest) return;
+  if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
+  const req = activeCaroData.joinRequest;
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/p2`), { key: req.key, name: req.name, isBot: false });
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board`), {});
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/started`), false);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/joinRequest`), { ...req, status: 'accepted' });
+  const ridSnap = activeCaroRoomId;
+  setTimeout(() => { remove(ref(fbDb, `rooms/_caro/${ridSnap}/joinRequest`)).catch(() => {}); }, 1500);
+  showToast(`✅ Đã kết thúc ván Bot! Bấm "▶ Bắt đầu trận đấu" để đấu với ${req.name}.`);
+});
+
+// Chủ phòng từ chối yêu cầu -> tiếp tục ván với Bot
+document.getElementById('caroReqRejectBtn').addEventListener('click', async () => {
+  if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X' || !activeCaroData || !activeCaroData.joinRequest) return;
+  const req = activeCaroData.joinRequest;
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/joinRequest`), { ...req, status: 'rejected' });
+  const ridSnap = activeCaroRoomId;
+  setTimeout(() => { remove(ref(fbDb, `rooms/_caro/${ridSnap}/joinRequest`)).catch(() => {}); }, 1800);
+  showToast('❌ Đã từ chối — tiếp tục ván đấu với Bot!');
+});
+
+document.getElementById('btnAutoCaro').addEventListener('click', autoMatchCaro);
+document.getElementById('caroLeaveBtn').addEventListener('click', () => leaveCaroRoom(true));
+document.getElementById('caroRematchBtn').addEventListener('click', async () => {
+  if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X') return;
+  const isBotGame = !!(activeCaroData && activeCaroData.p2 && activeCaroData.p2.isBot);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board`), {});
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/started`), isBotGame ? true : false);
+});
+document.getElementById('caroShareWorldBtn').addEventListener('click', () => {
+  if (!activeCaroRoomId) return;
+  sendWorldChatMessage(`♟️ Mời mọi người vào chơi hoặc xem Cờ Caro bàn ${activeCaroRoomId} nhé!`);
+  showToast(`📢 Đã gửi lời mời bàn Cờ Caro ${activeCaroRoomId} lên Kênh Thế Giới!`);
+});
+document.getElementById('caroChatSendBtn').addEventListener('click', () => {
+  const inp = document.getElementById('caroChatInput');
+  const text = inp.value.trim();
+  if (!text || !activeCaroRoomId || !fbDb) return;
+  inp.value = '';
+  const prefix = activeCaroRole === 'spec' ? '👁️ ' : (activeCaroRole === 'X' ? '👑❌ ' : '⭕ ');
+  const col = activeCaroRole === 'spec' ? '#7dd3fc' : (activeCaroRole === 'X' ? '#f87171' : '#60a5fa');
+  push(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/chat`), {
+    name: prefix + (onlineProfile.name || 'Người chơi'),
+    color: col,
+    text: text.slice(0, 70),
+    ts: Date.now()
+  }).catch(() => {});
+});
+document.getElementById('caroChatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); document.getElementById('caroChatSendBtn').click(); }
 });
 
 renderProfileCard();
