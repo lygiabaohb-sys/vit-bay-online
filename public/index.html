@@ -209,6 +209,27 @@
   .caroChatBox{width:100%;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:6px 8px}
   #caroChatMessages{max-height:74px;overflow-y:auto;font-size:11.5px;display:flex;flex-direction:column;gap:2px;margin-bottom:5px}
   #caroJoinReqBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(180,83,9,.92),rgba(217,119,6,.92));border:1.5px solid #fde047;color:#fff;font-size:12px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+  .miniHubGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px;margin-bottom:7px}
+  .miniHubBtn{padding:7px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.75);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+  .miniHubBtn:hover{border-color:#fde047;background:rgba(250,204,21,.2);transform:translateY(-1px)}
+  .miniHubBtn.solo{border-color:rgba(52,211,153,.45);color:#a7f3d0}
+  .miniHubBtn.solo:hover{border-color:#34d399;background:rgba(16,185,129,.22)}
+  .boardScreen{z-index:115;padding:50px 10px 14px;justify-content:flex-start}
+  .boardCanvas{width:min(94vw,384px);height:min(94vw,384px);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation}
+  .xqCanvas{width:min(94vw,378px);height:auto;max-height:56vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);cursor:pointer;touch-action:manipulation}
+  .boardJoinReqBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(180,83,9,.92),rgba(217,119,6,.92));border:1.5px solid #fde047;color:#fff;font-size:12px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+  .soloWrap{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .soloHud{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:800}
+  #dinoCanvas{width:min(94vw,360px);height:auto;border-radius:14px;border:2px solid rgba(250,204,21,.45);box-shadow:0 10px 28px rgba(0,0,0,.65);touch-action:none;cursor:crosshair}
+  .tetrisStage{display:flex;gap:10px;align-items:flex-start;justify-content:center;width:100%}
+  #tetrisCanvas{width:min(62vw,240px);height:auto;border-radius:10px;border:2px solid rgba(56,189,248,.5);box-shadow:0 10px 26px rgba(0,0,0,.65);background:#0b1120}
+  .tetrisSide{display:flex;flex-direction:column;gap:7px;min-width:94px}
+  .tetrisStatBox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:7px 8px;text-align:center;font-size:11px}
+  .tetrisStatVal{font-size:16px;font-weight:900;color:#fde047;margin-top:2px}
+  #tetrisNextCanvas{background:rgba(15,23,42,.85);border-radius:8px;border:1px solid rgba(255,255,255,.18);display:block;margin:4px auto 0}
+  .tetrisPad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;max-width:360px;margin-top:4px}
+  .tPadBtn{padding:11px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(30,41,59,.88);color:#fff;font-size:15px;font-weight:900;cursor:pointer;touch-action:manipulation;user-select:none}
+  .tPadBtn:active{background:rgba(56,189,248,.45);transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -327,6 +348,10 @@
     <button id="menuSkinBtn" class="btn btn-secondary">🦋 Chọn Ngoại Hình</button>
     <button id="menuFriendsBtn" class="btn btn-secondary">👥 Danh Sách Bạn Bè</button>
   </div>
+  <div class="menuRowBtns" style="margin-top:4px">
+    <button id="menuDinoBtn" class="btn btn-secondary">🦕 Bắn Trứng (1P)</button>
+    <button id="menuTetrisBtn" class="btn btn-secondary">🧱 Xếp Hình (1P)</button>
+  </div>
 </div>
 
 <!-- 2. ONLINE AUTH SCREEN (HIỆN KHI ẤN CHƠI ONLINE NẾU CHƯA ĐĂNG NHẬP) -->
@@ -395,14 +420,19 @@
 
     <div class="caroLobbyBox">
       <div class="lobbySectionTitle" style="margin:0 0 6px">
-        <span>♟️ Minigame Cờ Caro (5 ô thắng • Auto 2 người • Có 👁️ Khán giả)</span>
-        <span id="caroOnlineCount" style="font-size:11px;color:#fde047">0 phòng</span>
+        <span>🎮 Khu Vực Minigame (Online 2P + Bot AI + 👁️ Khán giả & Solo 1P)</span>
+        <span id="caroOnlineCount" style="font-size:11px;color:#fde047">0 bàn cờ</span>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-        <button id="btnAutoCaro" class="miniBtn gold" style="padding:7px 12px;font-size:12px">♟️ Chơi Cờ Caro (Auto ghép 2 người)</button>
-        <span style="font-size:11px;color:#cbd5e1">Bấm để tự tạo / tự vào phòng đấu 1v1</span>
+      <div class="miniHubGrid">
+        <button id="btnAutoCaro" class="miniHubBtn" type="button">♟️ Chơi Cờ Caro (Auto ghép 2 người)</button>
+        <button id="btnAutoChess" class="miniHubBtn" type="button">♔ Cờ Vua (2P/Bot)</button>
+        <button id="btnAutoXiangqi" class="miniHubBtn" type="button">將 Cờ Tướng (2P/Bot)</button>
+        <button id="btnPlayDino" class="miniHubBtn solo" type="button">🦕 Bắn Trứng (1P)</button>
+        <button id="btnPlayTetris" class="miniHubBtn solo" type="button">🧱 Xếp Hình (1P)</button>
       </div>
       <div id="caroRoomsList" class="caroRoomsList"></div>
+      <div id="chessRoomsList" class="caroRoomsList"></div>
+      <div id="xiangqiRoomsList" class="caroRoomsList"></div>
     </div>
 
     <div id="worldChatBox" class="worldChatBox">
@@ -466,6 +496,133 @@
         <button id="caroChatSendBtn" class="miniBtn gold">Gửi</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 4C. CHESS MINIGAME SCREEN (CỜ VUA 2P + BOT AI + KHÁN GIẢ) -->
+<div id="chessScreen" class="overlay overlayTop boardScreen hidden">
+  <div class="caroWrap">
+    <div class="caroTopBar">
+      <span id="chessRoomTitle" style="font-weight:900;font-size:13.5px;color:#fde047">♔ Cờ Vua</span>
+      <span id="chessSpecBadge" style="font-size:11.5px;font-weight:800;color:#7dd3fc">👁️ Khán giả: 0</span>
+      <button id="chessLeaveBtn" class="miniBtn red" type="button">← Rời bàn</button>
+    </div>
+    <div class="caroPlayersBar">
+      <div id="chessP1Pill" class="caroPlayerPill">⬜ Chờ chủ phòng...</div>
+      <div style="font-size:11px;font-weight:900;color:#fde047">VS</div>
+      <div id="chessP2Pill" class="caroPlayerPill">⬛ Chờ đối thủ...</div>
+    </div>
+    <div id="chessJoinReqBar" class="boardJoinReqBar hidden">
+      <span id="chessJoinReqText">🙋 Có người muốn vào chơi cùng!</span>
+      <div style="display:flex;gap:5px">
+        <button id="chessReqAcceptBtn" class="miniBtn" style="background:#16a34a;border-color:#86efac;color:#fff" type="button">✅ OK</button>
+        <button id="chessReqRejectBtn" class="miniBtn red" type="button">❌ Từ chối</button>
+      </div>
+    </div>
+    <div id="chessStatusText" style="font-size:12.5px;font-weight:800;color:#fde047;text-align:center">⏳ Đang chờ đối thủ...</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+      <button id="chessStartBtn" class="miniBtn gold hidden" style="padding:7px 14px;font-size:12.5px" type="button">▶ Bắt đầu trận đấu</button>
+      <button id="chessCallBotBtn" class="miniBtn hidden" style="padding:7px 12px;font-size:12px;border-color:#7dd3fc;color:#7dd3fc" type="button">🤖 Gọi Bot Cờ Vua</button>
+    </div>
+    <div id="chessThemeRow" class="caroThemeRow"></div>
+    <canvas id="chessCanvas" class="boardCanvas" width="384" height="384"></canvas>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button id="chessRematchBtn" class="miniBtn gold hidden" type="button">🔄 Chơi ván mới</button>
+      <button id="chessShareWorldBtn" class="miniBtn" type="button">📢 Rủ Kênh Thế Giới</button>
+    </div>
+    <div class="caroChatBox">
+      <div id="chessChatMessages"><div class="chatLine" style="opacity:.6">Chat trong bàn Cờ Vua...</div></div>
+      <div style="display:flex;gap:5px">
+        <input type="text" id="chessChatInput" maxlength="70" placeholder="Nhắn trong bàn Cờ Vua..." style="margin:0;flex:1;padding:6px 8px;font-size:12px;max-width:none">
+        <button id="chessChatSendBtn" class="miniBtn gold" type="button">Gửi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4D. XIANGQI MINIGAME SCREEN (CỜ TƯỚNG 2P + BOT AI + KHÁN GIẢ) -->
+<div id="xiangqiScreen" class="overlay overlayTop boardScreen hidden">
+  <div class="caroWrap">
+    <div class="caroTopBar">
+      <span id="xqRoomTitle" style="font-weight:900;font-size:13.5px;color:#fde047">將 Cờ Tướng</span>
+      <span id="xqSpecBadge" style="font-size:11.5px;font-weight:800;color:#7dd3fc">👁️ Khán giả: 0</span>
+      <button id="xqLeaveBtn" class="miniBtn red" type="button">← Rời bàn</button>
+    </div>
+    <div class="caroPlayersBar">
+      <div id="xqP1Pill" class="caroPlayerPill">🔴 Chờ chủ phòng...</div>
+      <div style="font-size:11px;font-weight:900;color:#fde047">VS</div>
+      <div id="xqP2Pill" class="caroPlayerPill">⚫ Chờ đối thủ...</div>
+    </div>
+    <div id="xqJoinReqBar" class="boardJoinReqBar hidden">
+      <span id="xqJoinReqText">🙋 Có người muốn vào chơi cùng!</span>
+      <div style="display:flex;gap:5px">
+        <button id="xqReqAcceptBtn" class="miniBtn" style="background:#16a34a;border-color:#86efac;color:#fff" type="button">✅ OK</button>
+        <button id="xqReqRejectBtn" class="miniBtn red" type="button">❌ Từ chối</button>
+      </div>
+    </div>
+    <div id="xqStatusText" style="font-size:12.5px;font-weight:800;color:#fde047;text-align:center">⏳ Đang chờ đối thủ...</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+      <button id="xqStartBtn" class="miniBtn gold hidden" style="padding:7px 14px;font-size:12.5px" type="button">▶ Bắt đầu trận đấu</button>
+      <button id="xqCallBotBtn" class="miniBtn hidden" style="padding:7px 12px;font-size:12px;border-color:#7dd3fc;color:#7dd3fc" type="button">🤖 Gọi Bot Cờ Tướng</button>
+    </div>
+    <div id="xqThemeRow" class="caroThemeRow"></div>
+    <canvas id="xqCanvas" class="xqCanvas" width="378" height="420"></canvas>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button id="xqRematchBtn" class="miniBtn gold hidden" type="button">🔄 Chơi ván mới</button>
+      <button id="xqShareWorldBtn" class="miniBtn" type="button">📢 Rủ Kênh Thế Giới</button>
+    </div>
+    <div class="caroChatBox">
+      <div id="xqChatMessages"><div class="chatLine" style="opacity:.6">Chat trong bàn Cờ Tướng...</div></div>
+      <div style="display:flex;gap:5px">
+        <input type="text" id="xqChatInput" maxlength="70" placeholder="Nhắn trong bàn Cờ Tướng..." style="margin:0;flex:1;padding:6px 8px;font-size:12px;max-width:none">
+        <button id="xqChatSendBtn" class="miniBtn gold" type="button">Gửi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4E. DINO EGG SHOOTER (BẮN TRỨNG KHỦNG LONG 1 NGƯỜI CHƠI) -->
+<div id="dinoScreen" class="overlay overlayTop boardScreen hidden">
+  <div class="soloWrap">
+    <div class="soloHud">
+      <span style="color:#fde047">🦕 Bắn Trứng Khủng Long</span>
+      <span>Điểm: <b id="dinoScoreTxt" style="color:#6ee7b7">0</b> • Kỷ lục: <b id="dinoBestTxt" style="color:#fde047">0</b></span>
+      <button id="dinoLeaveBtn" class="miniBtn red" type="button">← Quay lại</button>
+    </div>
+    <canvas id="dinoCanvas" width="360" height="470"></canvas>
+    <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap">
+      <button id="dinoRestartBtn" class="miniBtn gold" type="button">🔄 Chơi lại</button>
+      <span style="font-size:11px;color:#cbd5e1">Di chuyển để ngắm • Chạm / Click để bắn nổ 3+ trứng cùng màu</span>
+    </div>
+  </div>
+</div>
+
+<!-- 4F. TETRIS / BLOCK PUZZLE (XẾP HÌNH 1 NGƯỜI CHƠI) -->
+<div id="tetrisScreen" class="overlay overlayTop boardScreen hidden">
+  <div class="soloWrap">
+    <div class="soloHud">
+      <span style="color:#7dd3fc">🧱 Xếp Hình (Tetris)</span>
+      <span>Kỷ lục: <b id="tetrisBestTxt" style="color:#fde047">0</b></span>
+      <button id="tetrisLeaveBtn" class="miniBtn red" type="button">← Quay lại</button>
+    </div>
+    <div class="tetrisStage">
+      <canvas id="tetrisCanvas" width="240" height="480"></canvas>
+      <div class="tetrisSide">
+        <div class="tetrisStatBox">Tiếp theo<canvas id="tetrisNextCanvas" width="76" height="76"></canvas></div>
+        <div class="tetrisStatBox">Điểm<div id="tetrisScoreTxt" class="tetrisStatVal">0</div></div>
+        <div class="tetrisStatBox">Hàng<div id="tetrisLinesTxt" class="tetrisStatVal" style="color:#6ee7b7">0</div></div>
+        <div class="tetrisStatBox">Cấp độ<div id="tetrisLevelTxt" class="tetrisStatVal" style="color:#7dd3fc">1</div></div>
+        <button id="tetrisRestartBtn" class="miniBtn gold" style="width:100%" type="button">🔄 Chơi lại</button>
+      </div>
+    </div>
+    <div class="tetrisPad">
+      <button id="tBtnLeft" class="tPadBtn" type="button">◀</button>
+      <button id="tBtnRight" class="tPadBtn" type="button">▶</button>
+      <button id="tBtnRot" class="tPadBtn" type="button">↻</button>
+      <button id="tBtnDown" class="tPadBtn" type="button">▼</button>
+      <button id="tBtnDrop" class="tPadBtn" style="background:rgba(217,119,6,.85);border-color:#fde047" type="button">⏬</button>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;text-align:center">Phím mũi tên ← → ↑ ↓ & Space (hoặc nút cảm ứng bên trên)</div>
   </div>
 </div>
 
@@ -674,7 +831,7 @@ const EVOLUTIONS = [
     minLv: 20, tier: 4, id: 'owl', icon: '🦉', name: 'Cú Thần Ánh Trăng',
     desc: 'Xuyên cột gấp 2 lần item (10s) & bứt tốc', color: '#c4b5fd', size: 52,
     skills: [
-      { key: 'owl_ghost', name: 'Ánh Trăng Ẩn Thân', icon: '🌙', cd: 18, desc: 'Tàng hình xuyên cột 10s (x2 item) + Vọt lên trước' }
+      { key: 'owl_ghost', name: 'Ánh Trăng Ẩn Thân', icon: '🌙', cd: 21.6, desc: 'Tàng hình xuyên cột 10s (x2 item) + Vọt lên trước' }
     ],
     wings: [
       { layer: 'back',  px: 0.62, py: 0.45, dir: 1, rotSign: -0.7, poly: [[0.48,0.00],[0.80,0.00],[0.78,0.42],[0.60,0.46],[0.50,0.36]] },
@@ -686,7 +843,7 @@ const EVOLUTIONS = [
     minLv: 25, tier: 5, id: 'thunderbird', icon: '⚡', name: 'Lôi Điểu Băng Giá',
     desc: 'Giật sét gây choáng đối thủ 2.5s (mất điều khiển)', color: '#38bdf8', size: 54,
     skills: [
-      { key: 'thunder_stun', name: 'Lôi Điện Gây Choáng', icon: '⚡', cd: 15, desc: 'Gây choáng đối thủ 2.5s + Khiên Sét + Vọt lên trước' }
+      { key: 'thunder_stun', name: 'Lôi Điện Gây Choáng', icon: '⚡', cd: 18, desc: 'Gây choáng đối thủ 2.5s + Khiên Sét + Vọt lên trước' }
     ],
     wings: [
       { layer: 'back',  px: 0.68, py: 0.44, dir: 1, rotSign: -0.7, poly: [[0.60,0.06],[0.94,0.06],[0.92,0.40],[0.74,0.46],[0.62,0.40]] },
@@ -698,7 +855,7 @@ const EVOLUTIONS = [
     minLv: 30, tier: 6, id: 'phoenix', icon: '🔥', name: 'Phượng Hoàng Lửa',
     desc: 'Phá cột + Hất văng toàn bộ đối thủ ra xa', color: '#fb923c', size: 56,
     skills: [
-      { key: 'phoenix_blast', name: 'Hỏa Bạo Hất Văng', icon: '🔥', cd: 15, desc: 'Phá 1 cột (+3đ) + Hất văng đối thủ tụt lại sau + Khiên' }
+      { key: 'phoenix_blast', name: 'Hỏa Bạo Hất Văng', icon: '🔥', cd: 18, desc: 'Phá 1 cột (+3đ) + Hất văng đối thủ tụt lại sau + Khiên' }
     ],
     wings: [
       { layer: 'back',  px: 0.73, py: 0.48, dir: 1, rotSign: -1, poly: [[0.73,0.04],[1.00,0.04],[1.00,0.46],[0.80,0.54],[0.71,0.48],[0.72,0.34]] },
@@ -710,7 +867,7 @@ const EVOLUTIONS = [
     minLv: 35, tier: 7, id: 'pegasus', icon: '🦄', name: 'Thiên Mã Pegasus',
     desc: 'Xuyên cột gấp 3 lần item (15s) + Vọt dẫn đầu', color: '#7dd3fc', size: 56,
     skills: [
-      { key: 'pegasus_dash', name: 'Thiên Mã Thần Tốc', icon: '💨', cd: 18, desc: 'Xuyên cột 15s (x3 item) + Vọt lên đầu + x2 điểm 6s' }
+      { key: 'pegasus_dash', name: 'Thiên Mã Thần Tốc', icon: '💨', cd: 21.6, desc: 'Xuyên cột 15s (x3 item) + Vọt lên đầu + x2 điểm 6s' }
     ],
     wings: [{ layer: 'front', px: 0.54, py: 0.50, dir: 1, rotSign: 1, poly: [[0.08,0.02],[0.64,0.02],[0.62,0.34],[0.54,0.54],[0.34,0.54],[0.08,0.36]] }],
     tail: { tx: 0.32, ty: 0.56, amp: 0.22, poly: [[0.00,0.48],[0.34,0.50],[0.32,0.88],[0.00,0.88]] }
@@ -719,7 +876,7 @@ const EVOLUTIONS = [
     minLv: 40, tier: 8, id: 'griffin', icon: '🦁', name: 'Điểu Sư Griffin Hoàng Gia',
     desc: 'Gầm vang gây choáng 3s + làm chậm đối thủ', color: '#fbbf24', size: 58,
     skills: [
-      { key: 'griffin_roar', name: 'Gầm Vang Chấn Động', icon: '🦁', cd: 14, desc: 'Phá 2 cột (+5đ) + Choáng đối thủ 3s & Làm chậm + Khiên' }
+      { key: 'griffin_roar', name: 'Gầm Vang Chấn Động', icon: '🦁', cd: 16.8, desc: 'Phá 2 cột (+5đ) + Choáng đối thủ 3s & Làm chậm + Khiên' }
     ],
     wings: [
       { layer: 'back',  px: 0.66, py: 0.42, dir: 1, rotSign: -0.7, poly: [[0.56,0.02],[0.82,0.02],[0.80,0.38],[0.66,0.44],[0.58,0.36]] },
@@ -731,8 +888,8 @@ const EVOLUTIONS = [
     minLv: 45, tier: 9, id: 'azuredragon', icon: '🐉', name: 'Thanh Long Cổ Đại',
     desc: '2 Skill chủ động: Xuyên cột 15s & Thủy Long hất văng', color: '#34d399', size: 60,
     skills: [
-      { key: 'azure_phase', name: 'Long Ảnh Xuyên Không', icon: '🐉', cd: 18, desc: 'Xuyên cột 15s (x3 item) + Vọt lên trước + Hút vật phẩm' },
-      { key: 'azure_wave',  name: 'Thủy Long Cuốn Trôi',  icon: '🌊', cd: 13, desc: 'Hất văng & Làm chậm đối thủ 3.5s + Khiên Thanh Long' }
+      { key: 'azure_phase', name: 'Long Ảnh Xuyên Không', icon: '🐉', cd: 21.6, desc: 'Xuyên cột 15s (x3 item) + Vọt lên trước + Hút vật phẩm' },
+      { key: 'azure_wave',  name: 'Thủy Long Cuốn Trôi',  icon: '🌊', cd: 15.6, desc: 'Hất văng & Làm chậm đối thủ 3.5s + Khiên Thanh Long' }
     ],
     wings: [{ layer: 'front', px: 0.56, py: 0.48, dir: 1, rotSign: 1, poly: [[0.00,0.06],[0.68,0.06],[0.66,0.32],[0.56,0.50],[0.24,0.52],[0.00,0.44]] }],
     tail: { tx: 0.27, ty: 0.74, amp: 0.20, poly: [[0.00,0.50],[0.28,0.56],[0.27,0.92],[0.00,0.92]] }
@@ -741,9 +898,9 @@ const EVOLUTIONS = [
     minLv: 50, tier: 10, id: 'goldendragon', icon: '👑', name: 'Rồng Vàng Tối Thượng',
     desc: '3 Skill tối thượng: Xuyên 15s, Thiên Lôi choáng & Hủy diệt cột', color: '#ffd700', size: 64,
     skills: [
-      { key: 'gold_phase',   name: 'Kim Long Bất Bại',   icon: '👑', cd: 18, desc: 'Xuyên cột 15s (x3 item) + Khiên Hoàng Kim + Vọt dẫn đầu' },
-      { key: 'gold_thunder', name: 'Thiên Lôi Trấn Áp',  icon: '⚡', cd: 13, desc: 'Gây choáng toàn bộ đối thủ 3s & Hất văng ra xa' },
-      { key: 'gold_destroy', name: 'Long Thần Hủy Diệt', icon: '☄️', cd: 14, desc: 'Phá sạch toàn bộ cột (+8đ) + x2 điểm 8s' }
+      { key: 'gold_phase',   name: 'Kim Long Bất Bại',   icon: '👑', cd: 21.6, desc: 'Xuyên cột 15s (x3 item) + Khiên Hoàng Kim + Vọt dẫn đầu' },
+      { key: 'gold_thunder', name: 'Thiên Lôi Trấn Áp',  icon: '⚡', cd: 15.6, desc: 'Gây choáng toàn bộ đối thủ 3s & Hất văng ra xa' },
+      { key: 'gold_destroy', name: 'Long Thần Hủy Diệt', icon: '☄️', cd: 16.8, desc: 'Phá sạch toàn bộ cột (+8đ) + x2 điểm 8s' }
     ],
     wings: [{ layer: 'front', px: 0.54, py: 0.50, dir: 1, rotSign: 1, poly: [[0.00,0.00],[0.64,0.00],[0.62,0.36],[0.54,0.54],[0.24,0.54],[0.00,0.44]] }],
     tail: { tx: 0.19, ty: 0.72, amp: 0.22, poly: [[0.00,0.52],[0.20,0.56],[0.19,0.82],[0.00,0.82]] }
@@ -1366,7 +1523,9 @@ document.getElementById('lobbyLogoutBtn').addEventListener('click', async () => 
    ========================================================= */
 let roomsRegistry = {}; // { '1': { count, hostUid, hostName, players: {...}, spectators: {...} }, ... }
 let lobbyOnlineRegistry = {}; // { uidKey: { name, level, status, ts } }
-let caroRoomsRegistry = {}; // { C1: { p1, p2, board, turn, winner, winLine, spectators, chat, ... } }
+let caroRoomsRegistry = {};
+let chessRoomsRegistry = {};
+let xiangqiRoomsRegistry = {};
 let lobbySubscriptionsStarted = false;
 let currentRoomPresenceRef = null;
 let myLobbyPresenceKey = '';
@@ -1429,10 +1588,18 @@ function startLobbyRealtimeListeners() {
     renderLobbyWaitingPresence();
   }, () => {});
 
-  // 0B. Theo dõi các phòng Minigame Cờ Caro
+  // 0B. Theo dõi các phòng Minigame Cờ Caro, Cờ Vua, Cờ Tướng
   onValue(ref(fbDb, 'rooms/_caro'), snapshot => {
     caroRoomsRegistry = snapshot.val() || {};
     renderCaroLobbyList();
+  }, () => {});
+  onValue(ref(fbDb, 'rooms/_chess'), snapshot => {
+    chessRoomsRegistry = snapshot.val() || {};
+    renderChessLobbyList();
+  }, () => {});
+  onValue(ref(fbDb, 'rooms/_xiangqi'), snapshot => {
+    xiangqiRoomsRegistry = snapshot.val() || {};
+    renderXiangqiLobbyList();
   }, () => {});
 
   // 1. Theo dõi số người theo thời gian thực của toàn bộ 50 phòng Vịt Bay
@@ -2043,6 +2210,8 @@ function openOnlineLobby() {
   startFriendInboxListener();
   renderLobbyWaitingPresence();
   renderCaroLobbyList();
+  renderChessLobbyList();
+  renderXiangqiLobbyList();
   setTimeout(() => announcePlayerOnlineWorldChat(), 450);
 }
 
@@ -2232,7 +2401,7 @@ const stars = Array.from({ length: 80 }, () => ({ x: Math.random() * W, y: Math.
    QUẢN LÝ MÀN HÌNH & UI
    ========================================================= */
 function showScreen(id) {
-  ['mainMenuScreen', 'onlineAuthScreen', 'onlineLobbyScreen', 'offlineSetupScreen', 'caroScreen', 'resultsScreen'].forEach(s => {
+  ['mainMenuScreen', 'onlineAuthScreen', 'onlineLobbyScreen', 'offlineSetupScreen', 'caroScreen', 'chessScreen', 'xiangqiScreen', 'dinoScreen', 'tetrisScreen', 'resultsScreen'].forEach(s => {
     document.getElementById(s).classList.toggle('hidden', s !== id);
   });
   document.getElementById('chatBox').classList.toggle('hidden', !(gameMode === 'online' && id === null));
@@ -2250,7 +2419,11 @@ function updateStartOverlay() {
                  !document.getElementById('onlineAuthScreen').classList.contains('hidden') ||
                  !document.getElementById('onlineLobbyScreen').classList.contains('hidden') ||
                  !document.getElementById('offlineSetupScreen').classList.contains('hidden') ||
-                 !document.getElementById('caroScreen').classList.contains('hidden');
+                 !document.getElementById('caroScreen').classList.contains('hidden') ||
+                 !document.getElementById('chessScreen').classList.contains('hidden') ||
+                 !document.getElementById('xiangqiScreen').classList.contains('hidden') ||
+                 !document.getElementById('dinoScreen').classList.contains('hidden') ||
+                 !document.getElementById('tetrisScreen').classList.contains('hidden');
 
   const isResults = !document.getElementById('resultsScreen').classList.contains('hidden');
   const isWaiting = (st === 'waiting' && !isResults && !isMenu);
@@ -4228,6 +4401,7 @@ function doSkill(skillIdx = 0) {
 
 addEventListener('keydown', e => {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  if (!inRoom) return;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); doFlap(); }
   else if (e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); doSkill(0); }
   else if (e.code === 'KeyR') { e.preventDefault(); doSkill(1); }
@@ -5045,6 +5219,1450 @@ document.getElementById('caroChatSendBtn').addEventListener('click', () => {
 });
 document.getElementById('caroChatInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); document.getElementById('caroChatSendBtn').click(); }
+});
+
+
+/* =========================================================
+   MINIGAME 2: CỜ VUA ONLINE (2 NGƯỜI + BOT AI + DUYỆT VÀO PHÒNG + CHỦ PHÒNG BẮT ĐẦU + KHÁN GIẢ)
+   ========================================================= */
+const CHESS_THEMES = [
+  { id: 'wood',  name: '🪵 Gỗ Cổ Điển', light: '#f0d9b5', dark: '#b58863', sel: 'rgba(250,204,21,.6)', last: 'rgba(250,204,21,.34)', dot: 'rgba(22,163,74,.65)' },
+  { id: 'jade',  name: '🌿 Ngọc Bích',   light: '#ecfdf5', dark: '#059669', sel: 'rgba(250,204,21,.6)', last: 'rgba(253,224,71,.36)', dot: 'rgba(234,88,12,.7)' },
+  { id: 'neon',  name: '🌌 Đêm Neon',    light: '#334155', dark: '#0f172a', sel: 'rgba(56,189,248,.55)', last: 'rgba(250,204,21,.3)', dot: 'rgba(56,189,248,.75)' },
+  { id: 'ice',   name: '❄️ Băng Giá',    light: '#e0f2fe', dark: '#0284c7', sel: 'rgba(250,204,21,.6)', last: 'rgba(253,224,71,.35)', dot: 'rgba(220,38,38,.7)' }
+];
+const CHESS_GLYPHS = { wK:'♔', wQ:'♕', wR:'♖', wB:'♗', wN:'♘', wP:'♙', bK:'♚', bQ:'♛', bR:'♜', bB:'♝', bN:'♞', bP:'♟' };
+const CHESS_VALS = { P:100, N:320, B:330, R:500, Q:900, K:20000 };
+
+function createInitialChessBoard() {
+  const b = {};
+  const back = ['R','N','B','Q','K','B','N','R'];
+  for (let c = 0; c < 8; c++) {
+    b[`0_${c}`] = 'b' + back[c];
+    b[`1_${c}`] = 'bP';
+    b[`6_${c}`] = 'wP';
+    b[`7_${c}`] = 'w' + back[c];
+  }
+  return b;
+}
+
+function chessPseudoMoves(board, r, c) {
+  const p = board[`${r}_${c}`];
+  if (!p) return [];
+  const col = p[0], type = p[1], opp = col === 'w' ? 'b' : 'w';
+  const moves = [];
+  const inB = (rr, cc) => rr >= 0 && rr < 8 && cc >= 0 && cc < 8;
+
+  if (type === 'P') {
+    const dir = col === 'w' ? -1 : 1;
+    const startR = col === 'w' ? 6 : 1;
+    if (inB(r + dir, c) && !board[`${r+dir}_${c}`]) {
+      moves.push({ fr: r, fc: c, tr: r + dir, tc: c });
+      if (r === startR && !board[`${r+dir*2}_${c}`]) moves.push({ fr: r, fc: c, tr: r + dir * 2, tc: c });
+    }
+    for (const dc of [-1, 1]) {
+      const nr = r + dir, nc = c + dc;
+      if (inB(nr, nc) && board[`${nr}_${nc}`] && board[`${nr}_${nc}`][0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+    }
+  } else if (type === 'N') {
+    for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+      const nr = r + dr, nc = c + dc;
+      if (inB(nr, nc) && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+    }
+  } else if (type === 'K') {
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      const nr = r + dr, nc = c + dc;
+      if (inB(nr, nc) && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+    }
+  } else {
+    const dirs = type === 'R' ? [[1,0],[-1,0],[0,1],[0,-1]]
+      : type === 'B' ? [[1,1],[1,-1],[-1,1],[-1,-1]]
+      : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    for (const [dr, dc] of dirs) {
+      let nr = r + dr, nc = c + dc;
+      while (inB(nr, nc)) {
+        const t = board[`${nr}_${nc}`];
+        if (!t) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+        else { if (t[0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc }); break; }
+        nr += dr; nc += dc;
+      }
+    }
+  }
+  return moves;
+}
+
+function applyChessMoveSim(board, mv) {
+  const nb = { ...board };
+  let piece = nb[`${mv.fr}_${mv.fc}`];
+  delete nb[`${mv.fr}_${mv.fc}`];
+  if (piece === 'wP' && mv.tr === 0) piece = 'wQ';
+  if (piece === 'bP' && mv.tr === 7) piece = 'bQ';
+  nb[`${mv.tr}_${mv.tc}`] = piece;
+  return nb;
+}
+
+function isChessKingInCheck(board, col) {
+  let kr = -1, kc = -1;
+  for (const [k, v] of Object.entries(board)) {
+    if (v === col + 'K') { [kr, kc] = k.split('_').map(Number); break; }
+  }
+  if (kr < 0) return true;
+  const opp = col === 'w' ? 'b' : 'w';
+  for (const [k, v] of Object.entries(board)) {
+    if (!v || v[0] !== opp) continue;
+    const [r, c] = k.split('_').map(Number);
+    for (const mv of chessPseudoMoves(board, r, c)) {
+      if (mv.tr === kr && mv.tc === kc) return true;
+    }
+  }
+  return false;
+}
+
+function getChessLegalMoves(board, col) {
+  const res = [];
+  for (const [k, v] of Object.entries(board)) {
+    if (!v || v[0] !== col) continue;
+    const [r, c] = k.split('_').map(Number);
+    for (const mv of chessPseudoMoves(board, r, c)) {
+      const nb = applyChessMoveSim(board, mv);
+      if (!isChessKingInCheck(nb, col)) res.push(mv);
+    }
+  }
+  return res;
+}
+
+function evalChessBoard(board) {
+  let score = 0;
+  for (const [k, v] of Object.entries(board)) {
+    if (!v) continue;
+    const [r, c] = k.split('_').map(Number);
+    const val = CHESS_VALS[v[1]] || 0;
+    const center = (3.5 - Math.abs(r - 3.5)) + (3.5 - Math.abs(c - 3.5));
+    const total = val + center * 6;
+    score += (v[0] === 'b' ? total : -total);
+  }
+  return score;
+}
+
+function computeChessBotMove(board) {
+  const moves = getChessLegalMoves(board, 'b');
+  if (moves.length === 0) return null;
+  let best = moves[0], bestVal = -1e9;
+  for (const mv of moves) {
+    const nb = applyChessMoveSim(board, mv);
+    const oppMoves = getChessLegalMoves(nb, 'w');
+    let worst = 1e9;
+    if (oppMoves.length === 0) {
+      worst = isChessKingInCheck(nb, 'w') ? 1e8 : 0;
+    } else {
+      for (const om of oppMoves) {
+        const nb2 = applyChessMoveSim(nb, om);
+        const ev = evalChessBoard(nb2);
+        if (ev < worst) worst = ev;
+        if (worst <= bestVal) break; // alpha-beta cutoff
+      }
+    }
+    const finalSc = worst + Math.random() * 5;
+    if (finalSc > bestVal) { bestVal = finalSc; best = mv; }
+  }
+  return best;
+}
+
+let chessThemeIdx = Math.max(0, parseInt(lsGet('chim_chess_theme', '0'), 10) || 0) % CHESS_THEMES.length;
+let activeChessRoomId = null, activeChessRole = null, activeChessData = null, activeChessUnsub = null, chessMyKey = '', chessBotTimer = null;
+let chessSelected = null, chessLegalForSel = [];
+const chessCanvas = document.getElementById('chessCanvas');
+const chessCtx = chessCanvas.getContext('2d');
+
+function renderChessThemeButtons() {
+  const row = document.getElementById('chessThemeRow');
+  if (!row) return;
+  row.innerHTML = CHESS_THEMES.map((th, i) => `<button class="caroThemeBtn ${i === chessThemeIdx ? 'active' : ''}" data-ch-th="${i}" type="button">${th.name}</button>`).join('');
+  row.querySelectorAll('[data-ch-th]').forEach(btn => btn.addEventListener('click', () => {
+    chessThemeIdx = parseInt(btn.dataset.chTh, 10) || 0;
+    lsSet('chim_chess_theme', String(chessThemeIdx));
+    renderChessThemeButtons(); drawChessBoard();
+  }));
+}
+
+function renderChessLobbyList() {
+  const listEl = document.getElementById('chessRoomsList');
+  if (!listEl) return;
+  const entries = Object.entries(chessRoomsRegistry || {}).filter(([, r]) => r && (r.p1 || (r.p2 && !r.p2.isBot)));
+  if (entries.length === 0) { listEl.innerHTML = ''; return; }
+  listEl.innerHTML = entries.map(([rid, r]) => {
+    const hasBot = !!(r.p2 && r.p2.isBot);
+    const humanCnt = (r.p1 ? 1 : 0) + (r.p2 && !r.p2.isBot ? 1 : 0);
+    const sCnt = r.spectators ? Object.keys(r.spectators).length : 0;
+    const p1Name = r.p1 ? r.p1.name : 'Trống';
+    const joinBtn = hasBot
+      ? `<button class="miniBtn gold" style="padding:3px 7px;font-size:10.5px" data-ch-join="${escapeHtml(rid)}">🙋 Xin vào</button>`
+      : (humanCnt < 2 ? `<button class="miniBtn gold" style="padding:3px 7px;font-size:10.5px" data-ch-join="${escapeHtml(rid)}">🎮 Đấu</button>` : '');
+    return `<div class="caroRoomChip">
+      <span>♔ ${escapeHtml(rid)} (${escapeHtml(p1Name)}) ${hasBot ? '🤖 Bot' : `<b>${humanCnt}/2</b>`}</span>
+      ${joinBtn}
+      <button class="rcSpecBtn" style="margin:0" data-ch-spec="${escapeHtml(rid)}" type="button">👁️ Xem${sCnt > 0 ? ' (' + sCnt + ')' : ''}</button>
+    </div>`;
+  }).join('');
+  listEl.querySelectorAll('[data-ch-join]').forEach(b => b.addEventListener('click', () => joinChessRoom(b.dataset.chJoin, false)));
+  listEl.querySelectorAll('[data-ch-spec]').forEach(b => b.addEventListener('click', () => joinChessRoom(b.dataset.chSpec, true)));
+}
+
+async function autoMatchChess() {
+  if (!fbDb) { showToast('⚠️ Cần kết nối Firebase để chơi Cờ Vua Online!'); return; }
+  showToast('♔ Đang tìm / tạo bàn Cờ Vua...');
+  try { const s = await get(ref(fbDb, 'rooms/_chess')); if (s.exists()) chessRoomsRegistry = s.val() || {}; } catch (e) {}
+  for (const [rid, r] of Object.entries(chessRoomsRegistry || {})) {
+    if (r && r.p1 && !r.p2) { await joinChessRoom(rid, false); return; }
+  }
+  let idx = 1;
+  while (chessRoomsRegistry && chessRoomsRegistry['V' + idx] && (chessRoomsRegistry['V' + idx].p1 || (chessRoomsRegistry['V' + idx].p2 && !chessRoomsRegistry['V' + idx].p2.isBot))) idx++;
+  await joinChessRoom('V' + idx, false);
+}
+
+async function joinChessRoom(roomId, asSpectator = false) {
+  if (!fbDb) return;
+  try {
+    await leaveChessRoom(false);
+    activeChessRoomId = roomId;
+    chessSelected = null; chessLegalForSel = [];
+    chessMyKey = getMyPresenceKey() + '_' + Math.floor(Math.random() * 999);
+    const myNm = onlineProfile.name || 'Người chơi';
+    const rRef = ref(fbDb, 'rooms/_chess/' + roomId);
+    const snapR = await get(rRef);
+    const cur = snapR.exists() ? snapR.val() : null;
+
+    if (asSpectator) {
+      activeChessRole = 'spec';
+      const sRef = ref(fbDb, `rooms/_chess/${roomId}/spectators/${chessMyKey}`);
+      await set(sRef, { name: myNm, ts: Date.now() });
+      try { onDisconnect(sRef).remove(); } catch (e) {}
+    } else if (!cur || (!cur.p1 && (!cur.p2 || cur.p2.isBot))) {
+      activeChessRole = 'w';
+      await set(rRef, { p1: { key: chessMyKey, name: myNm }, p2: null, started: false, joinRequest: null, turn: 'w', winner: '', lastMove: null, board: createInitialChessBoard(), createdAt: Date.now() });
+      try { onDisconnect(ref(fbDb, `rooms/_chess/${roomId}/p1`)).remove(); } catch (e) {}
+    } else if (!cur.p1) {
+      activeChessRole = 'w';
+      const p1Ref = ref(fbDb, `rooms/_chess/${roomId}/p1`);
+      await set(p1Ref, { key: chessMyKey, name: myNm });
+      await set(ref(fbDb, `rooms/_chess/${roomId}/started`), false);
+      try { onDisconnect(p1Ref).remove(); } catch (e) {}
+    } else if (!cur.p2) {
+      activeChessRole = 'b';
+      const p2Ref = ref(fbDb, `rooms/_chess/${roomId}/p2`);
+      await set(p2Ref, { key: chessMyKey, name: myNm, isBot: false });
+      await set(ref(fbDb, `rooms/_chess/${roomId}/started`), false);
+      try { onDisconnect(p2Ref).remove(); } catch (e) {}
+      showToast(`✅ Đã vào bàn Cờ Vua ${roomId}! Chờ chủ phòng ấn Bắt đầu.`);
+    } else if (cur.p2 && cur.p2.isBot) {
+      activeChessRole = 'req';
+      const reqRef = ref(fbDb, `rooms/_chess/${roomId}/joinRequest`);
+      await set(reqRef, { key: chessMyKey, name: myNm, status: 'pending', ts: Date.now() });
+      try { onDisconnect(reqRef).remove(); } catch (e) {}
+      showToast(`🙋 Đã gửi yêu cầu vào bàn Cờ Vua ${roomId}...`);
+    } else {
+      activeChessRole = 'spec';
+      const sRef = ref(fbDb, `rooms/_chess/${roomId}/spectators/${chessMyKey}`);
+      await set(sRef, { name: myNm, ts: Date.now() });
+      try { onDisconnect(sRef).remove(); } catch (e) {}
+      showToast(`👁️ Bàn ${roomId} đã đủ 2 người — bạn đang xem ở chế độ Khán giả!`);
+    }
+
+    updateLobbyPresence('chess');
+    renderChessThemeButtons();
+    showScreen('chessScreen');
+    drawChessBoard();
+
+    activeChessUnsub = onValue(rRef, snapVal => {
+      activeChessData = snapVal.val() || null;
+      if (!activeChessData) { showToast('♔ Bàn Cờ Vua đã đóng.'); leaveChessRoom(true); return; }
+      if (activeChessRole === 'req') {
+        if (activeChessData.p2 && !activeChessData.p2.isBot && activeChessData.p2.key === chessMyKey) {
+          activeChessRole = 'b';
+          try { onDisconnect(ref(fbDb, `rooms/_chess/${roomId}/p2`)).remove(); } catch (e) {}
+          showToast('✅ Chủ phòng đã đồng ý! Chờ chủ phòng ấn Bắt đầu.');
+        } else if (activeChessData.joinRequest && activeChessData.joinRequest.key === chessMyKey && activeChessData.joinRequest.status === 'rejected') {
+          showToast('❌ Chủ phòng đã từ chối yêu cầu vào bàn Cờ Vua.');
+          leaveChessRoom(true); return;
+        }
+      }
+      updateChessUI();
+      drawChessBoard();
+      scheduleChessBotMove();
+    });
+  } catch (err) {
+    console.error('Chess join error:', err);
+    activeChessRoomId = null; activeChessRole = null;
+    showToast('⚠️ Không tạo được bàn Cờ Vua.');
+  }
+}
+
+async function leaveChessRoom(backToLobby = true) {
+  if (chessBotTimer) { clearTimeout(chessBotTimer); chessBotTimer = null; }
+  if (activeChessUnsub) { try { activeChessUnsub(); } catch (e) {} activeChessUnsub = null; }
+  const rid = activeChessRoomId, role = activeChessRole, key = chessMyKey, lastData = activeChessData;
+  activeChessRoomId = null; activeChessRole = null; activeChessData = null; chessSelected = null; chessLegalForSel = [];
+  if (fbDb && rid) {
+    try {
+      if (role === 'w') {
+        if (lastData && lastData.p2 && lastData.p2.isBot) await remove(ref(fbDb, `rooms/_chess/${rid}`));
+        else { await remove(ref(fbDb, `rooms/_chess/${rid}/p1`)); await set(ref(fbDb, `rooms/_chess/${rid}/started`), false); }
+      } else if (role === 'b') { await remove(ref(fbDb, `rooms/_chess/${rid}/p2`)); await set(ref(fbDb, `rooms/_chess/${rid}/started`), false); }
+      else if (role === 'req' && lastData?.joinRequest?.key === key) await remove(ref(fbDb, `rooms/_chess/${rid}/joinRequest`));
+      else if (role === 'spec' && key) await remove(ref(fbDb, `rooms/_chess/${rid}/spectators/${key}`));
+      const chk = await get(ref(fbDb, `rooms/_chess/${rid}`));
+      const v = chk.val();
+      if (!v || (!v.p1 && (!v.p2 || v.p2.isBot))) await remove(ref(fbDb, `rooms/_chess/${rid}`));
+    } catch (e) {}
+  }
+  if (backToLobby) openOnlineLobby();
+}
+
+function scheduleChessBotMove() {
+  if (chessBotTimer) { clearTimeout(chessBotTimer); chessBotTimer = null; }
+  if (!activeChessRoomId || !activeChessData || !fbDb || activeChessRole !== 'w') return;
+  const d = activeChessData;
+  if (!d.started || d.winner || !d.p2 || !d.p2.isBot || d.turn !== 'b') return;
+  chessBotTimer = setTimeout(async () => {
+    chessBotTimer = null;
+    if (!activeChessRoomId || !activeChessData || activeChessRole !== 'w') return;
+    const cur = activeChessData;
+    if (!cur.started || cur.winner || !cur.p2 || !cur.p2.isBot || cur.turn !== 'b') return;
+    const mv = computeChessBotMove(cur.board || {});
+    if (!mv) {
+      const wWin = isChessKingInCheck(cur.board || {}, 'b') ? 'w' : 'draw';
+      await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), wWin);
+      return;
+    }
+    const nb = applyChessMoveSim(cur.board || {}, mv);
+    const nextOppMoves = getChessLegalMoves(nb, 'w');
+    let winner = '';
+    if (nextOppMoves.length === 0) winner = isChessKingInCheck(nb, 'w') ? 'b' : 'draw';
+    beep(540, .06, 'sine', .07);
+    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), nb);
+    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), mv);
+    if (winner) await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), winner);
+    else await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+  }, 460);
+}
+
+function updateChessUI() {
+  if (!activeChessData) return;
+  const d = activeChessData;
+  const specCnt = d.spectators ? Object.keys(d.spectators).length : 0;
+  const roleTag = activeChessRole === 'spec' ? ' (Khán giả)' : (activeChessRole === 'req' ? ' (Chờ duyệt)' : (activeChessRole === 'w' ? ' (Trắng)' : ' (Đen)'));
+  document.getElementById('chessRoomTitle').textContent = `♔ Bàn Cờ Vua ${activeChessRoomId}${roleTag}`;
+  document.getElementById('chessSpecBadge').textContent = `👁️ Khán giả: ${specCnt}`;
+  const p1El = document.getElementById('chessP1Pill'), p2El = document.getElementById('chessP2Pill');
+  p1El.textContent = d.p1 ? `👑⬜ ${d.p1.name}` : '⬜ Chờ chủ phòng...';
+  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⬛'} ${d.p2.name}` : '⬛ Chờ đối thủ...';
+  p1El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'w' ? ' turnX' : '');
+  p2El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'b' ? ' turnO' : '');
+
+  const reqBar = document.getElementById('chessJoinReqBar');
+  const hasReq = (activeChessRole === 'w' && d.joinRequest && d.joinRequest.status === 'pending');
+  reqBar.classList.toggle('hidden', !hasReq);
+  if (hasReq) document.getElementById('chessJoinReqText').textContent = `🙋 ${d.joinRequest.name} muốn vào chơi Cờ Vua?`;
+
+  const isHostW = activeChessRole === 'w';
+  document.getElementById('chessCallBotBtn').classList.toggle('hidden', !(isHostW && !d.p2));
+  document.getElementById('chessStartBtn').classList.toggle('hidden', !(isHostW && d.p2 && !d.p2.isBot && !d.started));
+  const remBtn = document.getElementById('chessRematchBtn'), stEl = document.getElementById('chessStatusText');
+
+  if (activeChessRole === 'req') { stEl.textContent = '🙋 Đang chờ chủ phòng chọn OK / Từ chối...'; remBtn.classList.add('hidden'); }
+  else if (d.winner) {
+    stEl.textContent = d.winner === 'draw' ? '🤝 HÒA CỜ!' : `🏆 ${d.winner === 'w' ? (d.p1?.name || 'Trắng') : (d.p2?.name || 'Đen')} CHIẾU HẾT!`;
+    remBtn.classList.toggle('hidden', !isHostW);
+  } else if (!d.p1 || !d.p2) {
+    stEl.textContent = isHostW ? '⏳ Chờ đối thủ hoặc bấm "🤖 Gọi Bot Cờ Vua"!' : '⏳ Đang chờ đủ 2 người...';
+    remBtn.classList.add('hidden');
+  } else if (!d.started) {
+    stEl.textContent = isHostW ? `✅ ${d.p2.name} đã vào! Hãy ấn "▶ Bắt đầu trận đấu".` : `⏳ Chờ chủ phòng ${d.p1.name} ấn Bắt đầu...`;
+    remBtn.classList.add('hidden');
+  } else {
+    const inChk = isChessKingInCheck(d.board || {}, d.turn) ? ' ⚠️ CHIẾU TƯỚNG!' : '';
+    if (d.p2.isBot && d.turn === 'b') stEl.textContent = '🤖 Bot Cờ Vua đang suy nghĩ...' + inChk;
+    else stEl.textContent = (activeChessRole === d.turn ? `✨ Đến lượt bạn (${d.turn === 'w' ? 'Trắng' : 'Đen'})!` : `⏱️ Chờ lượt ${d.turn === 'w' ? d.p1.name : d.p2.name}...`) + inChk;
+    remBtn.classList.add('hidden');
+  }
+
+  const chatBox = document.getElementById('chessChatMessages');
+  const chats = d.chat ? Object.values(d.chat).slice(-20) : [];
+  chatBox.innerHTML = chats.length ? chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('') : '<div class="chatLine" style="opacity:.6">Chat trong bàn Cờ Vua...</div>';
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function drawChessBoard() {
+  const th = CHESS_THEMES[chessThemeIdx] || CHESS_THEMES[0];
+  const cell = chessCanvas.width / 8;
+  const flip = (activeChessRole === 'b');
+  const board = (activeChessData && activeChessData.board) || createInitialChessBoard();
+  const last = activeChessData && activeChessData.lastMove;
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const dr = flip ? 7 - r : r, dc = flip ? 7 - c : c;
+      chessCtx.fillStyle = (r + c) % 2 === 0 ? th.light : th.dark;
+      chessCtx.fillRect(dc * cell, dr * cell, cell, cell);
+      if (last && ((last.fr === r && last.fc === c) || (last.tr === r && last.tc === c))) {
+        chessCtx.fillStyle = th.last; chessCtx.fillRect(dc * cell, dr * cell, cell, cell);
+      }
+      if (chessSelected && chessSelected.r === r && chessSelected.c === c) {
+        chessCtx.fillStyle = th.sel; chessCtx.fillRect(dc * cell, dr * cell, cell, cell);
+      }
+    }
+  }
+  for (const mv of chessLegalForSel) {
+    const dr = flip ? 7 - mv.tr : mv.tr, dc = flip ? 7 - mv.tc : mv.tc;
+    chessCtx.fillStyle = th.dot;
+    chessCtx.beginPath(); chessCtx.arc(dc * cell + cell / 2, dr * cell + cell / 2, board[`${mv.tr}_${mv.tc}`] ? cell * 0.42 : cell * 0.16, 0, Math.PI * 2);
+    if (board[`${mv.tr}_${mv.tc}`]) { chessCtx.strokeStyle = th.dot; chessCtx.lineWidth = 4; chessCtx.stroke(); } else chessCtx.fill();
+  }
+  chessCtx.textAlign = 'center'; chessCtx.textBaseline = 'middle'; chessCtx.font = `${Math.round(cell * 0.74)}px serif`;
+  for (const [k, v] of Object.entries(board)) {
+    if (!v || !CHESS_GLYPHS[v]) continue;
+    const [r, c] = k.split('_').map(Number);
+    const dr = flip ? 7 - r : r, dc = flip ? 7 - c : c;
+    const x = dc * cell + cell / 2, y = dr * cell + cell / 2 + 2;
+    chessCtx.lineWidth = 2.6;
+    chessCtx.strokeStyle = v[0] === 'w' ? '#1e293b' : '#f8fafc';
+    chessCtx.fillStyle = v[0] === 'w' ? '#ffffff' : '#0f172a';
+    chessCtx.strokeText(CHESS_GLYPHS[v], x, y);
+    chessCtx.fillText(CHESS_GLYPHS[v], x, y);
+  }
+}
+
+chessCanvas.addEventListener('click', async e => {
+  if (!activeChessRoomId || !activeChessData || !fbDb) return;
+  if (activeChessRole !== 'w' && activeChessRole !== 'b') return;
+  if (!activeChessData.p1 || !activeChessData.p2 || activeChessData.winner) return;
+  if (!activeChessData.started) { showToast(activeChessRole === 'w' ? '▶ Hãy ấn Bắt đầu trận đấu!' : '⏳ Chờ chủ phòng ấn Bắt đầu!'); return; }
+  if (activeChessData.turn !== activeChessRole) { showToast('⏳ Chưa tới lượt của bạn!'); return; }
+
+  const rect = chessCanvas.getBoundingClientRect();
+  const cell = chessCanvas.width / 8;
+  const dc = Math.floor(((e.clientX - rect.left) * (chessCanvas.width / rect.width)) / cell);
+  const dr = Math.floor(((e.clientY - rect.top) * (chessCanvas.height / rect.height)) / cell);
+  const flip = (activeChessRole === 'b');
+  const r = flip ? 7 - dr : dr, c = flip ? 7 - dc : dc;
+  if (r < 0 || r > 7 || c < 0 || c > 7) return;
+
+  const board = activeChessData.board || {};
+  const picked = chessLegalForSel.find(m => m.tr === r && m.tc === c);
+  if (picked) {
+    chessSelected = null; chessLegalForSel = [];
+    const nb = applyChessMoveSim(board, picked);
+    const nextTurn = activeChessRole === 'w' ? 'b' : 'w';
+    const oppMoves = getChessLegalMoves(nb, nextTurn);
+    let winner = '';
+    if (oppMoves.length === 0) winner = isChessKingInCheck(nb, nextTurn) ? activeChessRole : 'draw';
+    beep(620, .06, 'sine', .07);
+    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), nb);
+    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), picked);
+    if (winner) { await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), winner); beep(980, .18, 'triangle', .1); }
+    else await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), nextTurn);
+    return;
+  }
+  const piece = board[`${r}_${c}`];
+  if (piece && piece[0] === activeChessRole) {
+    chessSelected = { r, c };
+    chessLegalForSel = getChessLegalMoves(board, activeChessRole).filter(m => m.fr === r && m.fc === c);
+  } else { chessSelected = null; chessLegalForSel = []; }
+  drawChessBoard();
+});
+
+document.getElementById('btnAutoChess').addEventListener('click', autoMatchChess);
+document.getElementById('chessLeaveBtn').addEventListener('click', () => leaveChessRoom(true));
+document.getElementById('chessCallBotBtn').addEventListener('click', async () => {
+  if (!activeChessRoomId || !fbDb || activeChessRole !== 'w') return;
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/p2`), { key: 'BOT_AI', name: '🤖 Bot Cờ Vua', isBot: true });
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), createInitialChessBoard());
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/started`), true);
+  showToast('🤖 Bot Cờ Vua đã vào bàn! Quân Trắng đi trước.');
+});
+document.getElementById('chessStartBtn').addEventListener('click', async () => {
+  if (!activeChessRoomId || !fbDb || activeChessRole !== 'w') return;
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), createInitialChessBoard());
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/started`), true);
+  beep(880, .1, 'sine', .09);
+});
+document.getElementById('chessReqAcceptBtn').addEventListener('click', async () => {
+  if (!activeChessRoomId || !fbDb || activeChessRole !== 'w' || !activeChessData?.joinRequest) return;
+  if (chessBotTimer) { clearTimeout(chessBotTimer); chessBotTimer = null; }
+  const req = activeChessData.joinRequest;
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/p2`), { key: req.key, name: req.name, isBot: false });
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), createInitialChessBoard());
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/started`), false);
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/joinRequest`), { ...req, status: 'accepted' });
+  const ridSnap = activeChessRoomId;
+  setTimeout(() => remove(ref(fbDb, `rooms/_chess/${ridSnap}/joinRequest`)).catch(() => {}), 1500);
+});
+document.getElementById('chessReqRejectBtn').addEventListener('click', async () => {
+  if (!activeChessRoomId || !fbDb || activeChessRole !== 'w' || !activeChessData?.joinRequest) return;
+  const req = activeChessData.joinRequest;
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/joinRequest`), { ...req, status: 'rejected' });
+  const ridSnap = activeChessRoomId;
+  setTimeout(() => remove(ref(fbDb, `rooms/_chess/${ridSnap}/joinRequest`)).catch(() => {}), 1800);
+  showToast('❌ Đã từ chối — tiếp tục ván với Bot Cờ Vua!');
+});
+document.getElementById('chessRematchBtn').addEventListener('click', async () => {
+  if (!activeChessRoomId || !fbDb || activeChessRole !== 'w') return;
+  const isBot = !!(activeChessData?.p2?.isBot);
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), createInitialChessBoard());
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+  await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/started`), isBot);
+});
+document.getElementById('chessShareWorldBtn').addEventListener('click', () => {
+  if (!activeChessRoomId) return;
+  sendWorldChatMessage(`♔ Mời mọi người vào chơi hoặc xem Cờ Vua bàn ${activeChessRoomId} nhé!`);
+  showToast(`📢 Đã rủ Kênh Thế Giới vào bàn Cờ Vua ${activeChessRoomId}!`);
+});
+document.getElementById('chessChatSendBtn').addEventListener('click', () => {
+  const inp = document.getElementById('chessChatInput'), text = inp.value.trim();
+  if (!text || !activeChessRoomId || !fbDb) return;
+  inp.value = '';
+  const prefix = activeChessRole === 'spec' ? '👁️ ' : (activeChessRole === 'w' ? '⬜ ' : '⬛ ');
+  push(ref(fbDb, `rooms/_chess/${activeChessRoomId}/chat`), { name: prefix + (onlineProfile.name || 'Người chơi'), color: activeChessRole === 'w' ? '#fde047' : '#7dd3fc', text: text.slice(0, 70), ts: Date.now() }).catch(() => {});
+});
+document.getElementById('chessChatInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('chessChatSendBtn').click(); } });
+
+/* =========================================================
+   MINIGAME 3: CỜ TƯỚNG ONLINE (XIANGQI 9x10 + BOT AI + DUYỆT VÀO PHÒNG + CHỦ PHÒNG BẮT ĐẦU + KHÁN GIẢ)
+   ========================================================= */
+const XQ_THEMES = [
+  { id: 'wood',   name: '🪵 Gỗ Hương',   bg1: '#e6c288', bg2: '#cfa05c', line: '#5c3a17', river: '#78350f', pieceBg: '#fef3c7', pieceRim: '#92400e' },
+  { id: 'jade',   name: '🌿 Ngọc Bích',  bg1: '#d1fae5', bg2: '#a7f3d0', line: '#065f46', river: '#047857', pieceBg: '#ffffff', pieceRim: '#047857' },
+  { id: 'dark',   name: '🌌 Đêm Cung',   bg1: '#1e293b', bg2: '#0f172a', line: '#64748b', river: '#94a3b8', pieceBg: '#f8fafc', pieceRim: '#eab308' },
+  { id: 'bamboo', name: '📜 Giấy Cổ',    bg1: '#fef3c7', bg2: '#fde68a', line: '#78350f', river: '#92400e', pieceBg: '#fffbeb', pieceRim: '#78350f' }
+];
+const XQ_LABELS = { rG:'帥', rA:'仕', rE:'相', rH:'傌', rR:'俥', rC:'炮', rS:'兵', bG:'將', bA:'士', bE:'象', bH:'馬', bR:'車', bC:'砲', bS:'卒' };
+const XQ_VALS = { G:20000, R:900, C:450, H:400, E:220, A:220, S:120 };
+
+function createInitialXqBoard() {
+  const b = {};
+  const back = ['R','H','E','A','G','A','E','H','R'];
+  for (let c = 0; c < 9; c++) { b[`0_${c}`] = 'b' + back[c]; b[`9_${c}`] = 'r' + back[c]; }
+  b['2_1'] = 'bC'; b['2_7'] = 'bC'; b['7_1'] = 'rC'; b['7_7'] = 'rC';
+  for (let c = 0; c < 9; c += 2) { b[`3_${c}`] = 'bS'; b[`6_${c}`] = 'rS'; }
+  return b;
+}
+
+function xqPseudoMoves(board, r, c) {
+  const p = board[`${r}_${c}`];
+  if (!p) return [];
+  const col = p[0], type = p[1], opp = col === 'r' ? 'b' : 'r';
+  const moves = [];
+  const inB = (rr, cc) => rr >= 0 && rr < 10 && cc >= 0 && cc < 9;
+  const inPalace = (rr, cc) => cc >= 3 && cc <= 5 && (col === 'r' ? rr >= 7 && rr <= 9 : rr >= 0 && rr <= 2);
+
+  if (type === 'G') {
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nr = r + dr, nc = c + dc;
+      if (inPalace(nr, nc) && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+    }
+  } else if (type === 'A') {
+    for (const [dr, dc] of [[1,1],[1,-1],[-1,1],[-1,-1]]) {
+      const nr = r + dr, nc = c + dc;
+      if (inPalace(nr, nc) && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+    }
+  } else if (type === 'E') {
+    for (const [dr, dc] of [[2,2],[2,-2],[-2,2],[-2,-2]]) {
+      const nr = r + dr, nc = c + dc, mr = r + dr / 2, mc = c + dc / 2;
+      const sideOk = col === 'r' ? nr >= 5 : nr <= 4;
+      if (inB(nr, nc) && sideOk && !board[`${mr}_${mc}`] && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) {
+        moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+      }
+    }
+  } else if (type === 'H') {
+    const hDirs = [[-2,-1,-1,0],[-2,1,-1,0],[2,-1,1,0],[2,1,1,0],[-1,-2,0,-1],[1,-2,0,-1],[-1,2,0,1],[1,2,0,1]];
+    for (const [dr, dc, lr, lc] of hDirs) {
+      const nr = r + dr, nc = c + dc;
+      if (inB(nr, nc) && !board[`${r+lr}_${c+lc}`] && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) {
+        moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+      }
+    }
+  } else if (type === 'R') {
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      let nr = r + dr, nc = c + dc;
+      while (inB(nr, nc)) {
+        const t = board[`${nr}_${nc}`];
+        if (!t) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+        else { if (t[0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc }); break; }
+        nr += dr; nc += dc;
+      }
+    }
+  } else if (type === 'C') {
+    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      let nr = r + dr, nc = c + dc, jumped = false;
+      while (inB(nr, nc)) {
+        const t = board[`${nr}_${nc}`];
+        if (!jumped) {
+          if (!t) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+          else jumped = true;
+        } else {
+          if (t) { if (t[0] === opp) moves.push({ fr: r, fc: c, tr: nr, tc: nc }); break; }
+        }
+        nr += dr; nc += dc;
+      }
+    }
+  } else if (type === 'S') {
+    const f = col === 'r' ? -1 : 1;
+    const crossed = col === 'r' ? r <= 4 : r >= 5;
+    const cand = [[f, 0]];
+    if (crossed) cand.push([0, -1], [0, 1]);
+    for (const [dr, dc] of cand) {
+      const nr = r + dr, nc = c + dc;
+      if (inB(nr, nc) && (!board[`${nr}_${nc}`] || board[`${nr}_${nc}`][0] === opp)) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+    }
+  }
+  return moves;
+}
+
+function applyXqMoveSim(board, mv) {
+  const nb = { ...board };
+  nb[`${mv.tr}_${mv.tc}`] = nb[`${mv.fr}_${mv.fc}`];
+  delete nb[`${mv.fr}_${mv.fc}`];
+  return nb;
+}
+
+function isXqGeneralInCheck(board, col) {
+  let gr = -1, gc = -1, ogr = -1, ogc = -1;
+  const opp = col === 'r' ? 'b' : 'r';
+  for (const [k, v] of Object.entries(board)) {
+    if (v === col + 'G') [gr, gc] = k.split('_').map(Number);
+    else if (v === opp + 'G') [ogr, ogc] = k.split('_').map(Number);
+  }
+  if (gr < 0) return true;
+  // Luật lộ mặt Tướng (2 Tướng cùng cột không có quân cản)
+  if (gc === ogc && ogr >= 0) {
+    let blocked = false;
+    for (let rr = Math.min(gr, ogr) + 1; rr < Math.max(gr, ogr); rr++) {
+      if (board[`${rr}_${gc}`]) { blocked = true; break; }
+    }
+    if (!blocked) return true;
+  }
+  for (const [k, v] of Object.entries(board)) {
+    if (!v || v[0] !== opp) continue;
+    const [r, c] = k.split('_').map(Number);
+    for (const mv of xqPseudoMoves(board, r, c)) {
+      if (mv.tr === gr && mv.tc === gc) return true;
+    }
+  }
+  return false;
+}
+
+function getXqLegalMoves(board, col) {
+  const res = [];
+  for (const [k, v] of Object.entries(board)) {
+    if (!v || v[0] !== col) continue;
+    const [r, c] = k.split('_').map(Number);
+    for (const mv of xqPseudoMoves(board, r, c)) {
+      if (!isXqGeneralInCheck(applyXqMoveSim(board, mv), col)) res.push(mv);
+    }
+  }
+  return res;
+}
+
+function evalXqBoard(board) {
+  let score = 0;
+  for (const [k, v] of Object.entries(board)) {
+    if (!v) continue;
+    const [r, c] = k.split('_').map(Number);
+    let val = XQ_VALS[v[1]] || 0;
+    if (v === 'bS' && r >= 5) val += 80;
+    if (v === 'rS' && r <= 4) val += 80;
+    const center = 4 - Math.abs(c - 4);
+    score += (v[0] === 'b' ? val + center * 4 : -(val + center * 4));
+  }
+  return score;
+}
+
+function computeXqBotMove(board) {
+  const moves = getXqLegalMoves(board, 'b');
+  if (moves.length === 0) return null;
+  let best = moves[0], bestVal = -1e9;
+  for (const mv of moves) {
+    const nb = applyXqMoveSim(board, mv);
+    const oppMoves = getXqLegalMoves(nb, 'r');
+    let worst = 1e9;
+    if (oppMoves.length === 0) worst = 1e8;
+    else {
+      for (const om of oppMoves) {
+        const ev = evalXqBoard(applyXqMoveSim(nb, om));
+        if (ev < worst) worst = ev;
+        if (worst <= bestVal) break;
+      }
+    }
+    const sc = worst + Math.random() * 5;
+    if (sc > bestVal) { bestVal = sc; best = mv; }
+  }
+  return best;
+}
+
+let xqThemeIdx = Math.max(0, parseInt(lsGet('chim_xq_theme', '0'), 10) || 0) % XQ_THEMES.length;
+let activeXqRoomId = null, activeXqRole = null, activeXqData = null, activeXqUnsub = null, xqMyKey = '', xqBotTimer = null;
+let xqSelected = null, xqLegalForSel = [];
+const xqCanvas = document.getElementById('xqCanvas');
+const xqCtx = xqCanvas.getContext('2d');
+
+function renderXqThemeButtons() {
+  const row = document.getElementById('xqThemeRow');
+  if (!row) return;
+  row.innerHTML = XQ_THEMES.map((th, i) => `<button class="caroThemeBtn ${i === xqThemeIdx ? 'active' : ''}" data-xq-th="${i}" type="button">${th.name}</button>`).join('');
+  row.querySelectorAll('[data-xq-th]').forEach(btn => btn.addEventListener('click', () => {
+    xqThemeIdx = parseInt(btn.dataset.xqTh, 10) || 0;
+    lsSet('chim_xq_theme', String(xqThemeIdx));
+    renderXqThemeButtons(); drawXqBoard();
+  }));
+}
+
+function renderXiangqiLobbyList() {
+  const listEl = document.getElementById('xiangqiRoomsList');
+  if (!listEl) return;
+  const entries = Object.entries(xiangqiRoomsRegistry || {}).filter(([, r]) => r && (r.p1 || (r.p2 && !r.p2.isBot)));
+  if (entries.length === 0) { listEl.innerHTML = ''; return; }
+  listEl.innerHTML = entries.map(([rid, r]) => {
+    const hasBot = !!(r.p2 && r.p2.isBot);
+    const humanCnt = (r.p1 ? 1 : 0) + (r.p2 && !r.p2.isBot ? 1 : 0);
+    const sCnt = r.spectators ? Object.keys(r.spectators).length : 0;
+    const p1Name = r.p1 ? r.p1.name : 'Trống';
+    const joinBtn = hasBot
+      ? `<button class="miniBtn gold" style="padding:3px 7px;font-size:10.5px" data-xq-join="${escapeHtml(rid)}">🙋 Xin vào</button>`
+      : (humanCnt < 2 ? `<button class="miniBtn gold" style="padding:3px 7px;font-size:10.5px" data-xq-join="${escapeHtml(rid)}">🎮 Đấu</button>` : '');
+    return `<div class="caroRoomChip">
+      <span>將 ${escapeHtml(rid)} (${escapeHtml(p1Name)}) ${hasBot ? '🤖 Bot' : `<b>${humanCnt}/2</b>`}</span>
+      ${joinBtn}
+      <button class="rcSpecBtn" style="margin:0" data-xq-spec="${escapeHtml(rid)}" type="button">👁️ Xem${sCnt > 0 ? ' (' + sCnt + ')' : ''}</button>
+    </div>`;
+  }).join('');
+  listEl.querySelectorAll('[data-xq-join]').forEach(b => b.addEventListener('click', () => joinXqRoom(b.dataset.xqJoin, false)));
+  listEl.querySelectorAll('[data-xq-spec]').forEach(b => b.addEventListener('click', () => joinXqRoom(b.dataset.xqSpec, true)));
+}
+
+async function autoMatchXiangqi() {
+  if (!fbDb) { showToast('⚠️ Cần kết nối Firebase để chơi Cờ Tướng Online!'); return; }
+  showToast('將 Đang tìm / tạo bàn Cờ Tướng...');
+  try { const s = await get(ref(fbDb, 'rooms/_xiangqi')); if (s.exists()) xiangqiRoomsRegistry = s.val() || {}; } catch (e) {}
+  for (const [rid, r] of Object.entries(xiangqiRoomsRegistry || {})) {
+    if (r && r.p1 && !r.p2) { await joinXqRoom(rid, false); return; }
+  }
+  let idx = 1;
+  while (xiangqiRoomsRegistry && xiangqiRoomsRegistry['T' + idx] && (xiangqiRoomsRegistry['T' + idx].p1 || (xiangqiRoomsRegistry['T' + idx].p2 && !xiangqiRoomsRegistry['T' + idx].p2.isBot))) idx++;
+  await joinXqRoom('T' + idx, false);
+}
+
+async function joinXqRoom(roomId, asSpectator = false) {
+  if (!fbDb) return;
+  try {
+    await leaveXqRoom(false);
+    activeXqRoomId = roomId;
+    xqSelected = null; xqLegalForSel = [];
+    xqMyKey = getMyPresenceKey() + '_' + Math.floor(Math.random() * 999);
+    const myNm = onlineProfile.name || 'Người chơi';
+    const rRef = ref(fbDb, 'rooms/_xiangqi/' + roomId);
+    const snapR = await get(rRef);
+    const cur = snapR.exists() ? snapR.val() : null;
+
+    if (asSpectator) {
+      activeXqRole = 'spec';
+      const sRef = ref(fbDb, `rooms/_xiangqi/${roomId}/spectators/${xqMyKey}`);
+      await set(sRef, { name: myNm, ts: Date.now() });
+      try { onDisconnect(sRef).remove(); } catch (e) {}
+    } else if (!cur || (!cur.p1 && (!cur.p2 || cur.p2.isBot))) {
+      activeXqRole = 'r';
+      await set(rRef, { p1: { key: xqMyKey, name: myNm }, p2: null, started: false, joinRequest: null, turn: 'r', winner: '', lastMove: null, board: createInitialXqBoard(), createdAt: Date.now() });
+      try { onDisconnect(ref(fbDb, `rooms/_xiangqi/${roomId}/p1`)).remove(); } catch (e) {}
+    } else if (!cur.p1) {
+      activeXqRole = 'r';
+      const p1Ref = ref(fbDb, `rooms/_xiangqi/${roomId}/p1`);
+      await set(p1Ref, { key: xqMyKey, name: myNm });
+      await set(ref(fbDb, `rooms/_xiangqi/${roomId}/started`), false);
+      try { onDisconnect(p1Ref).remove(); } catch (e) {}
+    } else if (!cur.p2) {
+      activeXqRole = 'b';
+      const p2Ref = ref(fbDb, `rooms/_xiangqi/${roomId}/p2`);
+      await set(p2Ref, { key: xqMyKey, name: myNm, isBot: false });
+      await set(ref(fbDb, `rooms/_xiangqi/${roomId}/started`), false);
+      try { onDisconnect(p2Ref).remove(); } catch (e) {}
+      showToast(`✅ Đã vào bàn Cờ Tướng ${roomId}! Chờ chủ phòng ấn Bắt đầu.`);
+    } else if (cur.p2 && cur.p2.isBot) {
+      activeXqRole = 'req';
+      const reqRef = ref(fbDb, `rooms/_xiangqi/${roomId}/joinRequest`);
+      await set(reqRef, { key: xqMyKey, name: myNm, status: 'pending', ts: Date.now() });
+      try { onDisconnect(reqRef).remove(); } catch (e) {}
+      showToast(`🙋 Đã gửi yêu cầu vào bàn Cờ Tướng ${roomId}...`);
+    } else {
+      activeXqRole = 'spec';
+      const sRef = ref(fbDb, `rooms/_xiangqi/${roomId}/spectators/${xqMyKey}`);
+      await set(sRef, { name: myNm, ts: Date.now() });
+      try { onDisconnect(sRef).remove(); } catch (e) {}
+      showToast(`👁️ Bàn ${roomId} đã đủ 2 người — bạn đang xem ở chế độ Khán giả!`);
+    }
+
+    updateLobbyPresence('xiangqi');
+    renderXqThemeButtons();
+    showScreen('xiangqiScreen');
+    drawXqBoard();
+
+    activeXqUnsub = onValue(rRef, snapVal => {
+      activeXqData = snapVal.val() || null;
+      if (!activeXqData) { showToast('將 Bàn Cờ Tướng đã đóng.'); leaveXqRoom(true); return; }
+      if (activeXqRole === 'req') {
+        if (activeXqData.p2 && !activeXqData.p2.isBot && activeXqData.p2.key === xqMyKey) {
+          activeXqRole = 'b';
+          try { onDisconnect(ref(fbDb, `rooms/_xiangqi/${roomId}/p2`)).remove(); } catch (e) {}
+          showToast('✅ Chủ phòng đã đồng ý! Chờ chủ phòng ấn Bắt đầu.');
+        } else if (activeXqData.joinRequest && activeXqData.joinRequest.key === xqMyKey && activeXqData.joinRequest.status === 'rejected') {
+          showToast('❌ Chủ phòng đã từ chối yêu cầu vào bàn Cờ Tướng.');
+          leaveXqRoom(true); return;
+        }
+      }
+      updateXqUI();
+      drawXqBoard();
+      scheduleXqBotMove();
+    });
+  } catch (err) {
+    console.error('Xq join error:', err);
+    activeXqRoomId = null; activeXqRole = null;
+    showToast('⚠️ Không tạo được bàn Cờ Tướng.');
+  }
+}
+
+async function leaveXqRoom(backToLobby = true) {
+  if (xqBotTimer) { clearTimeout(xqBotTimer); xqBotTimer = null; }
+  if (activeXqUnsub) { try { activeXqUnsub(); } catch (e) {} activeXqUnsub = null; }
+  const rid = activeXqRoomId, role = activeXqRole, key = xqMyKey, lastData = activeXqData;
+  activeXqRoomId = null; activeXqRole = null; activeXqData = null; xqSelected = null; xqLegalForSel = [];
+  if (fbDb && rid) {
+    try {
+      if (role === 'r') {
+        if (lastData && lastData.p2 && lastData.p2.isBot) await remove(ref(fbDb, `rooms/_xiangqi/${rid}`));
+        else { await remove(ref(fbDb, `rooms/_xiangqi/${rid}/p1`)); await set(ref(fbDb, `rooms/_xiangqi/${rid}/started`), false); }
+      } else if (role === 'b') { await remove(ref(fbDb, `rooms/_xiangqi/${rid}/p2`)); await set(ref(fbDb, `rooms/_xiangqi/${rid}/started`), false); }
+      else if (role === 'req' && lastData?.joinRequest?.key === key) await remove(ref(fbDb, `rooms/_xiangqi/${rid}/joinRequest`));
+      else if (role === 'spec' && key) await remove(ref(fbDb, `rooms/_xiangqi/${rid}/spectators/${key}`));
+      const chk = await get(ref(fbDb, `rooms/_xiangqi/${rid}`));
+      const v = chk.val();
+      if (!v || (!v.p1 && (!v.p2 || v.p2.isBot))) await remove(ref(fbDb, `rooms/_xiangqi/${rid}`));
+    } catch (e) {}
+  }
+  if (backToLobby) openOnlineLobby();
+}
+
+function scheduleXqBotMove() {
+  if (xqBotTimer) { clearTimeout(xqBotTimer); xqBotTimer = null; }
+  if (!activeXqRoomId || !activeXqData || !fbDb || activeXqRole !== 'r') return;
+  const d = activeXqData;
+  if (!d.started || d.winner || !d.p2 || !d.p2.isBot || d.turn !== 'b') return;
+  xqBotTimer = setTimeout(async () => {
+    xqBotTimer = null;
+    if (!activeXqRoomId || !activeXqData || activeXqRole !== 'r') return;
+    const cur = activeXqData;
+    if (!cur.started || cur.winner || !cur.p2 || !cur.p2.isBot || cur.turn !== 'b') return;
+    const mv = computeXqBotMove(cur.board || {});
+    if (!mv) { await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), 'r'); return; }
+    const nb = applyXqMoveSim(cur.board || {}, mv);
+    const nextOpp = getXqLegalMoves(nb, 'r');
+    beep(540, .06, 'sine', .07);
+    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), nb);
+    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), mv);
+    if (nextOpp.length === 0) await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), 'b');
+    else await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+  }, 480);
+}
+
+function updateXqUI() {
+  if (!activeXqData) return;
+  const d = activeXqData;
+  const specCnt = d.spectators ? Object.keys(d.spectators).length : 0;
+  const roleTag = activeXqRole === 'spec' ? ' (Khán giả)' : (activeXqRole === 'req' ? ' (Chờ duyệt)' : (activeXqRole === 'r' ? ' (Đỏ)' : ' (Đen)'));
+  document.getElementById('xqRoomTitle').textContent = `將 Bàn Cờ Tướng ${activeXqRoomId}${roleTag}`;
+  document.getElementById('xqSpecBadge').textContent = `👁️ Khán giả: ${specCnt}`;
+  const p1El = document.getElementById('xqP1Pill'), p2El = document.getElementById('xqP2Pill');
+  p1El.textContent = d.p1 ? `👑🔴 ${d.p1.name}` : '🔴 Chờ chủ phòng...';
+  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⚫'} ${d.p2.name}` : '⚫ Chờ đối thủ...';
+  p1El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'r' ? ' turnX' : '');
+  p2El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'b' ? ' turnO' : '');
+
+  const reqBar = document.getElementById('xqJoinReqBar');
+  const hasReq = (activeXqRole === 'r' && d.joinRequest && d.joinRequest.status === 'pending');
+  reqBar.classList.toggle('hidden', !hasReq);
+  if (hasReq) document.getElementById('xqJoinReqText').textContent = `🙋 ${d.joinRequest.name} muốn vào chơi Cờ Tướng?`;
+
+  const isHostR = activeXqRole === 'r';
+  document.getElementById('xqCallBotBtn').classList.toggle('hidden', !(isHostR && !d.p2));
+  document.getElementById('xqStartBtn').classList.toggle('hidden', !(isHostR && d.p2 && !d.p2.isBot && !d.started));
+  const remBtn = document.getElementById('xqRematchBtn'), stEl = document.getElementById('xqStatusText');
+
+  if (activeXqRole === 'req') { stEl.textContent = '🙋 Đang chờ chủ phòng chọn OK / Từ chối...'; remBtn.classList.add('hidden'); }
+  else if (d.winner) {
+    stEl.textContent = `🏆 ${d.winner === 'r' ? (d.p1?.name || 'Đỏ') : (d.p2?.name || 'Đen')} CHIẾN THẮNG!`;
+    remBtn.classList.toggle('hidden', !isHostR);
+  } else if (!d.p1 || !d.p2) {
+    stEl.textContent = isHostR ? '⏳ Chờ đối thủ hoặc bấm "🤖 Gọi Bot Cờ Tướng"!' : '⏳ Đang chờ đủ 2 người...';
+    remBtn.classList.add('hidden');
+  } else if (!d.started) {
+    stEl.textContent = isHostR ? `✅ ${d.p2.name} đã vào! Hãy ấn "▶ Bắt đầu trận đấu".` : `⏳ Chờ chủ phòng ${d.p1.name} ấn Bắt đầu...`;
+    remBtn.classList.add('hidden');
+  } else {
+    const inChk = isXqGeneralInCheck(d.board || {}, d.turn) ? ' ⚠️ CHIẾU TƯỚNG!' : '';
+    if (d.p2.isBot && d.turn === 'b') stEl.textContent = '🤖 Bot Cờ Tướng đang suy nghĩ...' + inChk;
+    else stEl.textContent = (activeXqRole === d.turn ? `✨ Đến lượt bạn (${d.turn === 'r' ? 'Đỏ' : 'Đen'})!` : `⏱️ Chờ lượt ${d.turn === 'r' ? d.p1.name : d.p2.name}...`) + inChk;
+    remBtn.classList.add('hidden');
+  }
+
+  const chatBox = document.getElementById('xqChatMessages');
+  const chats = d.chat ? Object.values(d.chat).slice(-20) : [];
+  chatBox.innerHTML = chats.length ? chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('') : '<div class="chatLine" style="opacity:.6">Chat trong bàn Cờ Tướng...</div>';
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function drawXqBoard() {
+  const th = XQ_THEMES[xqThemeIdx] || XQ_THEMES[0];
+  const cw = xqCanvas.width, ch = xqCanvas.height, padX = 21, padY = 21;
+  const cellX = (cw - padX * 2) / 8, cellY = (ch - padY * 2) / 9;
+  const flip = (activeXqRole === 'b');
+  const board = (activeXqData && activeXqData.board) || createInitialXqBoard();
+  const last = activeXqData && activeXqData.lastMove;
+
+  const g = xqCtx.createLinearGradient(0, 0, cw, ch);
+  g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+  xqCtx.fillStyle = g; xqCtx.fillRect(0, 0, cw, ch);
+
+  xqCtx.strokeStyle = th.line; xqCtx.lineWidth = 1.2;
+  for (let r = 0; r < 10; r++) {
+    const y = padY + r * cellY;
+    xqCtx.beginPath(); xqCtx.moveTo(padX, y); xqCtx.lineTo(cw - padX, y); xqCtx.stroke();
+  }
+  for (let c = 0; c < 9; c++) {
+    const x = padX + c * cellX;
+    if (c === 0 || c === 8) {
+      xqCtx.beginPath(); xqCtx.moveTo(x, padY); xqCtx.lineTo(x, ch - padY); xqCtx.stroke();
+    } else {
+      xqCtx.beginPath(); xqCtx.moveTo(x, padY); xqCtx.lineTo(x, padY + 4 * cellY); xqCtx.stroke();
+      xqCtx.beginPath(); xqCtx.moveTo(x, padY + 5 * cellY); xqCtx.lineTo(x, ch - padY); xqCtx.stroke();
+    }
+  }
+  // Chữ chéo Cung Tướng
+  const drawPalaceX = (r0) => {
+    xqCtx.beginPath();
+    xqCtx.moveTo(padX + 3 * cellX, padY + r0 * cellY); xqCtx.lineTo(padX + 5 * cellX, padY + (r0 + 2) * cellY);
+    xqCtx.moveTo(padX + 5 * cellX, padY + r0 * cellY); xqCtx.lineTo(padX + 3 * cellX, padY + (r0 + 2) * cellY);
+    xqCtx.stroke();
+  };
+  drawPalaceX(0); drawPalaceX(7);
+  xqCtx.fillStyle = th.river; xqCtx.font = 'bold 16px serif'; xqCtx.textAlign = 'center'; xqCtx.textBaseline = 'middle';
+  xqCtx.fillText('楚 河            漢 界', cw / 2, padY + 4.5 * cellY);
+
+  if (last) {
+    for (const [rr, cc] of [[last.fr, last.fc], [last.tr, last.tc]]) {
+      const dr = flip ? 9 - rr : rr, dc = flip ? 8 - cc : cc;
+      xqCtx.strokeStyle = '#facc15'; xqCtx.lineWidth = 2.5;
+      xqCtx.strokeRect(padX + dc * cellX - 17, padY + dr * cellY - 17, 34, 34);
+    }
+  }
+  for (const mv of xqLegalForSel) {
+    const dr = flip ? 9 - mv.tr : mv.tr, dc = flip ? 8 - mv.tc : mv.tc;
+    xqCtx.fillStyle = 'rgba(22,163,74,.78)';
+    xqCtx.beginPath(); xqCtx.arc(padX + dc * cellX, padY + dr * cellY, 6, 0, Math.PI * 2); xqCtx.fill();
+  }
+
+  for (const [k, v] of Object.entries(board)) {
+    if (!v || !XQ_LABELS[v]) continue;
+    const [r, c] = k.split('_').map(Number);
+    const dr = flip ? 9 - r : r, dc = flip ? 8 - c : c;
+    const x = padX + dc * cellX, y = padY + dr * cellY;
+    const isSel = xqSelected && xqSelected.r === r && xqSelected.c === c;
+    xqCtx.save();
+    xqCtx.fillStyle = th.pieceBg;
+    xqCtx.beginPath(); xqCtx.arc(x, y, 17, 0, Math.PI * 2); xqCtx.fill();
+    xqCtx.strokeStyle = isSel ? '#facc15' : (v[0] === 'r' ? '#dc2626' : '#0f172a');
+    xqCtx.lineWidth = isSel ? 3.2 : 2.2; xqCtx.stroke();
+    xqCtx.fillStyle = v[0] === 'r' ? '#dc2626' : '#0f172a';
+    xqCtx.font = 'bold 18px serif'; xqCtx.textAlign = 'center'; xqCtx.textBaseline = 'middle';
+    xqCtx.fillText(XQ_LABELS[v], x, y + 1);
+    xqCtx.restore();
+  }
+}
+
+xqCanvas.addEventListener('click', async e => {
+  if (!activeXqRoomId || !activeXqData || !fbDb) return;
+  if (activeXqRole !== 'r' && activeXqRole !== 'b') return;
+  if (!activeXqData.p1 || !activeXqData.p2 || activeXqData.winner) return;
+  if (!activeXqData.started) { showToast(activeXqRole === 'r' ? '▶ Hãy ấn Bắt đầu trận đấu!' : '⏳ Chờ chủ phòng ấn Bắt đầu!'); return; }
+  if (activeXqData.turn !== activeXqRole) { showToast('⏳ Chưa tới lượt của bạn!'); return; }
+
+  const rect = xqCanvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (xqCanvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (xqCanvas.height / rect.height);
+  const padX = 21, padY = 21, cellX = (xqCanvas.width - padX * 2) / 8, cellY = (xqCanvas.height - padY * 2) / 9;
+  const dc = Math.round((mx - padX) / cellX), dr = Math.round((my - padY) / cellY);
+  const flip = (activeXqRole === 'b');
+  const r = flip ? 9 - dr : dr, c = flip ? 8 - dc : dc;
+  if (r < 0 || r > 9 || c < 0 || c > 8) return;
+
+  const board = activeXqData.board || {};
+  const picked = xqLegalForSel.find(m => m.tr === r && m.tc === c);
+  if (picked) {
+    xqSelected = null; xqLegalForSel = [];
+    const nb = applyXqMoveSim(board, picked);
+    const nextTurn = activeXqRole === 'r' ? 'b' : 'r';
+    const oppMoves = getXqLegalMoves(nb, nextTurn);
+    beep(620, .06, 'sine', .07);
+    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), nb);
+    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), picked);
+    if (oppMoves.length === 0) { await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), activeXqRole); beep(980, .18, 'triangle', .1); }
+    else await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), nextTurn);
+    return;
+  }
+  const piece = board[`${r}_${c}`];
+  if (piece && piece[0] === activeXqRole) {
+    xqSelected = { r, c };
+    xqLegalForSel = getXqLegalMoves(board, activeXqRole).filter(m => m.fr === r && m.fc === c);
+  } else { xqSelected = null; xqLegalForSel = []; }
+  drawXqBoard();
+});
+
+document.getElementById('btnAutoXiangqi').addEventListener('click', autoMatchXiangqi);
+document.getElementById('xqLeaveBtn').addEventListener('click', () => leaveXqRoom(true));
+document.getElementById('xqCallBotBtn').addEventListener('click', async () => {
+  if (!activeXqRoomId || !fbDb || activeXqRole !== 'r') return;
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/p2`), { key: 'BOT_AI', name: '🤖 Bot Cờ Tướng', isBot: true });
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), createInitialXqBoard());
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/started`), true);
+  showToast('🤖 Bot Cờ Tướng đã vào bàn! Quân Đỏ đi trước.');
+});
+document.getElementById('xqStartBtn').addEventListener('click', async () => {
+  if (!activeXqRoomId || !fbDb || activeXqRole !== 'r') return;
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), createInitialXqBoard());
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/started`), true);
+  beep(880, .1, 'sine', .09);
+});
+document.getElementById('xqReqAcceptBtn').addEventListener('click', async () => {
+  if (!activeXqRoomId || !fbDb || activeXqRole !== 'r' || !activeXqData?.joinRequest) return;
+  if (xqBotTimer) { clearTimeout(xqBotTimer); xqBotTimer = null; }
+  const req = activeXqData.joinRequest;
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/p2`), { key: req.key, name: req.name, isBot: false });
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), createInitialXqBoard());
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/started`), false);
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/joinRequest`), { ...req, status: 'accepted' });
+  const ridSnap = activeXqRoomId;
+  setTimeout(() => remove(ref(fbDb, `rooms/_xiangqi/${ridSnap}/joinRequest`)).catch(() => {}), 1500);
+});
+document.getElementById('xqReqRejectBtn').addEventListener('click', async () => {
+  if (!activeXqRoomId || !fbDb || activeXqRole !== 'r' || !activeXqData?.joinRequest) return;
+  const req = activeXqData.joinRequest;
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/joinRequest`), { ...req, status: 'rejected' });
+  const ridSnap = activeXqRoomId;
+  setTimeout(() => remove(ref(fbDb, `rooms/_xiangqi/${ridSnap}/joinRequest`)).catch(() => {}), 1800);
+  showToast('❌ Đã từ chối — tiếp tục ván với Bot Cờ Tướng!');
+});
+document.getElementById('xqRematchBtn').addEventListener('click', async () => {
+  if (!activeXqRoomId || !fbDb || activeXqRole !== 'r') return;
+  const isBot = !!(activeXqData?.p2?.isBot);
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), createInitialXqBoard());
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), '');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), null);
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+  await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/started`), isBot);
+});
+document.getElementById('xqShareWorldBtn').addEventListener('click', () => {
+  if (!activeXqRoomId) return;
+  sendWorldChatMessage(`將 Mời mọi người vào chơi hoặc xem Cờ Tướng bàn ${activeXqRoomId} nhé!`);
+  showToast(`📢 Đã rủ Kênh Thế Giới vào bàn Cờ Tướng ${activeXqRoomId}!`);
+});
+document.getElementById('xqChatSendBtn').addEventListener('click', () => {
+  const inp = document.getElementById('xqChatInput'), text = inp.value.trim();
+  if (!text || !activeXqRoomId || !fbDb) return;
+  inp.value = '';
+  const prefix = activeXqRole === 'spec' ? '👁️ ' : (activeXqRole === 'r' ? '🔴 ' : '⚫ ');
+  push(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/chat`), { name: prefix + (onlineProfile.name || 'Người chơi'), color: activeXqRole === 'r' ? '#f87171' : '#7dd3fc', text: text.slice(0, 70), ts: Date.now() }).catch(() => {});
+});
+document.getElementById('xqChatInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('xqChatSendBtn').click(); } });
+
+/* =========================================================
+   MINIGAME 4: BẮN TRỨNG KHỦNG LONG (DINO EGG SHOOTER — 1 NGƯỜI CHƠI)
+   ========================================================= */
+const DINO_COLS = 9, DINO_ROWS = 12, DINO_R = 19, DINO_ROW_H = 33;
+const DINO_COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#facc15', '#a855f7', '#fb923c'];
+const dinoCanvas = document.getElementById('dinoCanvas');
+const dinoCtx = dinoCanvas.getContext('2d');
+let dinoGrid = [], dinoShot = null, dinoCurCol = 0, dinoNextCol = 1, dinoAimAng = -Math.PI / 2;
+let dinoScore = 0, dinoBest = parseInt(lsGet('chim_dino_best', '0'), 10) || 0, dinoOver = false, dinoShotsCount = 0;
+let dinoRaf = null, dinoParticles = [], dinoReturnTo = 'mainMenuScreen';
+
+function dinoCellPos(r, c) {
+  const offset = (r % 2 === 1) ? DINO_R : 0;
+  return { x: DINO_R + 9 + c * (DINO_R * 2) + offset, y: DINO_R + 10 + r * DINO_ROW_H };
+}
+function dinoNeighbors(r, c) {
+  const dirs = (r % 2 === 0) ? [[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]] : [[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]];
+  return dirs.map(([dr, dc]) => [r + dr, c + dc]).filter(([nr, nc]) => nr >= 0 && nr < DINO_ROWS && nc >= 0 && nc < (nr % 2 === 1 ? DINO_COLS - 1 : DINO_COLS));
+}
+function initDinoGame() {
+  dinoGrid = Array.from({ length: DINO_ROWS }, (_, r) => Array(r % 2 === 1 ? DINO_COLS - 1 : DINO_COLS).fill(-1));
+  for (let r = 0; r < 5; r++) for (let c = 0; c < dinoGrid[r].length; c++) dinoGrid[r][c] = Math.floor(Math.random() * DINO_COLORS.length);
+  dinoShot = null; dinoScore = 0; dinoOver = false; dinoShotsCount = 0; dinoParticles = [];
+  dinoCurCol = Math.floor(Math.random() * DINO_COLORS.length);
+  dinoNextCol = Math.floor(Math.random() * DINO_COLORS.length);
+  document.getElementById('dinoScoreTxt').textContent = '0';
+  document.getElementById('dinoBestTxt').textContent = String(dinoBest);
+}
+function dinoFindCluster(sr, sc, col) {
+  const vis = new Set(), q = [[sr, sc]], out = [];
+  vis.add(`${sr}_${sc}`);
+  while (q.length) {
+    const [r, c] = q.shift();
+    out.push([r, c]);
+    for (const [nr, nc] of dinoNeighbors(r, c)) {
+      const k = `${nr}_${nc}`;
+      if (!vis.has(k) && dinoGrid[nr][nc] === col) { vis.add(k); q.push([nr, nc]); }
+    }
+  }
+  return out;
+}
+function dinoDropFloating() {
+  const vis = new Set(), q = [];
+  for (let c = 0; c < dinoGrid[0].length; c++) if (dinoGrid[0][c] >= 0) { vis.add(`0_${c}`); q.push([0, c]); }
+  while (q.length) {
+    const [r, c] = q.shift();
+    for (const [nr, nc] of dinoNeighbors(r, c)) {
+      const k = `${nr}_${nc}`;
+      if (!vis.has(k) && dinoGrid[nr][nc] >= 0) { vis.add(k); q.push([nr, nc]); }
+    }
+  }
+  let dropped = 0;
+  for (let r = 0; r < DINO_ROWS; r++) for (let c = 0; c < dinoGrid[r].length; c++) {
+    if (dinoGrid[r][c] >= 0 && !vis.has(`${r}_${c}`)) {
+      const pos = dinoCellPos(r, c);
+      dinoSpawnFx(pos.x, pos.y, DINO_COLORS[dinoGrid[r][c]]);
+      dinoGrid[r][c] = -1; dropped++;
+    }
+  }
+  return dropped;
+}
+function dinoSpawnFx(x, y, color) {
+  for (let i = 0; i < 6; i++) {
+    const a = Math.random() * Math.PI * 2, s = 50 + Math.random() * 90;
+    dinoParticles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.45, color });
+  }
+}
+function dinoSnapShot() {
+  if (!dinoShot) return;
+  let bestR = 0, bestC = 0, bestD = 1e9;
+  for (let r = 0; r < DINO_ROWS; r++) for (let c = 0; c < dinoGrid[r].length; c++) {
+    if (dinoGrid[r][c] >= 0) continue;
+    const p = dinoCellPos(r, c), d = Math.hypot(p.x - dinoShot.x, p.y - dinoShot.y);
+    if (d < bestD) { bestD = d; bestR = r; bestC = c; }
+  }
+  const col = dinoShot.col;
+  dinoGrid[bestR][bestC] = col;
+  dinoShot = null;
+  const cluster = dinoFindCluster(bestR, bestC, col);
+  if (cluster.length >= 3) {
+    for (const [r, c] of cluster) {
+      const p = dinoCellPos(r, c); dinoSpawnFx(p.x, p.y, DINO_COLORS[col]); dinoGrid[r][c] = -1;
+    }
+    const dropped = dinoDropFloating();
+    dinoScore += cluster.length * 10 + dropped * 20;
+    beep(880, .09, 'sine', .09);
+  } else {
+    beep(340, .05, 'triangle', .06);
+  }
+  dinoShotsCount++;
+  if (dinoShotsCount % 7 === 0) {
+    // Thêm 1 hàng trứng mới từ trên xuống
+    for (let r = DINO_ROWS - 1; r > 0; r--) {
+      for (let c = 0; c < dinoGrid[r].length; c++) dinoGrid[r][c] = (c < dinoGrid[r - 1].length) ? dinoGrid[r - 1][c] : -1;
+    }
+    for (let c = 0; c < dinoGrid[0].length; c++) dinoGrid[0][c] = Math.floor(Math.random() * DINO_COLORS.length);
+  }
+  if (dinoScore > dinoBest) { dinoBest = dinoScore; lsSet('chim_dino_best', String(dinoBest)); }
+  document.getElementById('dinoScoreTxt').textContent = String(dinoScore);
+  document.getElementById('dinoBestTxt').textContent = String(dinoBest);
+  if (dinoGrid[DINO_ROWS - 1].some(v => v >= 0)) dinoOver = true;
+}
+function drawDinoEgg(ctx2, x, y, r, color) {
+  ctx2.save();
+  ctx2.fillStyle = color;
+  ctx2.beginPath(); ctx2.ellipse(x, y, r * 0.92, r, 0, 0, Math.PI * 2); ctx2.fill();
+  ctx2.strokeStyle = 'rgba(0,0,0,.28)'; ctx2.lineWidth = 1.6; ctx2.stroke();
+  ctx2.fillStyle = 'rgba(255,255,255,.35)';
+  ctx2.beginPath(); ctx2.ellipse(x - r * 0.3, y - r * 0.32, r * 0.28, r * 0.18, -0.5, 0, Math.PI * 2); ctx2.fill();
+  ctx2.fillStyle = 'rgba(0,0,0,.16)';
+  ctx2.beginPath(); ctx2.arc(x + r * 0.25, y + r * 0.25, r * 0.18, 0, Math.PI * 2); ctx2.fill();
+  ctx2.restore();
+}
+function dinoLoop() {
+  if (document.getElementById('dinoScreen').classList.contains('hidden')) { dinoRaf = null; return; }
+  const Wd = dinoCanvas.width, Hd = dinoCanvas.height, lx = Wd / 2, ly = Hd - 34;
+  if (dinoShot && !dinoOver) {
+    dinoShot.x += dinoShot.vx * 0.016; dinoShot.y += dinoShot.vy * 0.016;
+    if (dinoShot.x < DINO_R) { dinoShot.x = DINO_R; dinoShot.vx *= -1; }
+    if (dinoShot.x > Wd - DINO_R) { dinoShot.x = Wd - DINO_R; dinoShot.vx *= -1; }
+    let hit = dinoShot.y <= DINO_R + 8;
+    if (!hit) {
+      for (let r = 0; r < DINO_ROWS && !hit; r++) for (let c = 0; c < dinoGrid[r].length && !hit; c++) {
+        if (dinoGrid[r][c] < 0) continue;
+        const p = dinoCellPos(r, c);
+        if (Math.hypot(p.x - dinoShot.x, p.y - dinoShot.y) <= DINO_R * 1.85) hit = true;
+      }
+    }
+    if (hit) dinoSnapShot();
+  }
+  const bg = dinoCtx.createLinearGradient(0, 0, 0, Hd);
+  bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#1e3a5f');
+  dinoCtx.fillStyle = bg; dinoCtx.fillRect(0, 0, Wd, Hd);
+  // Đường cảnh báo
+  const dangerY = dinoCellPos(DINO_ROWS - 1, 0).y + DINO_R;
+  dinoCtx.strokeStyle = 'rgba(239,68,68,.55)'; dinoCtx.setLineDash([6, 6]); dinoCtx.lineWidth = 2;
+  dinoCtx.beginPath(); dinoCtx.moveTo(0, dangerY); dinoCtx.lineTo(Wd, dangerY); dinoCtx.stroke(); dinoCtx.setLineDash([]);
+
+  for (let r = 0; r < DINO_ROWS; r++) for (let c = 0; c < dinoGrid[r].length; c++) {
+    if (dinoGrid[r][c] >= 0) { const p = dinoCellPos(r, c); drawDinoEgg(dinoCtx, p.x, p.y, DINO_R - 1, DINO_COLORS[dinoGrid[r][c]]); }
+  }
+  if (dinoShot) drawDinoEgg(dinoCtx, dinoShot.x, dinoShot.y, DINO_R - 1, DINO_COLORS[dinoShot.col]);
+
+  // Đường ngắm & nòng bắn khủng long
+  if (!dinoOver) {
+    dinoCtx.strokeStyle = 'rgba(253,224,71,.6)'; dinoCtx.setLineDash([5, 5]); dinoCtx.lineWidth = 2;
+    dinoCtx.beginPath(); dinoCtx.moveTo(lx, ly); dinoCtx.lineTo(lx + Math.cos(dinoAimAng) * 140, ly + Math.sin(dinoAimAng) * 140); dinoCtx.stroke(); dinoCtx.setLineDash([]);
+  }
+  drawDinoEgg(dinoCtx, lx, ly, DINO_R - 1, DINO_COLORS[dinoCurCol]);
+  drawDinoEgg(dinoCtx, lx + 56, ly + 8, 12, DINO_COLORS[dinoNextCol]);
+  dinoCtx.fillStyle = '#cbd5e1'; dinoCtx.font = 'bold 10px system-ui'; dinoCtx.textAlign = 'center'; dinoCtx.fillText('Kế tiếp', lx + 56, ly - 10);
+
+  for (let i = dinoParticles.length - 1; i >= 0; i--) {
+    const pt = dinoParticles[i]; pt.x += pt.vx * 0.016; pt.y += pt.vy * 0.016; pt.life -= 0.016;
+    if (pt.life <= 0) { dinoParticles.splice(i, 1); continue; }
+    dinoCtx.globalAlpha = pt.life * 2; dinoCtx.fillStyle = pt.color;
+    dinoCtx.beginPath(); dinoCtx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); dinoCtx.fill(); dinoCtx.globalAlpha = 1;
+  }
+  if (dinoOver) {
+    dinoCtx.fillStyle = 'rgba(0,0,0,.68)'; dinoCtx.fillRect(0, 0, Wd, Hd);
+    dinoCtx.fillStyle = '#fde047'; dinoCtx.font = '900 24px system-ui'; dinoCtx.textAlign = 'center';
+    dinoCtx.fillText('🦕 HẾT LƯỢT!', Wd / 2, Hd / 2 - 14);
+    dinoCtx.fillStyle = '#fff'; dinoCtx.font = '700 15px system-ui';
+    dinoCtx.fillText(`Điểm của bạn: ${dinoScore}`, Wd / 2, Hd / 2 + 18);
+  }
+  dinoRaf = requestAnimationFrame(dinoLoop);
+}
+function updateDinoAim(clientX, clientY) {
+  const rect = dinoCanvas.getBoundingClientRect();
+  const mx = (clientX - rect.left) * (dinoCanvas.width / rect.width);
+  const my = (clientY - rect.top) * (dinoCanvas.height / rect.height);
+  const ang = Math.atan2(my - (dinoCanvas.height - 34), mx - dinoCanvas.width / 2);
+  dinoAimAng = Math.max(-Math.PI + 0.18, Math.min(-0.18, ang));
+}
+function shootDinoEgg() {
+  if (dinoOver || dinoShot) return;
+  initAudio();
+  const spd = 540;
+  dinoShot = { x: dinoCanvas.width / 2, y: dinoCanvas.height - 34, vx: Math.cos(dinoAimAng) * spd, vy: Math.sin(dinoAimAng) * spd, col: dinoCurCol };
+  dinoCurCol = dinoNextCol; dinoNextCol = Math.floor(Math.random() * DINO_COLORS.length);
+  beep(520, .06, 'sine', .07);
+}
+dinoCanvas.addEventListener('mousemove', e => updateDinoAim(e.clientX, e.clientY));
+dinoCanvas.addEventListener('click', e => { updateDinoAim(e.clientX, e.clientY); shootDinoEgg(); });
+dinoCanvas.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; if (t) { updateDinoAim(t.clientX, t.clientY); shootDinoEgg(); } }, { passive: false });
+
+function openDinoMinigame(fromLobby = true) {
+  dinoReturnTo = fromLobby ? 'onlineLobbyScreen' : 'mainMenuScreen';
+  initDinoGame();
+  showScreen('dinoScreen');
+  if (!dinoRaf) dinoRaf = requestAnimationFrame(dinoLoop);
+}
+document.getElementById('btnPlayDino').addEventListener('click', () => openDinoMinigame(true));
+document.getElementById('menuDinoBtn').addEventListener('click', () => openDinoMinigame(false));
+document.getElementById('dinoRestartBtn').addEventListener('click', initDinoGame);
+document.getElementById('dinoLeaveBtn').addEventListener('click', () => {
+  if (dinoRaf) { cancelAnimationFrame(dinoRaf); dinoRaf = null; }
+  if (dinoReturnTo === 'onlineLobbyScreen' && (currentUser || isAdmin)) openOnlineLobby();
+  else showScreen('mainMenuScreen');
+});
+
+/* =========================================================
+   MINIGAME 5: XẾP HÌNH (TETRIS — 1 NGƯỜI CHƠI, PHÍM + CẢM ỨNG)
+   ========================================================= */
+const T_COLS = 10, T_ROWS = 20, T_CELL = 24;
+const T_SHAPES = [
+  { m: [[1,1,1,1]], col: '#38bdf8' },
+  { m: [[1,1],[1,1]], col: '#facc15' },
+  { m: [[0,1,0],[1,1,1]], col: '#c084fc' },
+  { m: [[0,1,1],[1,1,0]], col: '#4ade80' },
+  { m: [[1,1,0],[0,1,1]], col: '#f87171' },
+  { m: [[1,0,0],[1,1,1]], col: '#60a5fa' },
+  { m: [[0,0,1],[1,1,1]], col: '#fb923c' }
+];
+const tetrisCanvas = document.getElementById('tetrisCanvas');
+const tetrisCtx = tetrisCanvas.getContext('2d');
+const tetrisNextCanvas = document.getElementById('tetrisNextCanvas');
+const tetrisNextCtx = tetrisNextCanvas.getContext('2d');
+let tGrid = [], tCur = null, tNext = null, tScore = 0, tLines = 0, tLevel = 1, tOver = false;
+let tBest = parseInt(lsGet('chim_tetris_best', '0'), 10) || 0;
+let tRaf = null, tLastTick = 0, tDropAcc = 0, tetrisReturnTo = 'mainMenuScreen';
+
+function tRandPiece() {
+  const s = T_SHAPES[Math.floor(Math.random() * T_SHAPES.length)];
+  return { m: s.m.map(r => [...r]), col: s.col, x: Math.floor((T_COLS - s.m[0].length) / 2), y: 0 };
+}
+function tRotateMatrix(mat) {
+  const R = mat.length, C = mat[0].length;
+  return Array.from({ length: C }, (_, c) => Array.from({ length: R }, (_, r) => mat[R - 1 - r][c]));
+}
+function tCollides(grid, p, dx = 0, dy = 0, mat = p.m) {
+  for (let r = 0; r < mat.length; r++) for (let c = 0; c < mat[r].length; c++) {
+    if (!mat[r][c]) continue;
+    const nx = p.x + c + dx, ny = p.y + r + dy;
+    if (nx < 0 || nx >= T_COLS || ny >= T_ROWS) return true;
+    if (ny >= 0 && grid[ny][nx]) return true;
+  }
+  return false;
+}
+function initTetrisGame() {
+  tGrid = Array.from({ length: T_ROWS }, () => Array(T_COLS).fill(null));
+  tScore = 0; tLines = 0; tLevel = 1; tOver = false; tDropAcc = 0;
+  tCur = tRandPiece(); tNext = tRandPiece();
+  updateTetrisHud(); drawTetrisNext();
+}
+function updateTetrisHud() {
+  if (tScore > tBest) { tBest = tScore; lsSet('chim_tetris_best', String(tBest)); }
+  document.getElementById('tetrisScoreTxt').textContent = String(tScore);
+  document.getElementById('tetrisLinesTxt').textContent = String(tLines);
+  document.getElementById('tetrisLevelTxt').textContent = String(tLevel);
+  document.getElementById('tetrisBestTxt').textContent = String(tBest);
+}
+function drawTetrisNext() {
+  tetrisNextCtx.clearRect(0, 0, 76, 76);
+  if (!tNext) return;
+  const sz = 16, ox = (76 - tNext.m[0].length * sz) / 2, oy = (76 - tNext.m.length * sz) / 2;
+  for (let r = 0; r < tNext.m.length; r++) for (let c = 0; c < tNext.m[r].length; c++) {
+    if (!tNext.m[r][c]) continue;
+    tetrisNextCtx.fillStyle = tNext.col; tetrisNextCtx.fillRect(ox + c * sz + 1, oy + r * sz + 1, sz - 2, sz - 2);
+  }
+}
+function tLockAndClear() {
+  for (let r = 0; r < tCur.m.length; r++) for (let c = 0; c < tCur.m[r].length; c++) {
+    if (tCur.m[r][c] && tCur.y + r >= 0) tGrid[tCur.y + r][tCur.x + c] = tCur.col;
+  }
+  let cleared = 0;
+  for (let r = T_ROWS - 1; r >= 0; r--) {
+    if (tGrid[r].every(cell => cell !== null)) {
+      tGrid.splice(r, 1); tGrid.unshift(Array(T_COLS).fill(null)); cleared++; r++;
+    }
+  }
+  if (cleared > 0) {
+    const pts = [0, 100, 300, 500, 800][cleared] || cleared * 200;
+    tScore += pts * tLevel; tLines += cleared; tLevel = 1 + Math.floor(tLines / 10);
+    beep(880, .1, 'sine', .09);
+  } else beep(280, .04, 'triangle', .05);
+  tCur = tNext; tNext = tRandPiece();
+  if (tCollides(tGrid, tCur, 0, 0)) tOver = true;
+  updateTetrisHud(); drawTetrisNext();
+}
+function tMove(dx, dy) {
+  if (tOver || !tCur) return false;
+  if (!tCollides(tGrid, tCur, dx, dy)) { tCur.x += dx; tCur.y += dy; return true; }
+  if (dy > 0) tLockAndClear();
+  return false;
+}
+function tRotate() {
+  if (tOver || !tCur) return;
+  const rm = tRotateMatrix(tCur.m);
+  for (const kick of [0, -1, 1, -2, 2]) {
+    if (!tCollides(tGrid, tCur, kick, 0, rm)) { tCur.m = rm; tCur.x += kick; beep(520, .04, 'sine', .05); return; }
+  }
+}
+function tHardDrop() {
+  if (tOver || !tCur) return;
+  while (!tCollides(tGrid, tCur, 0, 1)) { tCur.y++; tScore += 2; }
+  tLockAndClear();
+}
+function drawTetrisBlock(ctx2, x, y, col, alpha = 1) {
+  ctx2.save(); ctx2.globalAlpha = alpha;
+  ctx2.fillStyle = col; ctx2.fillRect(x + 1, y + 1, T_CELL - 2, T_CELL - 2);
+  ctx2.fillStyle = 'rgba(255,255,255,.28)'; ctx2.fillRect(x + 2, y + 2, T_CELL - 4, 4);
+  ctx2.restore();
+}
+function tetrisLoop(now) {
+  if (document.getElementById('tetrisScreen').classList.contains('hidden')) { tRaf = null; return; }
+  const dt = Math.min(0.1, (now - (tLastTick || now)) / 1000); tLastTick = now;
+  const dropInterval = Math.max(0.12, 0.72 - (tLevel - 1) * 0.06);
+  if (!tOver) { tDropAcc += dt; if (tDropAcc >= dropInterval) { tDropAcc = 0; tMove(0, 1); } }
+
+  tetrisCtx.fillStyle = '#0b1120'; tetrisCtx.fillRect(0, 0, tetrisCanvas.width, tetrisCanvas.height);
+  tetrisCtx.strokeStyle = 'rgba(255,255,255,.06)'; tetrisCtx.lineWidth = 1;
+  for (let r = 0; r <= T_ROWS; r++) { tetrisCtx.beginPath(); tetrisCtx.moveTo(0, r * T_CELL); tetrisCtx.lineTo(T_COLS * T_CELL, r * T_CELL); tetrisCtx.stroke(); }
+  for (let c = 0; c <= T_COLS; c++) { tetrisCtx.beginPath(); tetrisCtx.moveTo(c * T_CELL, 0); tetrisCtx.lineTo(c * T_CELL, T_ROWS * T_CELL); tetrisCtx.stroke(); }
+
+  for (let r = 0; r < T_ROWS; r++) for (let c = 0; c < T_COLS; c++) if (tGrid[r][c]) drawTetrisBlock(tetrisCtx, c * T_CELL, r * T_CELL, tGrid[r][c]);
+  if (tCur && !tOver) {
+    let gy = tCur.y;
+    while (!tCollides(tGrid, { ...tCur, y: gy }, 0, 1)) gy++;
+    for (let r = 0; r < tCur.m.length; r++) for (let c = 0; c < tCur.m[r].length; c++) {
+      if (tCur.m[r][c]) {
+        drawTetrisBlock(tetrisCtx, (tCur.x + c) * T_CELL, (gy + r) * T_CELL, tCur.col, 0.22);
+        drawTetrisBlock(tetrisCtx, (tCur.x + c) * T_CELL, (tCur.y + r) * T_CELL, tCur.col, 1);
+      }
+    }
+  }
+  if (tOver) {
+    tetrisCtx.fillStyle = 'rgba(0,0,0,.72)'; tetrisCtx.fillRect(0, 0, tetrisCanvas.width, tetrisCanvas.height);
+    tetrisCtx.fillStyle = '#fde047'; tetrisCtx.font = '900 22px system-ui'; tetrisCtx.textAlign = 'center';
+    tetrisCtx.fillText('🧱 KẾT THÚC!', tetrisCanvas.width / 2, tetrisCanvas.height / 2 - 12);
+    tetrisCtx.fillStyle = '#fff'; tetrisCtx.font = '700 14px system-ui';
+    tetrisCtx.fillText(`Điểm: ${tScore}`, tetrisCanvas.width / 2, tetrisCanvas.height / 2 + 16);
+  }
+  tRaf = requestAnimationFrame(tetrisLoop);
+}
+function openTetrisMinigame(fromLobby = true) {
+  tetrisReturnTo = fromLobby ? 'onlineLobbyScreen' : 'mainMenuScreen';
+  initTetrisGame();
+  showScreen('tetrisScreen');
+  tLastTick = performance.now();
+  if (!tRaf) tRaf = requestAnimationFrame(tetrisLoop);
+}
+document.getElementById('btnPlayTetris').addEventListener('click', () => openTetrisMinigame(true));
+document.getElementById('menuTetrisBtn').addEventListener('click', () => openTetrisMinigame(false));
+document.getElementById('tetrisRestartBtn').addEventListener('click', initTetrisGame);
+document.getElementById('tetrisLeaveBtn').addEventListener('click', () => {
+  if (tRaf) { cancelAnimationFrame(tRaf); tRaf = null; }
+  if (tetrisReturnTo === 'onlineLobbyScreen' && (currentUser || isAdmin)) openOnlineLobby();
+  else showScreen('mainMenuScreen');
+});
+document.getElementById('tBtnLeft').addEventListener('click', () => tMove(-1, 0));
+document.getElementById('tBtnRight').addEventListener('click', () => tMove(1, 0));
+document.getElementById('tBtnRot').addEventListener('click', tRotate);
+document.getElementById('tBtnDown').addEventListener('click', () => tMove(0, 1));
+document.getElementById('tBtnDrop').addEventListener('click', tHardDrop);
+addEventListener('keydown', e => {
+  if (document.getElementById('tetrisScreen').classList.contains('hidden')) return;
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); tMove(-1, 0); }
+  else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); tMove(1, 0); }
+  else if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); tRotate(); }
+  else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); tMove(0, 1); }
+  else if (e.code === 'Space') { e.preventDefault(); tHardDrop(); }
 });
 
 renderProfileCard();
