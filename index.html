@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Vịt Bay Online</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#0a0a15;overflow:hidden;font-family:system-ui,-apple-system,sans-serif}
@@ -94,10 +96,17 @@
   .worldChatInputRow{display:flex;gap:6px}
   .worldChatInputRow input{flex:1;max-width:none;margin:0;padding:8px 10px;font-size:12.5px}
 
-  #ui{position:fixed;top:10px;right:58px;display:flex;gap:6px;z-index:120}
-  #fullscreenBtn{position:fixed;top:10px;right:10px;z-index:130;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:7px 10px;border-radius:10px;font-size:16px;cursor:pointer;transition:.2s;min-width:40px;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+  #ui{position:fixed;top:10px;right:50px;display:flex;gap:4px;z-index:120}
+  #fullscreenBtn{position:fixed;top:10px;right:8px;z-index:130;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 8px;border-radius:10px;font-size:15px;cursor:pointer;transition:.2s;min-width:36px;text-shadow:0 1px 5px rgba(0,0,0,.9)}
   #fullscreenBtn:hover{background:rgba(255,255,255,.15)}
-  #ui button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:7px 10px;border-radius:10px;font-size:16px;cursor:pointer;transition:.2s;min-width:40px;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+  #langWrap{position:relative;display:inline-flex;align-items:center}
+  #ui #langBtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 8px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;transition:.2s;text-shadow:0 1px 5px rgba(0,0,0,.9);white-space:nowrap;min-width:0}
+  #ui #langBtn:hover{background:rgba(255,255,255,.15)}
+  #langMenu{position:absolute;top:calc(100% + 5px);left:0;right:auto;min-width:116px;background:rgba(15,23,42,.96);border:1px solid rgba(250,204,21,.45);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.75);z-index:300;backdrop-filter:blur(10px)}
+  #ui .langOpt{padding:5px 8px;border-radius:7px;border:none;background:transparent;color:#f8fafc;font-size:11.5px;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.12s;min-width:0;width:100%;white-space:nowrap}
+  #ui .langOpt:hover{background:rgba(56,189,248,.22)}
+  #ui .langOpt.active{background:rgba(250,204,21,.24);color:#fde047}
+  #ui button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 8px;border-radius:10px;font-size:15px;cursor:pointer;transition:.2s;min-width:36px;text-shadow:0 1px 5px rgba(0,0,0,.9)}
   #ui button:hover{background:rgba(255,255,255,.15)}
   #bgFile{display:none}
   #leaveRoomBtn{position:fixed;z-index:70;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.32);padding:7px 12px;border-radius:10px;font-size:12.5px;cursor:pointer;font-weight:700;transition:all .2s;text-shadow:0 1px 5px rgba(0,0,0,.9)}
@@ -267,8 +276,18 @@
 <button id="adminFabBtn" class="hidden">👑 Quyền ADM</button>
 
 <div id="ui">
-  <button id="uiFriendsBtn" title="Danh sách Bạn bè">👥</button>
-  <button id="uiSkinBtn" title="Chọn ngoại hình chim">🦋</button>
+  <div id="langWrap">
+    <button id="langBtn" title="Language / Ngôn ngữ" type="button">🌐 EN ▾</button>
+    <div id="langMenu" class="hidden">
+      <button class="langOpt" data-lang="en" type="button"><span>🇬🇧 English</span></button>
+      <button class="langOpt" data-lang="vi" type="button"><span>🇻🇳 Tiếng Việt</span></button>
+      <button class="langOpt" data-lang="zh" type="button"><span>🇨🇳 中文</span></button>
+      <button class="langOpt" data-lang="ja" type="button"><span>🇯🇵 日本語</span></button>
+      <button class="langOpt" data-lang="ko" type="button"><span>🇰🇷 한국어</span></button>
+      <button class="langOpt" data-lang="es" type="button"><span>🇪🇸 Español</span></button>
+      <button class="langOpt" data-lang="fr" type="button"><span>🇫🇷 Français</span></button>
+    </div>
+  </div>
   <button id="lbBtn" title="Bảng xếp hạng Top 10">🏆</button>
   <button id="bgBtn" title="Tải ảnh nền">🖼️</button>
   <button id="themeBtn" title="Đổi chủ đề">🎨</button>
@@ -352,6 +371,14 @@
     <button id="menuDinoBtn" class="btn btn-secondary">🦕 Bắn Trứng (1P)</button>
     <button id="menuTetrisBtn" class="btn btn-secondary">🧱 Xếp Hình (1P)</button>
   </div>
+  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11px;opacity:.78">
+    <span style="background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.45);color:#6ee7b7;padding:1px 6px;border-radius:6px;font-weight:800">12+</span>
+    <a href="https://vit-bay-online.onrender.com/privacy.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none">Privacy Policy</a>
+    <span>•</span>
+    <a href="https://vit-bay-online.onrender.com/terms.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none">Terms & UGC</a>
+    <span>•</span>
+    <a href="https://vit-bay-online.onrender.com/delete-account.html" target="_blank" rel="noopener" style="color:#fca5a5;text-decoration:none">Delete Account</a>
+  </div>
 </div>
 
 <!-- 2. ONLINE AUTH SCREEN (HIỆN KHI ẤN CHƠI ONLINE NẾU CHƯA ĐĂNG NHẬP) -->
@@ -367,7 +394,7 @@
     <input type="password" id="authPassInput" placeholder="Mật khẩu (tối thiểu 6 ký tự)...">
     <button id="authSubmitBtn" class="btn btn-primary" style="width:100%">🔑 Đăng nhập tài khoản</button>
 
-    <div class="dividerRow">hoặc đăng nhập nhanh</div>
+    <div id="authDividerTxt" class="dividerRow">hoặc đăng nhập nhanh</div>
 
     <button id="googleLoginBtn" class="btn btn-google" style="width:100%">
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -391,7 +418,8 @@
       </div>
       <div class="lobbyHeaderBtns">
         <button id="lobbySkinBtn" class="miniBtn gold">🦋 Ngoại hình</button>
-        <button id="lobbyFriendsBtn" class="miniBtn">👥 Bạn Bè (<span id="friendCountBadge">0</span>)</button>
+        <button id="lobbyFriendsBtn" class="miniBtn"><span id="lobbyFriendsLbl">👥 Bạn Bè</span> (<span id="friendCountBadge">0</span>)</button>
+        <button id="lobbyDeleteAccBtn" class="miniBtn red" title="Delete Account / Xóa tài khoản">🗑️</button>
         <button id="lobbyLogoutBtn" class="miniBtn red">Đăng xuất</button>
         <button id="backFromLobbyBtn" class="miniBtn">← Menu</button>
       </div>
@@ -403,12 +431,12 @@
       <div id="lobbyWaitingList" class="lobbyPresenceNames"></div>
     </div>
     <div class="lobbySectionTitle">
-      <span>🏰 5 Phòng Chờ Chính Vịt Bay (Tối đa 5 người • Có 👁️ Khán giả)</span>
+      <span id="lblFixedRooms">🏰 5 Phòng Chờ Chính Vịt Bay (Tối đa 5 người • Có 👁️ Khán giả)</span>
     </div>
     <div id="fixedRoomsGrid" class="roomCardsGrid"></div>
 
     <div class="lobbySectionTitle">
-      <span>✨ Phòng Tự Tạo (P6 → P50 — Tự xóa khi hết người)</span>
+      <span id="lblCustomRooms">✨ Phòng Tự Tạo (P6 → P50 — Tự xóa khi hết người)</span>
     </div>
     <div class="customRoomBar">
       <button id="btnCreateCustomRoom" class="miniBtn gold">➕ Tạo Phòng Mới (P6–P50)</button>
@@ -420,7 +448,7 @@
 
     <div class="caroLobbyBox">
       <div class="lobbySectionTitle" style="margin:0 0 6px">
-        <span>🎮 Khu Vực Minigame (Online 2P + Bot AI + 👁️ Khán giả & Solo 1P)</span>
+        <span id="lblMiniHub">🎮 Khu Vực Minigame (Online 2P + Bot AI + 👁️ Khán giả & Solo 1P)</span>
         <span id="caroOnlineCount" style="font-size:11px;color:#fde047">0 bàn cờ</span>
       </div>
       <div class="miniHubGrid">
@@ -437,7 +465,7 @@
 
     <div id="worldChatBox" class="worldChatBox">
       <div class="wcHeaderRow">
-        <span>🌍 Kênh Chat Thế Giới <span style="opacity:.75;font-weight:600">(Tự ẩn sau 15s • Kéo để xem tin)</span></span>
+        <span id="lblWorldChatTitle">🌍 Kênh Chat Thế Giới <span style="opacity:.75;font-weight:600">(Tự ẩn sau 15s • Kéo để xem tin)</span></span>
 
       </div>
       <div id="worldChatMessages"><div class="wcLine" style="opacity:.6">Đang kết nối Kênh Chat Thế Giới...</div></div>
@@ -451,8 +479,8 @@
 
 <!-- 4. OFFLINE SETUP SCREEN -->
 <div id="offlineSetupScreen" class="overlay hidden">
-  <h2>🎮 Chơi Offline (EXP x30)</h2>
-  <p style="opacity:.75;font-size:12px;margin:0 0 12px;text-align:center;max-width:300px">Cấp độ Offline tăng nhanh gấp 30 lần để trải nghiệm tiến hóa & skill Lv.20+ và hoàn toàn tách biệt với hồ sơ Online.</p>
+  <h2 id="offlineTitle">🎮 Chơi Offline (EXP x30)</h2>
+  <p id="offlineDesc" style="opacity:.75;font-size:12px;margin:0 0 12px;text-align:center;max-width:300px">Cấp độ Offline tăng nhanh gấp 30 lần để trải nghiệm tiến hóa & skill Lv.20+ và hoàn toàn tách biệt với hồ sơ Online.</p>
   <input type="text" id="offlineNameInput" maxlength="16" placeholder="Tên của bạn (tùy chọn)...">
   <button id="startOfflineBtn" class="btn btn-primary" style="margin-top:8px">▶ Vào phòng</button>
   <button id="backFromOfflineBtn" class="btn btn-secondary" style="margin-top:8px">← Quay lại</button>
@@ -585,14 +613,14 @@
 <div id="dinoScreen" class="overlay overlayTop boardScreen hidden">
   <div class="soloWrap">
     <div class="soloHud">
-      <span style="color:#fde047">🦕 Bắn Trứng Khủng Long</span>
-      <span>Điểm: <b id="dinoScoreTxt" style="color:#6ee7b7">0</b> • Kỷ lục: <b id="dinoBestTxt" style="color:#fde047">0</b></span>
+      <span id="dinoTitleTxt" style="color:#fde047">🦕 Bắn Trứng Khủng Long</span>
+      <span><span id="dinoScoreLbl">Điểm</span>: <b id="dinoScoreTxt" style="color:#6ee7b7">0</b> • <span id="dinoBestLbl">Kỷ lục</span>: <b id="dinoBestTxt" style="color:#fde047">0</b></span>
       <button id="dinoLeaveBtn" class="miniBtn red" type="button">← Quay lại</button>
     </div>
     <canvas id="dinoCanvas" width="360" height="470"></canvas>
     <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap">
       <button id="dinoRestartBtn" class="miniBtn gold" type="button">🔄 Chơi lại</button>
-      <span style="font-size:11px;color:#cbd5e1">Di chuyển để ngắm • Chạm / Click để bắn nổ 3+ trứng cùng màu</span>
+      <span id="dinoHintTxt" style="font-size:11px;color:#cbd5e1">Di chuyển để ngắm • Chạm / Click để bắn nổ 3+ trứng cùng màu</span>
     </div>
   </div>
 </div>
@@ -601,17 +629,17 @@
 <div id="tetrisScreen" class="overlay overlayTop boardScreen hidden">
   <div class="soloWrap">
     <div class="soloHud">
-      <span style="color:#7dd3fc">🧱 Xếp Hình (Tetris)</span>
-      <span>Kỷ lục: <b id="tetrisBestTxt" style="color:#fde047">0</b></span>
+      <span id="tetrisTitleTxt" style="color:#7dd3fc">🧱 Xếp Hình (Tetris)</span>
+      <span><span id="tetrisBestLbl">Kỷ lục</span>: <b id="tetrisBestTxt" style="color:#fde047">0</b></span>
       <button id="tetrisLeaveBtn" class="miniBtn red" type="button">← Quay lại</button>
     </div>
     <div class="tetrisStage">
       <canvas id="tetrisCanvas" width="240" height="480"></canvas>
       <div class="tetrisSide">
-        <div class="tetrisStatBox">Tiếp theo<canvas id="tetrisNextCanvas" width="76" height="76"></canvas></div>
-        <div class="tetrisStatBox">Điểm<div id="tetrisScoreTxt" class="tetrisStatVal">0</div></div>
-        <div class="tetrisStatBox">Hàng<div id="tetrisLinesTxt" class="tetrisStatVal" style="color:#6ee7b7">0</div></div>
-        <div class="tetrisStatBox">Cấp độ<div id="tetrisLevelTxt" class="tetrisStatVal" style="color:#7dd3fc">1</div></div>
+        <div class="tetrisStatBox"><span id="tetrisNextLbl">Tiếp theo</span><canvas id="tetrisNextCanvas" width="76" height="76"></canvas></div>
+        <div class="tetrisStatBox"><span id="tetrisScoreLbl">Điểm</span><div id="tetrisScoreTxt" class="tetrisStatVal">0</div></div>
+        <div class="tetrisStatBox"><span id="tetrisLinesLbl">Hàng</span><div id="tetrisLinesTxt" class="tetrisStatVal" style="color:#6ee7b7">0</div></div>
+        <div class="tetrisStatBox"><span id="tetrisLevelLbl">Cấp độ</span><div id="tetrisLevelTxt" class="tetrisStatVal" style="color:#7dd3fc">1</div></div>
         <button id="tetrisRestartBtn" class="miniBtn gold" style="width:100%" type="button">🔄 Chơi lại</button>
       </div>
     </div>
@@ -622,13 +650,13 @@
       <button id="tBtnDown" class="tPadBtn" type="button">▼</button>
       <button id="tBtnDrop" class="tPadBtn" style="background:rgba(217,119,6,.85);border-color:#fde047" type="button">⏬</button>
     </div>
-    <div style="font-size:11px;color:#94a3b8;text-align:center">Phím mũi tên ← → ↑ ↓ & Space (hoặc nút cảm ứng bên trên)</div>
+    <div id="tetrisHintTxt" style="font-size:11px;color:#94a3b8;text-align:center">Phím mũi tên ← → ↑ ↓ & Space (hoặc nút cảm ứng bên trên)</div>
   </div>
 </div>
 
 <!-- 5. RESULTS SCREEN -->
 <div id="resultsScreen" class="overlay hidden">
-  <h2>🏁 Kết quả</h2>
+  <h2 id="resultsTitle">🏁 Kết quả</h2>
   <div id="resultsList"></div>
   <div id="levelUpBanner" class="hidden"></div>
   <div id="resultsStatus" style="color:#ffe066;font-size:14px;margin-bottom:10px;text-align:center"></div>
@@ -640,8 +668,8 @@
 <!-- MODALS: TOP 10, EVOLUTION, FRIENDS -->
 <div id="hostTransferPanel" class="modalPanel">
   <div class="modalBox">
-    <h2 style="margin:0 0 6px;font-size:18px;color:#fde047">👑 Trao Quyền Trưởng Phòng</h2>
-    <p style="margin:0 0 12px;font-size:12px;opacity:.82">Bạn đang là Chủ Phòng và trong phòng còn người chơi khác. Hãy chọn 1 người để trao quyền Trưởng Phòng trước khi thoát:</p>
+    <h2 id="transferTitle" style="margin:0 0 6px;font-size:18px;color:#fde047">👑 Trao Quyền Trưởng Phòng</h2>
+    <p id="transferDesc" style="margin:0 0 12px;font-size:12px;opacity:.82">Bạn đang là Chủ Phòng và trong phòng còn người chơi khác. Hãy chọn 1 người để trao quyền Trưởng Phòng trước khi thoát:</p>
     <div id="hostTransferList"></div>
     <button id="hostTransferCancelBtn" class="btn btn-secondary" style="width:100%;margin-top:6px">Ở lại phòng</button>
   </div>
@@ -649,7 +677,7 @@
 
 <div id="leaderboardPanel" class="modalPanel">
   <div id="lbBox" class="modalBox">
-    <h2>🏆 Bảng xếp hạng Top 10</h2>
+    <h2 id="lbTitle">🏆 Bảng xếp hạng Top 10</h2>
     <p id="lbSub" class="modalSub">Sắp xếp từ điểm cao nhất đến thấp nhất</p>
     <table id="lbTable"></table>
     <button class="closeBtn" id="lbCloseBtn">Đóng</button>
@@ -658,7 +686,7 @@
 
 <div id="evolutionPanel" class="modalPanel">
   <div class="modalBox">
-    <h2>🐉 11 Bậc Tiến Hóa & Skill (Lv.20+)</h2>
+    <h2 id="evoTitle">🐉 11 Bậc Tiến Hóa & Skill (Lv.20+)</h2>
     <p id="evoSub" class="modalSub">Mỗi 5 cấp đổi sinh vật — Từ Lv.20 mở khóa Skill chủ động (Phím E)</p>
     <div id="evoList"></div>
     <button class="closeBtn" id="evoCloseBtn">Đóng</button>
@@ -679,19 +707,50 @@
   </div>
 </div>
 
+<div id="ugcConsentPanel" class="modalPanel">
+  <div class="modalBox">
+    <h2 id="ugcConsentTitle" style="margin:0 0 8px;color:#fde047">🛡️ Terms & Community Safety</h2>
+    <p id="ugcConsentBody" style="font-size:12.5px;line-height:1.5;opacity:.9;margin:0 0 10px">
+      To play online and use Chat, you agree to our Privacy Policy & Community Guidelines: no hate speech, harassment, spam, or inappropriate content. You can report (🚩) or block (🚫) any player anytime, and delete your account anytime.
+    </p>
+    <p style="font-size:11.5px;color:#fde047;background:rgba(245,158,11,.14);border:1px solid rgba(250,204,21,.35);padding:7px 9px;border-radius:8px;margin:0 0 12px">
+      ⚠️ Health Notice: Playing more than 180 minutes per day may negatively affect your health. (Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.)
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;font-size:11.5px;margin-bottom:12px">
+      <a href="https://vit-bay-online.onrender.com/privacy.html" target="_blank" rel="noopener" style="color:#7dd3fc">Privacy Policy</a>
+      <a href="https://vit-bay-online.onrender.com/terms.html" target="_blank" rel="noopener" style="color:#7dd3fc">Terms of Service</a>
+      <a href="https://vit-bay-online.onrender.com/delete-account.html" target="_blank" rel="noopener" style="color:#fca5a5">Delete Account</a>
+    </div>
+    <button id="btnAcceptUgcTerms" class="btn btn-primary" style="width:100%">✅ I Agree & Continue</button>
+  </div>
+</div>
+
+<div id="deleteAccModal" class="modalPanel">
+  <div class="modalBox">
+    <h2 style="margin:0 0 8px;color:#f87171">🗑️ Delete Account / Xóa Tài Khoản</h2>
+    <p id="deleteAccMsg" style="font-size:12.5px;line-height:1.5;opacity:.9;margin:0 0 14px">
+      Permanently delete your account and all cloud data (Level, EXP, Leaderboard, Friends)? This cannot be undone.
+    </p>
+    <div style="display:flex;gap:8px">
+      <button id="btnConfirmDeleteAcc" class="btn btn-secondary" style="background:rgba(220,38,38,.85);border-color:#fca5a5;flex:1" type="button">🗑️ Confirm Delete</button>
+      <button id="btnCancelDeleteAcc" class="btn btn-secondary" style="flex:1" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div id="friendsPanel" class="modalPanel">
   <div class="modalBox">
-    <h2>👥 Danh Sách Bạn Bè</h2>
-    <p class="modalSub">Thêm bạn theo tên nhân vật hoặc bấm ➕ trực tiếp từ Kênh Thế Giới / Phòng chơi</p>
+    <h2 id="friendsTitle">👥 Danh Sách Bạn Bè</h2>
+    <p id="friendsSub" class="modalSub">Thêm bạn theo tên nhân vật hoặc bấm ➕ trực tiếp từ Kênh Thế Giới / Phòng chơi</p>
     <div style="display:flex;gap:6px;margin-bottom:12px">
       <input type="text" id="addFriendNameInput" maxlength="16" placeholder="Nhập tên bạn muốn kết bạn..." style="margin:0;flex:1;max-width:none">
       <button id="btnAddFriendSubmit" class="miniBtn gold">➕ Kết bạn</button>
     </div>
     <div id="inRoomAddFriendsWrap" class="hidden" style="margin-bottom:10px">
-      <div style="font-size:11px;color:#7dd3fc;font-weight:700;margin-bottom:5px">Người chơi cùng phòng hiện tại:</div>
+      <div id="inRoomFrLbl" style="font-size:11px;color:#7dd3fc;font-weight:700;margin-bottom:5px">Người chơi cùng phòng hiện tại:</div>
       <div id="inRoomPlayersForFriend"></div>
     </div>
-    <div style="font-size:11px;color:#fde047;font-weight:700;margin-bottom:5px">Bạn bè đã lưu (bấm Nhắn tin hoặc Mời vào phòng):</div>
+    <div id="savedFrLbl" style="font-size:11px;color:#fde047;font-weight:700;margin-bottom:5px">Bạn bè đã lưu (bấm Nhắn tin hoặc Mời vào phòng):</div>
     <div id="friendsListContainer"></div>
     <div id="friendDmBox" class="hidden">
       <div id="friendDmHeader">
@@ -720,11 +779,11 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, deleteUser,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
-  getDatabase, ref, get, set, push, remove, onValue, onDisconnect, query, orderByChild, limitToLast
+  getDatabase, ref, get, set, update, push, remove, onValue, onDisconnect, query, orderByChild, limitToLast
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const FIREBASE_CONFIG = {
@@ -1330,26 +1389,26 @@ function renderProfileCard() {
   const ratePct = Math.round(getOnlineExpRate(prof.level) * 100);
 
   lvEl.textContent = isMax ? `Lv.50 MAX` : `Lv.${prof.level} / 50`;
-  titleEl.textContent = `${evo.icon} ${evo.name}` + (evo.skills.length ? ` • ${evo.skills.map(s=>s.icon).join('')}` : '');
+  titleEl.textContent = `${evo.icon} ${getEvoName(evo)}` + (evo.skills.length ? ` • ${evo.skills.map(s=>s.icon).join('')}` : '');
   xpFillEl.style.width = `${pct}%`;
-  xpTextEl.textContent = isMax ? `ĐÃ ĐẠT CẤP TỐI ĐA` : `XP: ${prof.xp.toLocaleString()} / ${need.toLocaleString()}`;
-  bestEl.textContent = `Kỷ lục: ${prof.bestScore}`;
+  xpTextEl.textContent = isMax ? T('maxLevel') : `XP: ${prof.xp.toLocaleString()} / ${need.toLocaleString()}`;
+  bestEl.textContent = `${T('bestLabel')}: ${prof.bestScore}`;
 
   if (isOffView) {
-    nameEl.textContent = prof.name || 'Hồ sơ Offline (Riêng biệt)';
+    nameEl.textContent = prof.name || T('offlineProfileName');
     avatarEl.textContent = evo.icon;
-    rateNoteEl.textContent = `⚡ Offline EXP x30 (${ratePct * 30}%) — Không đồng bộ sang Online`;
+    rateNoteEl.textContent = T('offlineRateNote').replace('{pct}', ratePct * 30);
   } else {
-    rateNoteEl.textContent = `🌐 Online EXP x5 (${ratePct * 5}%) • Bấm "Chơi Online" để đăng nhập & vào sảnh`;
+    rateNoteEl.textContent = T('onlineRateNote').replace('{pct}', ratePct * 5);
     if (currentUser) {
-      nameEl.textContent = onlineProfile.name || currentUser.displayName || 'Người chơi Online';
+      nameEl.textContent = onlineProfile.name || currentUser.displayName || T('onlinePlayer');
       if (onlineProfile.photoURL) {
         avatarEl.innerHTML = `<img src="${escapeHtml(onlineProfile.photoURL)}" alt="Avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
       } else {
         avatarEl.textContent = evo.icon;
       }
     } else {
-      nameEl.textContent = 'Chưa đăng nhập Online';
+      nameEl.textContent = T('notSignedIn');
       avatarEl.textContent = evo.icon;
     }
   }
@@ -1357,9 +1416,9 @@ function renderProfileCard() {
 
 function renderLobbyHeader() {
   const evo = getEvolution(getEffectiveSkinLevel('online'));
-  document.getElementById('lobbyUserName').textContent = onlineProfile.name || 'Người chơi';
+  document.getElementById('lobbyUserName').textContent = onlineProfile.name || T('playerWord');
   document.getElementById('lobbyUserLv').textContent = `Lv.${onlineProfile.level}`;
-  document.getElementById('lobbyUserTitle').textContent = `${evo.icon} ${evo.name}`;
+  document.getElementById('lobbyUserTitle').textContent = `${evo.icon} ${getEvoName(evo)}`;
   document.getElementById('friendCountBadge').textContent = (onlineProfile.friends || []).length;
   const av = document.getElementById('lobbyAvatar');
   if (onlineProfile.photoURL) {
@@ -1380,7 +1439,7 @@ function updateAuthModeUI() {
   document.getElementById('tabLoginMode').classList.toggle('active', !isReg);
   document.getElementById('tabRegisterMode').classList.toggle('active', isReg);
   document.getElementById('authNameInput').classList.toggle('hidden', !isReg);
-  document.getElementById('authSubmitBtn').textContent = isReg ? '✨ Đăng ký & Vào Sảnh Online' : '🔑 Đăng nhập & Vào Sảnh Online';
+  document.getElementById('authSubmitBtn').textContent = isReg ? T('authSubmitReg') : T('authSubmitBtn');
   document.getElementById('authFormStatus').textContent = '';
 }
 document.getElementById('tabLoginMode').addEventListener('click', () => { authFormMode = 'login'; updateAuthModeUI(); });
@@ -1450,18 +1509,37 @@ document.getElementById('authSubmitBtn').addEventListener('click', async () => {
   }
 });
 
+const isCapacitorNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+if (fbAuth) {
+  getRedirectResult(fbAuth).then(res => {
+    if (res && res.user) {
+      pendingOpenOnlineLobby = false;
+      openOnlineLobby();
+    }
+  }).catch(() => {});
+}
+
 document.getElementById('googleLoginBtn').addEventListener('click', async () => {
-  if (!fbAuth) { document.getElementById('authFormStatus').textContent = 'Chưa khởi tạo Firebase Auth.'; return; }
+  if (!fbAuth) { document.getElementById('authFormStatus').textContent = 'Firebase Auth not ready.'; return; }
   const st = document.getElementById('authFormStatus');
-  st.textContent = '⏳ Đang mở đăng nhập Google...';
+  st.textContent = currentLang === 'vi' ? '⏳ Đang mở đăng nhập Google...' : '⏳ Opening Google Sign-In...';
   pendingOpenOnlineLobby = true;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
   try {
-    await signInWithPopup(fbAuth, new GoogleAuthProvider());
+    if (isCapacitorNative) {
+      await signInWithRedirect(fbAuth, provider);
+      return;
+    }
+    await signInWithPopup(fbAuth, provider);
   } catch (e) {
+    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+      try { await signInWithRedirect(fbAuth, provider); return; } catch (e2) { e = e2; }
+    }
     pendingOpenOnlineLobby = false;
-    if (e.code === 'auth/unauthorized-domain') st.textContent = '⚠️ Hãy thêm tên miền vào Firebase Auth → Authorized domains';
-    else if (e.code === 'auth/popup-closed-by-user') st.textContent = 'Bạn đã đóng cửa sổ đăng nhập.';
-    else st.textContent = '⚠️ Lỗi Google: ' + (e.code || e.message);
+    if (e.code === 'auth/unauthorized-domain') st.textContent = '⚠️ Add domain (localhost) in Firebase Auth → Authorized domains';
+    else if (e.code === 'auth/popup-closed-by-user') st.textContent = currentLang === 'vi' ? 'Bạn đã đóng cửa sổ đăng nhập.' : 'Sign-in window closed.';
+    else st.textContent = '⚠️ Google Error: ' + (e.code || e.message);
   }
 });
 
@@ -1564,9 +1642,9 @@ function renderLobbyWaitingPresence() {
   const entries = Object.values(lobbyOnlineRegistry || {}).filter(v => v && v.name && (now - (Number(v.ts) || now)) < 6 * 3600 * 1000);
   const waiting = entries.filter(v => v.status === 'lobby');
   const totalAll = entries.length;
-  cntEl.textContent = `🟢 Khu vực chờ: ${waiting.length} người • Tổng online: ${totalAll}`;
+  cntEl.textContent = T('waitingAreaCnt').replace('{w}', waiting.length).replace('{t}', totalAll);
   if (waiting.length === 0) {
-    listEl.innerHTML = '<span style="font-size:10.5px;opacity:.65">Chưa có ai ở khu vực chờ</span>';
+    listEl.innerHTML = `<span style="font-size:10.5px;opacity:.65">${T('noOneWaiting')}</span>`;
   } else {
     listEl.innerHTML = waiting.slice(0, 12).map(w => {
       const ev = getEvolution(w.level || 1);
@@ -1657,13 +1735,14 @@ function renderLobbyRooms() {
     const specCnt = getRoomSpectatorCount(rt.num);
     const isFull = cnt >= MAX_PLAYERS;
     const sprSrc = document.getElementById(rt.spr)?.src || '';
-    const statusTxt = isFull ? 'Đã đầy (5/5)' : cnt === 0 ? 'Trống — Vào làm Chủ' : `Đang chơi (${cnt}/5)`;
-    const specBtn = cnt > 0 ? `<button class="rcSpecBtn" data-spec-room="${rt.num}" type="button">👁️ Xem${specCnt > 0 ? ' (' + specCnt + ')' : ''}</button>` : '';
+    const statusTxt = isFull ? T('roomFull') : cnt === 0 ? T('roomEmpty') : T('roomPlaying').replace('{c}', cnt);
+    const specBtn = cnt > 0 ? `<button class="rcSpecBtn" data-spec-room="${rt.num}" type="button">👁️ ${T('watchWord')}${specCnt > 0 ? ' (' + specCnt + ')' : ''}</button>` : '';
+    const rTitle = getRoomTitle(rt);
     return `<div class="roomCard ${isFull ? 'full' : ''}" data-join-room="${rt.num}" style="background:${rt.bg}">
       <span class="rcBadge">P${rt.num}</span>
       <span class="rcCount">${cnt}/${MAX_PLAYERS}</span>
-      <img src="${sprSrc}" alt="${rt.title}">
-      <div class="rcName">${rt.title}</div>
+      <img src="${sprSrc}" alt="${rTitle}">
+      <div class="rcName">${rTitle}</div>
       <div class="rcStatus">${statusTxt}</div>
       ${specBtn}
     </div>`;
@@ -1696,10 +1775,10 @@ function renderLobbyRooms() {
     totalInRooms += cnt + specCnt;
     if (n >= 6 && cnt > 0) activeCustom.push({ num: n, cnt, specCnt, hostName: roomsRegistry[String(n)]?.hostName || 'Chủ phòng' });
   }
-  document.getElementById('lobbyOnlineCount').textContent = `🏰 Trong phòng Vịt Bay: ${totalInRooms} • Tối đa ${MAX_ROOMS} phòng`;
+  document.getElementById('lobbyOnlineCount').textContent = T('inVitBayRooms').replace('{c}', totalInRooms).replace('{m}', MAX_ROOMS);
 
   if (activeCustom.length === 0) {
-    customEl.innerHTML = '<span style="font-size:11.5px;color:#94a3b8">Chưa có phòng tự tạo nào (P6–P50). Khi 5 phòng chính đầy, bấm "Tạo Phòng Mới" ở trên!</span>';
+    customEl.innerHTML = `<span style="font-size:11.5px;color:#94a3b8">${T('noCustomRooms')}</span>`;
   } else {
     customEl.innerHTML = activeCustom.map(rm => {
       const full = rm.cnt >= MAX_PLAYERS;
@@ -1744,9 +1823,9 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
   });
 
   if (visibleMsgs.length === 0) {
-    box.innerHTML = '<div class="wcLine" style="opacity:.6">Chưa có tin nhắn mới (tin nhắn tự ẩn sau 15s)...</div>';
+    box.innerHTML = `<div class="wcLine" style="opacity:.6">${T('noWorldMsg')}</div>`;
     const inRoomWorldBox = document.getElementById('inRoomWorldMessages');
-    if (inRoomWorldBox) inRoomWorldBox.innerHTML = '<div class="chatLine" style="opacity:.6">Chưa có tin Thế Giới mới (tự ẩn sau 15s)...</div>';
+    if (inRoomWorldBox) inRoomWorldBox.innerHTML = `<div class="chatLine" style="opacity:.6">${T('noWorldMsg')}</div>`;
     return;
   }
 
@@ -1755,13 +1834,18 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
     const inviteBtn = m.roomNum
       ? `<button class="wcInviteBtn" data-wc-join="${m.roomNum}">Vào P${m.roomNum}</button>`
       : '';
-    const addBtn = (m.name && m.name !== onlineProfile.name)
-      ? `<button class="wcAddFriendBtn" data-wc-friend="${escapeHtml(m.name)}" data-wc-lv="${m.level || 1}">+Bạn</button>`
+    if (m.name && isUserBlocked(m.name)) return '';
+    const isOther = (m.name && m.name !== onlineProfile.name);
+    const addBtn = isOther
+      ? `<button class="wcAddFriendBtn" data-wc-friend="${escapeHtml(m.name)}" data-wc-lv="${m.level || 1}">+</button><button class="wcAddFriendBtn" style="border-color:#fca5a5;color:#fca5a5" data-wc-report="${escapeHtml(m.name)}" data-wc-rtxt="${escapeHtml((m.text || '').slice(0, 60))}" title="Report">🚩</button><button class="wcAddFriendBtn" style="border-color:#94a3b8;color:#cbd5e1" data-wc-block="${escapeHtml(m.name)}" title="Block">🚫</button>`
       : '';
     const remain = Math.max(1, Math.ceil((15000 - (now - (Number(m._seenAt || m.ts) || now))) / 1000));
     const fadeOpacity = remain <= 3 ? (0.4 + remain * 0.2) : 1;
     if (m.isSystem) {
-      return `<div class="wcLine" style="opacity:${fadeOpacity}"><span class="wcSysTag">🔔 ONLINE</span><span class="wcSysText">${escapeHtml(m.text || '')}</span></div>`;
+      const sysDisplay = (m.sysType === 'welcome' && m.sysName)
+        ? T(m.sysAdmin ? 'welcomeAdminMsg' : 'welcomePlayerMsg').replace('{name}', m.sysName).replace('{lv}', m.sysLv || 1)
+        : (m.text || '');
+      return `<div class="wcLine" style="opacity:${fadeOpacity}"><span class="wcSysTag">🔔 ONLINE</span><span class="wcSysText">${escapeHtml(sysDisplay)}</span></div>`;
     }
     const admBadge = m.isAdmin ? '<span class="admTag">ADM</span>' : '';
     const nameCol = m.isAdmin ? '#f87171' : '#7dd3fc';
@@ -1804,6 +1888,12 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
   box.querySelectorAll('[data-wc-friend]').forEach(btn => {
     btn.addEventListener('click', () => addFriend(btn.dataset.wcFriend, parseInt(btn.dataset.wcLv, 10) || 1));
   });
+  box.querySelectorAll('[data-wc-report]').forEach(btn => {
+    btn.addEventListener('click', () => reportUserContent(btn.dataset.wcReport, btn.dataset.wcRtxt || ''));
+  });
+  box.querySelectorAll('[data-wc-block]').forEach(btn => {
+    btn.addEventListener('click', () => blockUserByName(btn.dataset.wcBlock));
+  });
 }
 
 // Tự động dọn tin nhắn quá 15 giây mỗi 1 giây
@@ -1823,14 +1913,16 @@ function announcePlayerOnlineWorldChat() {
   welcomedOnlineUid = uidKey;
   const pName = onlineProfile.name || 'Người chơi';
   const pLv = isAdmin ? adminMorphLevel : (onlineProfile.level || 1);
-  const msgText = isAdmin
-    ? `👑 Chào mừng Quản Trị Viên [ADM] ${pName} vừa online!`
-    : `🎉 Chào mừng người chơi ${pName} (Lv.${pLv}) vừa online!`;
+  const msgText = T(isAdmin ? 'welcomeAdminMsg' : 'welcomePlayerMsg').replace('{name}', pName).replace('{lv}', pLv);
   const payload = {
-    name: 'Hệ thống',
+    name: 'System',
     level: pLv,
     isAdmin: false,
     isSystem: true,
+    sysType: 'welcome',
+    sysAdmin: !!isAdmin,
+    sysName: pName,
+    sysLv: pLv,
     text: msgText,
     roomNum: null,
     ts: Date.now()
@@ -1849,7 +1941,7 @@ function announcePlayerOnlineWorldChat() {
 }
 
 function sendWorldChatMessage(text, roomNum = null) {
-  const clean = text.trim().slice(0, 80);
+  const clean = filterProfanity(text.trim().slice(0, 80));
   if (!clean) return;
   const payload = {
     name: onlineProfile.name || 'Người chơi',
@@ -1958,7 +2050,7 @@ function renderFriendsModal() {
     inRoomWrap.classList.remove('hidden');
     inRoomDiv.innerHTML = others.map(p => `<div class="friendRow">
       <span>${getEvolution(p.level || 1).icon} <b>${escapeHtml(p.name)}</b> (Lv.${p.level || 1})</span>
-      <button class="miniBtn gold" data-add-room-fr="${escapeHtml(p.name)}" data-add-room-lv="${p.level || 1}">➕ Kết bạn</button>
+      <button class="miniBtn gold" data-add-room-fr="${escapeHtml(p.name)}" data-add-room-lv="${p.level || 1}">${T('btnAddFriendSubmit')}</button>
     </div>`).join('');
     inRoomDiv.querySelectorAll('[data-add-room-fr]').forEach(btn => {
       btn.addEventListener('click', () => addFriend(btn.dataset.addRoomFr, parseInt(btn.dataset.addRoomLv, 10) || 1));
@@ -1970,16 +2062,16 @@ function renderFriendsModal() {
   const listEl = document.getElementById('friendsListContainer');
   const friends = onlineProfile.friends || [];
   if (friends.length === 0) {
-    listEl.innerHTML = '<div class="empty">Chưa có bạn bè nào. Hãy nhập tên hoặc bấm +Bạn trên Kênh Thế Giới!</div>';
+    listEl.innerHTML = `<div class="empty">${T('noFriendsYet')}</div>`;
     return;
   }
   listEl.innerHTML = friends.map(f => {
     const roomNum = findFriendCurrentRoom(f.name);
     const statusHtml = roomNum
-      ? `<span style="color:#6ee7b7;font-size:11px">🟢 Đang ở P${roomNum}</span>`
-      : `<span style="color:#94a3b8;font-size:11px">⚪ Sảnh / Ngoại tuyến</span>`;
+      ? `<span style="color:#6ee7b7;font-size:11px">🟢 ${T('inRoomPrefix')} P${roomNum}</span>`
+      : `<span style="color:#94a3b8;font-size:11px">⚪ ${T('lobbyOrOffline')}</span>`;
     const joinBtn = roomNum && (!inRoom || myRoomNum !== roomNum)
-      ? `<button class="miniBtn" data-join-fr-room="${roomNum}">Vào P${roomNum}</button>`
+      ? `<button class="miniBtn" data-join-fr-room="${roomNum}">${T('joinWord')} P${roomNum}</button>`
       : '';
     return `<div class="friendRow" style="flex-wrap:wrap;gap:6px">
       <div>
@@ -1987,8 +2079,8 @@ function renderFriendsModal() {
         ${statusHtml}
       </div>
       <div style="display:flex;gap:4px;flex-wrap:wrap">
-        <button class="miniBtn" data-dm-fr="${escapeHtml(f.name)}">💬 Nhắn</button>
-        <button class="miniBtn gold" data-inv-fr="${escapeHtml(f.name)}">📨 Mời phòng</button>
+        <button class="miniBtn" data-dm-fr="${escapeHtml(f.name)}">💬 ${T('chatWord')}</button>
+        <button class="miniBtn gold" data-inv-fr="${escapeHtml(f.name)}">${T('friendDmInviteBtn')}</button>
         ${joinBtn}
         <button class="miniBtn red" data-del-fr="${escapeHtml(f.name)}">✕</button>
       </div>
@@ -2185,9 +2277,7 @@ function openFriendsModal() {
 }
 document.getElementById('lobbyFriendsBtn').addEventListener('click', openFriendsModal);
 document.getElementById('btnInRoomFriends').addEventListener('click', openFriendsModal);
-document.getElementById('uiFriendsBtn').addEventListener('click', openFriendsModal);
 document.getElementById('menuFriendsBtn').addEventListener('click', openFriendsModal);
-document.getElementById('uiSkinBtn').addEventListener('click', openEvolutionModal);
 document.getElementById('lobbySkinBtn').addEventListener('click', openEvolutionModal);
 document.getElementById('menuSkinBtn').addEventListener('click', openEvolutionModal);
 document.getElementById('friendsCloseBtn').addEventListener('click', () => document.getElementById('friendsPanel').classList.remove('show'));
@@ -2209,6 +2299,7 @@ function openOnlineLobby() {
   updateLobbyPresence('lobby');
   startFriendInboxListener();
   renderLobbyWaitingPresence();
+  checkUgcTermsConsent();
   renderCaroLobbyList();
   renderChessLobbyList();
   renderXiangqiLobbyList();
@@ -2455,14 +2546,14 @@ function updateStartOverlay() {
   const specBadgePart = (gameMode === 'online' && specCnt > 0) ? ` • 👁️ ${specCnt}` : '';
   badge.textContent = inRoom
     ? (gameMode === 'online'
-        ? (isSpectator ? `👁️ Xem P${myRoomNum} (${cntInRoom}/5 • 👁️ ${Math.max(1, specCnt)})` : `🌐 P${myRoomNum} (${cntInRoom}/5${specBadgePart}) ${isHost ? '👑' : ''}`)
+        ? (isSpectator ? `👁️ ${T('watchWord')} P${myRoomNum} (${cntInRoom}/5 • 👁️ ${Math.max(1, specCnt)})` : `🌐 P${myRoomNum} (${cntInRoom}/5${specBadgePart}) ${isHost ? '👑' : ''}`)
         : `🎮 Offline x30 • Lv.${offlineProfile.level}`)
     : `${getEvolution(getEffectiveSkinLevel(profileViewMode)).icon} Lv.${prof.level}`;
 
   const specBannerEl = document.getElementById('spectatorBanner');
   if (specBannerEl) {
     specBannerEl.classList.toggle('hidden', !(inRoom && isSpectator && !isMenu));
-    specBannerEl.textContent = `👁️ Khán giả (Đang xem: ${Math.max(1, specCnt)} người)`;
+    specBannerEl.textContent = T('spectatorCountBanner').replace('{c}', Math.max(1, specCnt));
   }
 
   const myBird = isSpectator ? null : (snap.birds || [])[myBirdIndex];
@@ -2488,7 +2579,7 @@ function updateStartOverlay() {
           btn.textContent = `${sk.icon} ${Math.ceil(cdVal)}s`;
         } else {
           btn.classList.remove('onCd');
-          btn.textContent = `${sk.icon} ${sk.name} (${skillHotkeys[si]})`;
+          btn.textContent = `${sk.icon} ${getSkillName(sk)} (${skillHotkeys[si]})`;
         }
       }
     }
@@ -2507,7 +2598,7 @@ function updateStartOverlay() {
     document.getElementById('gameStartBtn').classList.toggle('hidden', !isHost);
     document.getElementById('gameStartHint').classList.toggle('hidden', isHost);
     inviteBar.classList.toggle('hidden', gameMode !== 'online');
-    document.getElementById('roomCodeLabel').textContent = `Mã phòng: P${myRoomNum} (${cntInRoom}/5)`;
+    document.getElementById('roomCodeLabel').textContent = `${T('roomCodeWord')}: P${myRoomNum} (${cntInRoom}/5)`;
 
     leaveBtn.style.top = 'auto'; leaveBtn.style.bottom = '12px'; leaveBtn.style.right = '12px';
     leaveBtn.classList.remove('hidden');
@@ -3370,10 +3461,10 @@ function saveMyScore(name, score, survivalTime, level = 1) {
 }
 function renderLeaderboardRows(entries, isOfflineFallback = false) {
   const table = document.getElementById('lbTable');
-  document.getElementById('lbSub').textContent = isOfflineFallback ? 'Bảng xếp hạng cục bộ (từ cao đến thấp)' : 'Top 10 toàn cầu (từ cao đến thấp)';
+  document.getElementById('lbSub').textContent = isOfflineFallback ? T('lbSubLocal') : T('lbSubGlobal');
   const top10 = normalizeAndSortTop10(entries);
-  if (top10.length === 0) { table.innerHTML = '<tr><td class="empty" colspan="3">Chưa có ai ghi điểm vào Top 10</td></tr>'; return; }
-  const head = '<thead><tr><th>Hạng / Người chơi</th><th style="text-align:right">Sinh tồn</th><th>Điểm</th></tr></thead>';
+  if (top10.length === 0) { table.innerHTML = `<tr><td class="empty" colspan="3">${T('lbEmpty')}</td></tr>`; return; }
+  const head = `<thead><tr><th>${T('lbColPlayer')}</th><th style="text-align:right">${T('lbColTime')}</th><th>${T('lbColScore')}</th></tr></thead>`;
   const body = top10.map((e, i) => {
     const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
     const evo = getEvolution(e.level || 1);
@@ -3385,7 +3476,7 @@ async function loadLeaderboardOnline() {
   const table = document.getElementById('lbTable');
   const localEntries = getLocalLeaderboard();
   if (!fbDb) { renderLeaderboardRows(localEntries, true); return; }
-  table.innerHTML = '<tr><td class="empty" colspan="3">Đang tải bảng xếp hạng...</td></tr>';
+  table.innerHTML = `<tr><td class="empty" colspan="3">${T('lbLoading')}</td></tr>`;
   try {
     let snapshot;
     try { snapshot = await get(ref(fbDb, 'leaderboard')); }
@@ -3403,18 +3494,18 @@ function openEvolutionModal() {
   const effSkinLv = getEffectiveSkinLevel(activeMode);
   const curEvo = getEvolution(effSkinLv);
   const isAuto = !(prof.skinLevel && prof.skinLevel > 0);
-  document.getElementById('evoSub').innerHTML = `Chế độ <b>${activeMode === 'offline' ? 'Offline' : 'Online'}</b> (Lv.${prof.level}) — Ngoại hình hiện tại: <b>${curEvo.icon} ${curEvo.name}</b> ${!isAuto ? '<button id="btnAutoSkinReset" class="miniBtn" style="margin-left:6px">🔄 Theo cấp</button>' : ''}<br><span style="opacity:.75;font-size:11px">Chọn ngoại hình đã mở khóa — đi kèm trọn bộ thuộc tính & Skill của sinh vật đó (giữ nguyên cấp độ hiện tại)</span>`;
+  document.getElementById('evoSub').innerHTML = `${T('modeWord')} <b>${activeMode === 'offline' ? 'Offline' : 'Online'}</b> (Lv.${prof.level}) — ${T('currentSkinWord')}: <b>${curEvo.icon} ${getEvoName(curEvo)}</b> ${!isAuto ? `<button id="btnAutoSkinReset" class="miniBtn" style="margin-left:6px">${T('autoByLvBtn')}</button>` : ''}<br><span style="opacity:.75;font-size:11px">${T('evoSubHint')}</span>`;
   document.getElementById('evoList').innerHTML = EVOLUTIONS.map(ev => {
     const unlocked = isAdmin || (prof.level >= ev.minLv);
     const isCur = curEvo.id === ev.id;
     const cls = isCur ? 'evoRow current' : unlocked ? 'evoRow unlocked' : 'evoRow';
     const actionHtml = isCur
-      ? `<span style="font-size:11px;font-weight:800;color:#ffe066">✅ Đang mặc</span>`
+      ? `<span style="font-size:11px;font-weight:800;color:#ffe066">${T('equippedBadge')}</span>`
       : unlocked
-        ? `<button class="miniBtn gold" data-pick-skin="${ev.minLv}">✨ Chọn</button>`
+        ? `<button class="miniBtn gold" data-pick-skin="${ev.minLv}">${T('pickSkinBtn')}</button>`
         : `<span style="font-size:11px;font-weight:700;color:#94a3b8">🔒 Lv.${ev.minLv}</span>`;
-    const skHtml = (ev.skills || []).map((sk, si) => `<div style="font-size:10.5px;color:#fde047;margin-top:2px">⚡ [S${si+1}] ${sk.icon} <b>${sk.name}</b> (${sk.cd}s): ${sk.desc}</div>`).join('');
-    return `<div class="${cls}"><span class="evoLv">Lv.${ev.minLv}</span><div style="flex:1"><div style="font-weight:700">${ev.icon} ${ev.name}</div><div style="font-size:11px;opacity:.7">${ev.desc}</div>${skHtml}</div>${actionHtml}</div>`;
+    const skHtml = (ev.skills || []).map((sk, si) => `<div style="font-size:10.5px;color:#fde047;margin-top:2px">⚡ [S${si+1}] ${sk.icon} <b>${getSkillName(sk)}</b> (${sk.cd}s): ${getSkillDesc(sk)}</div>`).join('');
+    return `<div class="${cls}"><span class="evoLv">Lv.${ev.minLv}</span><div style="flex:1"><div style="font-weight:700">${ev.icon} ${getEvoName(ev)}</div><div style="font-size:11px;opacity:.7">${getEvoDesc(ev)}</div>${skHtml}</div>${actionHtml}</div>`;
   }).join('');
   document.getElementById('evoList').querySelectorAll('[data-pick-skin]').forEach(btn => {
     btn.addEventListener('click', () => selectBirdSkin(parseInt(btn.dataset.pickSkin, 10), activeMode));
@@ -4099,8 +4190,8 @@ function drawDynamicScenery(t, dist, dayTime) {
   if (inRoom) {
     ctx.save();
     ctx.font = 'bold 10.5px system-ui'; ctx.textAlign = 'right';
-    const dayIcon = nightAmt > 0.55 ? '🌙 Đêm' : (nightAmt > 0.2 ? '🌅 Chiều' : '☀️ Ngày');
-    const lbl = `${biome.name} • ${dayIcon}`;
+    const dayIcon = nightAmt > 0.55 ? `🌙 ${T('nightWord')}` : (nightAmt > 0.2 ? `🌅 ${T('sunsetWord')}` : `☀️ ${T('dayWord')}`);
+    const lbl = `${getBiomeName(biome)} • ${dayIcon}`;
     const tw = ctx.measureText(lbl).width + 14;
     ctx.fillStyle = 'rgba(10,18,34,.48)';
     ctx.beginPath(); ctx.roundRect(W - tw - 8, H - GROUND - 24, tw, 19, 8); ctx.fill();
@@ -4317,9 +4408,9 @@ function render() {
 
     ctx.fillStyle = '#fde047'; ctx.font = '800 10.5px system-ui'; ctx.textAlign = 'left';
     const specCntHud = Number(snap.spectatorCount) || 0;
-    ctx.fillText(specCntHud > 0 ? `🏆 BXH • 👁️${specCntHud}` : '🏆 BXH PHÒNG', bx + 8, by + 13);
+    ctx.fillText(specCntHud > 0 ? `🏆 ${T('roomTopShort')} • 👁️${specCntHud}` : `🏆 ${T('roomTopFull')}`, bx + 8, by + 13);
     ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'right';
-    ctx.fillText('ĐIỂM', bx + bw - 8, by + 13);
+    ctx.fillText(T('scoreUpper'), bx + bw - 8, by + 13);
 
     let y = by + headH + 12;
     for (let idx = 0; idx < sorted.length; idx++) {
@@ -4446,7 +4537,7 @@ document.getElementById('chatModeRoomBtn').addEventListener('click', () => setIn
 document.getElementById('chatModeWorldBtn').addEventListener('click', () => setInRoomChatChannel('world'));
 
 function sendChat() {
-  const text = chatInput.value.trim(); if (!text) return;
+  const text = filterProfanity(chatInput.value.trim()); if (!text) return;
   initAudio(); chatInput.value = '';
   if (inRoomChatChannel === 'world' && gameMode === 'online') {
     sendWorldChatMessage(text);
@@ -4464,7 +4555,7 @@ const chatBoxEl = document.getElementById('chatBox');
 const chatToggleBtn = document.getElementById('chatToggleBtn');
 chatToggleBtn.addEventListener('click', () => {
   const isCollapsed = chatBoxEl.classList.toggle('collapsed');
-  chatToggleBtn.textContent = isCollapsed ? '💬 Chat' : '💬 Thu gọn';
+  chatToggleBtn.textContent = isCollapsed ? '💬 Chat' : T('chatCollapse');
 });
 
 /* =========================================================
@@ -4626,6 +4717,7 @@ let activeCaroData = null;
 let activeCaroUnsub = null;
 let caroMyKey = '';
 let caroBotTimer = null;
+let caroBotBusy = false;
 
 const caroCanvas = document.getElementById('caroCanvas');
 const caroCtx = caroCanvas.getContext('2d');
@@ -4634,7 +4726,7 @@ function renderCaroThemeButtons() {
   const row = document.getElementById('caroThemeRow');
   if (!row) return;
   row.innerHTML = CARO_THEMES.map((th, idx) =>
-    `<button class="caroThemeBtn ${idx === caroThemeIdx ? 'active' : ''}" data-caro-th="${idx}" type="button">${th.name}</button>`
+    `<button class="caroThemeBtn ${idx === caroThemeIdx ? 'active' : ''}" data-caro-th="${idx}" type="button">${getBoardThemeName(th)}</button>`
   ).join('');
   row.querySelectorAll('[data-caro-th]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -4651,9 +4743,12 @@ function renderCaroLobbyList() {
   const cntEl = document.getElementById('caroOnlineCount');
   if (!listEl || !cntEl) return;
   const entries = Object.entries(caroRoomsRegistry || {}).filter(([, r]) => r && (r.p1 || (r.p2 && !r.p2.isBot)));
-  cntEl.textContent = `${entries.length} phòng đang mở`;
+  const totalBoardRooms = entries.length
+    + Object.values(chessRoomsRegistry || {}).filter(r => r && (r.p1 || (r.p2 && !r.p2.isBot))).length
+    + Object.values(xiangqiRoomsRegistry || {}).filter(r => r && (r.p1 || (r.p2 && !r.p2.isBot))).length;
+  cntEl.textContent = T('openTablesCnt').replace('{c}', totalBoardRooms);
   if (entries.length === 0) {
-    listEl.innerHTML = '<span style="font-size:11px;color:#94a3b8">Chưa có bàn Cờ Caro nào — bấm nút trên để tự tạo bàn (có thể gọi Bot hoặc chờ người)!</span>';
+    listEl.innerHTML = `<span style="font-size:11px;color:#94a3b8">${T('noCaroTables')}</span>`;
     return;
   }
   listEl.innerHTML = entries.map(([rid, r]) => {
@@ -4807,6 +4902,7 @@ async function joinCaroRoom(roomId, asSpectator = false) {
 
 async function leaveCaroRoom(backToLobby = true) {
   if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
+  caroBotBusy = false;
   if (activeCaroUnsub) { try { activeCaroUnsub(); } catch (e) {} activeCaroUnsub = null; }
   const rid = activeCaroRoomId;
   const role = activeCaroRole;
@@ -4917,6 +5013,7 @@ function computeCaroBotMove(boardMap) {
 }
 
 function scheduleCaroBotMoveIfNeeded() {
+  if (caroBotBusy) return;
   if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
   if (!activeCaroRoomId || !activeCaroData || !fbDb) return;
   if (activeCaroRole !== 'X') return;
@@ -4924,27 +5021,32 @@ function scheduleCaroBotMoveIfNeeded() {
   if (!d.started || d.winner || !d.p2 || !d.p2.isBot || d.turn !== 'O') return;
   caroBotTimer = setTimeout(async () => {
     caroBotTimer = null;
-    if (!activeCaroRoomId || !activeCaroData || activeCaroRole !== 'X') return;
+    if (caroBotBusy || !activeCaroRoomId || !activeCaroData || activeCaroRole !== 'X') return;
     const cur = activeCaroData;
     if (!cur.started || cur.winner || !cur.p2 || !cur.p2.isBot || cur.turn !== 'O') return;
     const board = { ...(cur.board || {}) };
     const mv = computeCaroBotMove(board);
     const key = `${mv.r}_${mv.c}`;
     if (board[key]) return;
+    caroBotBusy = true;
     board[key] = 'O';
     const winLine = checkCaroWin(board, mv.r, mv.c, 'O');
     try {
       beep(680, .06, 'sine', .07);
-      await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board/${key}`), 'O');
-      await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), { r: mv.r, c: mv.c });
+      const patch = {};
+      patch[`board/${key}`] = 'O';
+      patch['lastMove'] = { r: mv.r, c: mv.c };
       if (winLine) {
-        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), 'O');
-        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), winLine);
+        patch['winner'] = 'O';
+        patch['winLine'] = winLine;
+        patch['turn'] = 'X';
         beep(320, .2, 'sawtooth', .09);
       } else {
-        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+        patch['turn'] = 'X';
       }
+      await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch);
     } catch (e) {}
+    finally { caroBotBusy = false; }
   }, 420);
 }
 
@@ -4952,27 +5054,23 @@ function updateCaroUI() {
   if (!activeCaroData) return;
   const d = activeCaroData;
   const specCnt = d.spectators ? Object.keys(d.spectators).length : 0;
-  const roleTag = activeCaroRole === 'spec' ? ' (Khán giả)' : (activeCaroRole === 'req' ? ' (Chờ duyệt)' : (activeCaroRole === 'X' ? ' (Chủ phòng)' : ''));
-  document.getElementById('caroRoomTitle').textContent = `♟️ Bàn Cờ Caro ${activeCaroRoomId}${roleTag}`;
-  document.getElementById('caroSpecBadge').textContent = `👁️ Khán giả: ${specCnt}`;
+  const roleTag = activeCaroRole === 'spec' ? ` (${T('spectatorWord')})` : (activeCaroRole === 'req' ? ` (${T('rolePending')})` : (activeCaroRole === 'X' ? ` (${T('roleHost')})` : ''));
+  document.getElementById('caroRoomTitle').textContent = `♟️ ${T('caroTableWord')} ${activeCaroRoomId}${roleTag}`;
+  document.getElementById('caroSpecBadge').textContent = `👁️ ${T('spectatorWord')}: ${specCnt}`;
 
   const p1El = document.getElementById('caroP1Pill');
   const p2El = document.getElementById('caroP2Pill');
-  p1El.textContent = d.p1 ? `👑❌ ${d.p1.name}` : '❌ Chờ chủ phòng...';
-  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⭕'} ${d.p2.name}` : '⭕ Chờ đối thủ...';
+  p1El.textContent = d.p1 ? `👑❌ ${d.p1.name}` : `❌ ${T('waitHost')}`;
+  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⭕'} ${d.p2.name}` : `⭕ ${T('waitOpponent')}`;
   p1El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'X' ? ' turnX' : '');
   p2El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'O' ? ' turnO' : '');
 
-  // Thanh yêu cầu vào phòng (chỉ hiện cho Chủ phòng khi có người xin vào lúc đang chơi với Bot)
   const reqBar = document.getElementById('caroJoinReqBar');
   const reqTxt = document.getElementById('caroJoinReqText');
   const hasPendingReq = (activeCaroRole === 'X' && d.joinRequest && d.joinRequest.status === 'pending');
   reqBar.classList.toggle('hidden', !hasPendingReq);
-  if (hasPendingReq) {
-    reqTxt.textContent = `🙋 ${d.joinRequest.name} muốn vào chơi cùng (kết thúc ván Bot)?`;
-  }
+  if (hasPendingReq) reqTxt.textContent = T('joinReqPrompt').replace('{name}', d.joinRequest.name);
 
-  // Nút Gọi Bot & Nút Chủ phòng Bắt đầu
   const startBtn = document.getElementById('caroStartBtn');
   const botBtn = document.getElementById('caroCallBotBtn');
   const remBtn = document.getElementById('caroRematchBtn');
@@ -4986,38 +5084,30 @@ function updateCaroUI() {
   startBtn.classList.toggle('hidden', !(isHostX && hasHumanP2 && !d.started));
 
   if (activeCaroRole === 'req') {
-    stEl.textContent = '🙋 Đã gửi yêu cầu vào chơi — Đang chờ chủ phòng chọn OK / Từ chối...';
+    stEl.textContent = T('reqWaitingHost');
     remBtn.classList.add('hidden');
   } else if (d.winner) {
     const wName = d.winner === 'X' ? (d.p1?.name || 'X') : (d.p2?.name || 'O');
-    stEl.textContent = `🏆 ${d.winner === 'X' ? '❌' : '⭕'} ${wName} CHIẾN THẮNG!`;
+    stEl.textContent = `🏆 ${d.winner === 'X' ? '❌' : '⭕'} ${wName} ${T('winsWord')}!`;
     remBtn.classList.toggle('hidden', !isHostX);
   } else if (!d.p1 || !d.p2) {
-    stEl.textContent = isHostX
-      ? '⏳ Đang chờ người chơi khác — hoặc bấm "🤖 Gọi Bot chơi cùng"!'
-      : '⏳ Đang chờ đủ 2 người chơi...';
+    stEl.textContent = isHostX ? T('waitOrBotHint').replace('{btn}', T('caroCallBotBtn')) : T('waitTwoPlayers');
     remBtn.classList.add('hidden');
   } else if (!d.started) {
-    stEl.textContent = isHostX
-      ? `✅ ${d.p2.name} đã sẵn sàng! Hãy ấn "▶ Bắt đầu trận đấu".`
-      : `⏳ Đã đủ 2 người — Chờ chủ phòng ${d.p1.name} ấn Bắt đầu...`;
+    stEl.textContent = isHostX ? T('hostPressStart').replace('{name}', d.p2.name) : T('waitHostStart').replace('{name}', d.p1.name);
     remBtn.classList.add('hidden');
   } else {
     const curName = d.turn === 'X' ? d.p1.name : d.p2.name;
     const isMyTurn = (activeCaroRole === d.turn);
-    if (hasBotP2 && d.turn === 'O') {
-      stEl.textContent = '🤖 Bot Caro đang suy nghĩ nước đi...';
-    } else {
-      stEl.textContent = isMyTurn ? `✨ Đến lượt bạn (${d.turn === 'X' ? '❌' : '⭕'})!` : `⏱️ Đang chờ lượt của ${d.turn === 'X' ? '❌' : '⭕'} ${curName}...`;
-    }
+    if (hasBotP2 && d.turn === 'O') stEl.textContent = T('botThinking');
+    else stEl.textContent = isMyTurn ? T('yourTurn').replace('{sym}', d.turn === 'X' ? '❌' : '⭕') : T('oppTurn').replace('{name}', `${d.turn === 'X' ? '❌' : '⭕'} ${curName}`);
     remBtn.classList.add('hidden');
   }
 
-  // Render chat trong phòng Caro
   const chatBox = document.getElementById('caroChatMessages');
   const chats = d.chat ? Object.values(d.chat).slice(-20) : [];
   if (chats.length === 0) {
-    chatBox.innerHTML = '<div class="chatLine" style="opacity:.6">Chưa có tin nhắn trong bàn Caro...</div>';
+    chatBox.innerHTML = `<div class="chatLine" style="opacity:.6">${T('noTableChat')}</div>`;
   } else {
     chatBox.innerHTML = chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('');
     chatBox.scrollTop = chatBox.scrollHeight;
@@ -5188,15 +5278,17 @@ caroCanvas.addEventListener('click', async e => {
   const nextTurn = activeCaroRole === 'X' ? 'O' : 'X';
 
   beep(activeCaroRole === 'X' ? 560 : 680, .06, 'sine', .07);
-  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board/${key}`), activeCaroRole);
-  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), { r, c });
+  const patch = {};
+  patch[`board/${key}`] = activeCaroRole;
+  patch['lastMove'] = { r, c };
   if (winLine) {
-    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), activeCaroRole);
-    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), winLine);
+    patch['winner'] = activeCaroRole;
+    patch['winLine'] = winLine;
     beep(980, .18, 'triangle', .1);
   } else {
-    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), nextTurn);
+    patch['turn'] = nextTurn;
   }
+  await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch);
 });
 
 // Chủ phòng bấm Gọi Bot chơi cùng
@@ -5445,7 +5537,7 @@ const chessCtx = chessCanvas.getContext('2d');
 function renderChessThemeButtons() {
   const row = document.getElementById('chessThemeRow');
   if (!row) return;
-  row.innerHTML = CHESS_THEMES.map((th, i) => `<button class="caroThemeBtn ${i === chessThemeIdx ? 'active' : ''}" data-ch-th="${i}" type="button">${th.name}</button>`).join('');
+  row.innerHTML = CHESS_THEMES.map((th, i) => `<button class="caroThemeBtn ${i === chessThemeIdx ? 'active' : ''}" data-ch-th="${i}" type="button">${getBoardThemeName(th)}</button>`).join('');
   row.querySelectorAll('[data-ch-th]').forEach(btn => btn.addEventListener('click', () => {
     chessThemeIdx = parseInt(btn.dataset.chTh, 10) || 0;
     lsSet('chim_chess_theme', String(chessThemeIdx));
@@ -5607,10 +5699,9 @@ function scheduleChessBotMove() {
     let winner = '';
     if (nextOppMoves.length === 0) winner = isChessKingInCheck(nb, 'w') ? 'b' : 'draw';
     beep(540, .06, 'sine', .07);
-    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), nb);
-    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), mv);
-    if (winner) await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), winner);
-    else await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+    const patch = { board: nb, lastMove: mv, turn: 'w' };
+    if (winner) patch.winner = winner;
+    await update(ref(fbDb, `rooms/_chess/${activeChessRoomId}`), patch);
   }, 460);
 }
 
@@ -5618,45 +5709,45 @@ function updateChessUI() {
   if (!activeChessData) return;
   const d = activeChessData;
   const specCnt = d.spectators ? Object.keys(d.spectators).length : 0;
-  const roleTag = activeChessRole === 'spec' ? ' (Khán giả)' : (activeChessRole === 'req' ? ' (Chờ duyệt)' : (activeChessRole === 'w' ? ' (Trắng)' : ' (Đen)'));
-  document.getElementById('chessRoomTitle').textContent = `♔ Bàn Cờ Vua ${activeChessRoomId}${roleTag}`;
-  document.getElementById('chessSpecBadge').textContent = `👁️ Khán giả: ${specCnt}`;
+  const roleTag = activeChessRole === 'spec' ? ` (${T('spectatorWord')})` : (activeChessRole === 'req' ? ` (${T('rolePending')})` : (activeChessRole === 'w' ? ` (${T('roleWhite')})` : ` (${T('roleBlack')})`));
+  document.getElementById('chessRoomTitle').textContent = `♔ ${T('chessTableWord')} ${activeChessRoomId}${roleTag}`;
+  document.getElementById('chessSpecBadge').textContent = `👁️ ${T('spectatorWord')}: ${specCnt}`;
   const p1El = document.getElementById('chessP1Pill'), p2El = document.getElementById('chessP2Pill');
-  p1El.textContent = d.p1 ? `👑⬜ ${d.p1.name}` : '⬜ Chờ chủ phòng...';
-  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⬛'} ${d.p2.name}` : '⬛ Chờ đối thủ...';
+  p1El.textContent = d.p1 ? `👑⬜ ${d.p1.name}` : `⬜ ${T('waitHost')}`;
+  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⬛'} ${d.p2.name}` : `⬛ ${T('waitOpponent')}`;
   p1El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'w' ? ' turnX' : '');
   p2El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'b' ? ' turnO' : '');
 
   const reqBar = document.getElementById('chessJoinReqBar');
   const hasReq = (activeChessRole === 'w' && d.joinRequest && d.joinRequest.status === 'pending');
   reqBar.classList.toggle('hidden', !hasReq);
-  if (hasReq) document.getElementById('chessJoinReqText').textContent = `🙋 ${d.joinRequest.name} muốn vào chơi Cờ Vua?`;
+  if (hasReq) document.getElementById('chessJoinReqText').textContent = T('joinReqPrompt').replace('{name}', d.joinRequest.name);
 
   const isHostW = activeChessRole === 'w';
   document.getElementById('chessCallBotBtn').classList.toggle('hidden', !(isHostW && !d.p2));
   document.getElementById('chessStartBtn').classList.toggle('hidden', !(isHostW && d.p2 && !d.p2.isBot && !d.started));
   const remBtn = document.getElementById('chessRematchBtn'), stEl = document.getElementById('chessStatusText');
 
-  if (activeChessRole === 'req') { stEl.textContent = '🙋 Đang chờ chủ phòng chọn OK / Từ chối...'; remBtn.classList.add('hidden'); }
+  if (activeChessRole === 'req') { stEl.textContent = T('reqWaitingHost'); remBtn.classList.add('hidden'); }
   else if (d.winner) {
-    stEl.textContent = d.winner === 'draw' ? '🤝 HÒA CỜ!' : `🏆 ${d.winner === 'w' ? (d.p1?.name || 'Trắng') : (d.p2?.name || 'Đen')} CHIẾU HẾT!`;
+    stEl.textContent = d.winner === 'draw' ? `🤝 ${T('drawWord')}!` : `🏆 ${d.winner === 'w' ? (d.p1?.name || T('roleWhite')) : (d.p2?.name || T('roleBlack'))} ${T('checkmateWord')}!`;
     remBtn.classList.toggle('hidden', !isHostW);
   } else if (!d.p1 || !d.p2) {
-    stEl.textContent = isHostW ? '⏳ Chờ đối thủ hoặc bấm "🤖 Gọi Bot Cờ Vua"!' : '⏳ Đang chờ đủ 2 người...';
+    stEl.textContent = isHostW ? T('waitOrBotHint').replace('{btn}', T('chessCallBotBtn')) : T('waitTwoPlayers');
     remBtn.classList.add('hidden');
   } else if (!d.started) {
-    stEl.textContent = isHostW ? `✅ ${d.p2.name} đã vào! Hãy ấn "▶ Bắt đầu trận đấu".` : `⏳ Chờ chủ phòng ${d.p1.name} ấn Bắt đầu...`;
+    stEl.textContent = isHostW ? T('hostPressStart').replace('{name}', d.p2.name) : T('waitHostStart').replace('{name}', d.p1.name);
     remBtn.classList.add('hidden');
   } else {
-    const inChk = isChessKingInCheck(d.board || {}, d.turn) ? ' ⚠️ CHIẾU TƯỚNG!' : '';
-    if (d.p2.isBot && d.turn === 'b') stEl.textContent = '🤖 Bot Cờ Vua đang suy nghĩ...' + inChk;
-    else stEl.textContent = (activeChessRole === d.turn ? `✨ Đến lượt bạn (${d.turn === 'w' ? 'Trắng' : 'Đen'})!` : `⏱️ Chờ lượt ${d.turn === 'w' ? d.p1.name : d.p2.name}...`) + inChk;
+    const inChk = isChessKingInCheck(d.board || {}, d.turn) ? ` ⚠️ ${T('checkWord')}!` : '';
+    if (d.p2.isBot && d.turn === 'b') stEl.textContent = T('botThinking') + inChk;
+    else stEl.textContent = (activeChessRole === d.turn ? T('yourTurn').replace('{sym}', d.turn === 'w' ? T('roleWhite') : T('roleBlack')) : T('oppTurn').replace('{name}', d.turn === 'w' ? d.p1.name : d.p2.name)) + inChk;
     remBtn.classList.add('hidden');
   }
 
   const chatBox = document.getElementById('chessChatMessages');
   const chats = d.chat ? Object.values(d.chat).slice(-20) : [];
-  chatBox.innerHTML = chats.length ? chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('') : '<div class="chatLine" style="opacity:.6">Chat trong bàn Cờ Vua...</div>';
+  chatBox.innerHTML = chats.length ? chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('') : `<div class="chatLine" style="opacity:.6">${T('noTableChat')}</div>`;
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
@@ -6148,7 +6239,7 @@ const xqCtx = xqCanvas.getContext('2d');
 function renderXqThemeButtons() {
   const row = document.getElementById('xqThemeRow');
   if (!row) return;
-  row.innerHTML = XQ_THEMES.map((th, i) => `<button class="caroThemeBtn ${i === xqThemeIdx ? 'active' : ''}" data-xq-th="${i}" type="button">${th.name}</button>`).join('');
+  row.innerHTML = XQ_THEMES.map((th, i) => `<button class="caroThemeBtn ${i === xqThemeIdx ? 'active' : ''}" data-xq-th="${i}" type="button">${getBoardThemeName(th)}</button>`).join('');
   row.querySelectorAll('[data-xq-th]').forEach(btn => btn.addEventListener('click', () => {
     xqThemeIdx = parseInt(btn.dataset.xqTh, 10) || 0;
     lsSet('chim_xq_theme', String(xqThemeIdx));
@@ -6304,10 +6395,9 @@ function scheduleXqBotMove() {
     const nb = applyXqMoveSim(cur.board || {}, mv);
     const nextOpp = getXqLegalMoves(nb, 'r');
     beep(540, .06, 'sine', .07);
-    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), nb);
-    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), mv);
-    if (nextOpp.length === 0) await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), 'b');
-    else await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+    const patch = { board: nb, lastMove: mv, turn: 'r' };
+    if (nextOpp.length === 0) patch.winner = 'b';
+    await update(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}`), patch);
   }, 480);
 }
 
@@ -6315,45 +6405,45 @@ function updateXqUI() {
   if (!activeXqData) return;
   const d = activeXqData;
   const specCnt = d.spectators ? Object.keys(d.spectators).length : 0;
-  const roleTag = activeXqRole === 'spec' ? ' (Khán giả)' : (activeXqRole === 'req' ? ' (Chờ duyệt)' : (activeXqRole === 'r' ? ' (Đỏ)' : ' (Đen)'));
-  document.getElementById('xqRoomTitle').textContent = `將 Bàn Cờ Tướng ${activeXqRoomId}${roleTag}`;
-  document.getElementById('xqSpecBadge').textContent = `👁️ Khán giả: ${specCnt}`;
+  const roleTag = activeXqRole === 'spec' ? ` (${T('spectatorWord')})` : (activeXqRole === 'req' ? ` (${T('rolePending')})` : (activeXqRole === 'r' ? ` (${T('roleRed')})` : ` (${T('roleBlack')})`));
+  document.getElementById('xqRoomTitle').textContent = `將 ${T('xqTableWord')} ${activeXqRoomId}${roleTag}`;
+  document.getElementById('xqSpecBadge').textContent = `👁️ ${T('spectatorWord')}: ${specCnt}`;
   const p1El = document.getElementById('xqP1Pill'), p2El = document.getElementById('xqP2Pill');
-  p1El.textContent = d.p1 ? `👑🔴 ${d.p1.name}` : '🔴 Chờ chủ phòng...';
-  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⚫'} ${d.p2.name}` : '⚫ Chờ đối thủ...';
+  p1El.textContent = d.p1 ? `👑🔴 ${d.p1.name}` : `🔴 ${T('waitHost')}`;
+  p2El.textContent = d.p2 ? `${d.p2.isBot ? '🤖' : '⚫'} ${d.p2.name}` : `⚫ ${T('waitOpponent')}`;
   p1El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'r' ? ' turnX' : '');
   p2El.className = 'caroPlayerPill' + (d.started && !d.winner && d.p1 && d.p2 && d.turn === 'b' ? ' turnO' : '');
 
   const reqBar = document.getElementById('xqJoinReqBar');
   const hasReq = (activeXqRole === 'r' && d.joinRequest && d.joinRequest.status === 'pending');
   reqBar.classList.toggle('hidden', !hasReq);
-  if (hasReq) document.getElementById('xqJoinReqText').textContent = `🙋 ${d.joinRequest.name} muốn vào chơi Cờ Tướng?`;
+  if (hasReq) document.getElementById('xqJoinReqText').textContent = T('joinReqPrompt').replace('{name}', d.joinRequest.name);
 
   const isHostR = activeXqRole === 'r';
   document.getElementById('xqCallBotBtn').classList.toggle('hidden', !(isHostR && !d.p2));
   document.getElementById('xqStartBtn').classList.toggle('hidden', !(isHostR && d.p2 && !d.p2.isBot && !d.started));
   const remBtn = document.getElementById('xqRematchBtn'), stEl = document.getElementById('xqStatusText');
 
-  if (activeXqRole === 'req') { stEl.textContent = '🙋 Đang chờ chủ phòng chọn OK / Từ chối...'; remBtn.classList.add('hidden'); }
+  if (activeXqRole === 'req') { stEl.textContent = T('reqWaitingHost'); remBtn.classList.add('hidden'); }
   else if (d.winner) {
-    stEl.textContent = `🏆 ${d.winner === 'r' ? (d.p1?.name || 'Đỏ') : (d.p2?.name || 'Đen')} CHIẾN THẮNG!`;
+    stEl.textContent = `🏆 ${d.winner === 'r' ? (d.p1?.name || T('roleRed')) : (d.p2?.name || T('roleBlack'))} ${T('winsWord')}!`;
     remBtn.classList.toggle('hidden', !isHostR);
   } else if (!d.p1 || !d.p2) {
-    stEl.textContent = isHostR ? '⏳ Chờ đối thủ hoặc bấm "🤖 Gọi Bot Cờ Tướng"!' : '⏳ Đang chờ đủ 2 người...';
+    stEl.textContent = isHostR ? T('waitOrBotHint').replace('{btn}', T('xqCallBotBtn')) : T('waitTwoPlayers');
     remBtn.classList.add('hidden');
   } else if (!d.started) {
-    stEl.textContent = isHostR ? `✅ ${d.p2.name} đã vào! Hãy ấn "▶ Bắt đầu trận đấu".` : `⏳ Chờ chủ phòng ${d.p1.name} ấn Bắt đầu...`;
+    stEl.textContent = isHostR ? T('hostPressStart').replace('{name}', d.p2.name) : T('waitHostStart').replace('{name}', d.p1.name);
     remBtn.classList.add('hidden');
   } else {
-    const inChk = isXqGeneralInCheck(d.board || {}, d.turn) ? ' ⚠️ CHIẾU TƯỚNG!' : '';
-    if (d.p2.isBot && d.turn === 'b') stEl.textContent = '🤖 Bot Cờ Tướng đang suy nghĩ...' + inChk;
-    else stEl.textContent = (activeXqRole === d.turn ? `✨ Đến lượt bạn (${d.turn === 'r' ? 'Đỏ' : 'Đen'})!` : `⏱️ Chờ lượt ${d.turn === 'r' ? d.p1.name : d.p2.name}...`) + inChk;
+    const inChk = isXqGeneralInCheck(d.board || {}, d.turn) ? ` ⚠️ ${T('checkWord')}!` : '';
+    if (d.p2.isBot && d.turn === 'b') stEl.textContent = T('botThinking') + inChk;
+    else stEl.textContent = (activeXqRole === d.turn ? T('yourTurn').replace('{sym}', d.turn === 'r' ? T('roleRed') : T('roleBlack')) : T('oppTurn').replace('{name}', d.turn === 'r' ? d.p1.name : d.p2.name)) + inChk;
     remBtn.classList.add('hidden');
   }
 
   const chatBox = document.getElementById('xqChatMessages');
   const chats = d.chat ? Object.values(d.chat).slice(-20) : [];
-  chatBox.innerHTML = chats.length ? chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('') : '<div class="chatLine" style="opacity:.6">Chat trong bàn Cờ Tướng...</div>';
+  chatBox.innerHTML = chats.length ? chats.map(m => `<div class="chatLine"><span class="who" style="color:${m.color || '#7dd3fc'}">${escapeHtml(m.name || '?')}:</span>${escapeHtml(m.text || '')}</div>`).join('') : `<div class="chatLine" style="opacity:.6">${T('noTableChat')}</div>`;
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
@@ -6775,7 +6865,7 @@ function dinoLoop() {
   dinoCtx.restore();
   drawDinoEgg(dinoCtx, lx, ly, DINO_R - 1, DINO_COLORS[dinoCurCol]);
   drawDinoEgg(dinoCtx, lx + 56, ly + 8, 12, DINO_COLORS[dinoNextCol]);
-  dinoCtx.fillStyle = '#cbd5e1'; dinoCtx.font = 'bold 10px system-ui'; dinoCtx.textAlign = 'center'; dinoCtx.fillText('Kế tiếp', lx + 56, ly - 10);
+  dinoCtx.fillStyle = '#cbd5e1'; dinoCtx.font = 'bold 10px system-ui'; dinoCtx.textAlign = 'center'; dinoCtx.fillText(T('nextWord'), lx + 56, ly - 10);
 
   for (let i = dinoParticles.length - 1; i >= 0; i--) {
     const pt = dinoParticles[i]; pt.x += pt.vx * 0.016; pt.y += pt.vy * 0.016; pt.life -= 0.016;
@@ -6786,9 +6876,9 @@ function dinoLoop() {
   if (dinoOver) {
     dinoCtx.fillStyle = 'rgba(0,0,0,.68)'; dinoCtx.fillRect(0, 0, Wd, Hd);
     dinoCtx.fillStyle = '#fde047'; dinoCtx.font = '900 24px system-ui'; dinoCtx.textAlign = 'center';
-    dinoCtx.fillText('🦕 HẾT LƯỢT!', Wd / 2, Hd / 2 - 14);
+    dinoCtx.fillText(`🦕 ${T('gameOverWord')}`, Wd / 2, Hd / 2 - 14);
     dinoCtx.fillStyle = '#fff'; dinoCtx.font = '700 15px system-ui';
-    dinoCtx.fillText(`Điểm của bạn: ${dinoScore}`, Wd / 2, Hd / 2 + 18);
+    dinoCtx.fillText(`${T('scoreWord')}: ${dinoScore}`, Wd / 2, Hd / 2 + 18);
   }
   dinoRaf = requestAnimationFrame(dinoLoop);
 }
@@ -6968,9 +7058,9 @@ function tetrisLoop(now) {
   if (tOver) {
     tetrisCtx.fillStyle = 'rgba(0,0,0,.72)'; tetrisCtx.fillRect(0, 0, tetrisCanvas.width, tetrisCanvas.height);
     tetrisCtx.fillStyle = '#fde047'; tetrisCtx.font = '900 22px system-ui'; tetrisCtx.textAlign = 'center';
-    tetrisCtx.fillText('🧱 KẾT THÚC!', tetrisCanvas.width / 2, tetrisCanvas.height / 2 - 12);
+    tetrisCtx.fillText(`🧱 ${T('gameOverWord')}`, tetrisCanvas.width / 2, tetrisCanvas.height / 2 - 12);
     tetrisCtx.fillStyle = '#fff'; tetrisCtx.font = '700 14px system-ui';
-    tetrisCtx.fillText(`Điểm: ${tScore}`, tetrisCanvas.width / 2, tetrisCanvas.height / 2 + 16);
+    tetrisCtx.fillText(`${T('scoreWord')}: ${tScore}`, tetrisCanvas.width / 2, tetrisCanvas.height / 2 + 16);
   }
   tRaf = requestAnimationFrame(tetrisLoop);
 }
@@ -7002,6 +7092,782 @@ addEventListener('keydown', e => {
   else if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); tMove(0, 1); }
   else if (e.code === 'Space') { e.preventDefault(); tHardDrop(); }
 });
+
+
+/* =========================================================
+   UNIFIED MULTI-LANGUAGE ENGINE (DEFAULT: ENGLISH — 7 LANGUAGES, ZERO MIXED TEXT)
+   ========================================================= */
+const EVO_I18N = {
+  en: { duck:'Rookie Duckling', aviator:'Aviator Duck', swallow:'Speed Swallow', eagle:'Golden Eagle', owl:'Moonlight Owl', thunderbird:'Thunderbird', phoenix:'Fire Phoenix', pegasus:'Sky Pegasus', griffin:'Imperial Griffin', azuredragon:'Azure Dragon', goldendragon:'Golden Dragon' },
+  vi: { duck:'Vịt Con Tân Binh', aviator:'Vịt Phi Công', swallow:'Chim Én Tốc Độ', eagle:'Đại Bàng Hoàng Kim', owl:'Cú Thần Ánh Trăng', thunderbird:'Chim Sấm Sét', phoenix:'Phượng Hoàng Lửa', pegasus:'Thiên Mã Bạch Kim', griffin:'Điểu Sư Hoàng Gia', azuredragon:'Thanh Long', goldendragon:'Rồng Vàng Tối Thượng' },
+  zh: { duck:'新手小鸭', aviator:'飞行员鸭', swallow:'疾风燕子', eagle:'黄金雄鹰', owl:'月光神鸮', thunderbird:'雷霆神鸟', phoenix:'烈焰凤凰', pegasus:'白金天马', griffin:'皇家狮鹫', azuredragon:'青龙', goldendragon:'至尊金龙' },
+  ja: { duck:'ルーキーアヒル', aviator:'パイロットアヒル', swallow:'スピードツバメ', eagle:'ゴールデンイーグル', owl:'ムーンオウル', thunderbird:'サンダーバード', phoenix:'炎のフェニックス', pegasus:'スカイペガサス', griffin:'ロイヤルグリフィン', azuredragon:'青龍', goldendragon:'黄金龍' },
+  ko: { duck:'신입 오리', aviator:'파일럿 오리', swallow:'스피드 제비', eagle:'황금 독수리', owl:'달빛 올빼미', thunderbird:'천둥새', phoenix:'불사조', pegasus:'천마 페가수스', griffin:'로열 그리핀', azuredragon:'청룡', goldendragon:'황금룡' },
+  es: { duck:'Patito Novato', aviator:'Pato Aviador', swallow:'Golondrina Veloz', eagle:'Águila Dorada', owl:'Búho Lunar', thunderbird:'Ave del Trueno', phoenix:'Fénix de Fuego', pegasus:'Pegaso Celeste', griffin:'Grifo Imperial', azuredragon:'Dragón Azur', goldendragon:'Dragón Dorado' },
+  fr: { duck:'Caneton Débutant', aviator:'Canard Aviateur', swallow:'Hirondelle Rapide', eagle:'Aigle Doré', owl:'Hibou Lunaire', thunderbird:'Oiseau-Tonnerre', phoenix:'Phénix de Feu', pegasus:'Pégase Céleste', griffin:'Griffon Impérial', azuredragon:'Dragon Azur', goldendragon:'Dragon Doré' }
+};
+
+const BIOME_I18N = {
+  en: { sea:'🌊 East Sea', plains:'🌾 Plains', countryside:'🏡 Countryside', city:'🏙️ City', mountain:'⛰️ Mountains', desert:'🏜️ Desert' },
+  vi: { sea:'🌊 Biển Đông', plains:'🌾 Đồng Bằng', countryside:'🏡 Nông Thôn', city:'🏙️ Thành Phố', mountain:'⛰️ Miền Núi', desert:'🏜️ Sa Mạc' },
+  zh: { sea:'🌊 东海', plains:'🌾 平原', countryside:'🏡 乡村', city:'🏙️ 城市', mountain:'⛰️ 山脉', desert:'🏜️ 沙漠' },
+  ja: { sea:'🌊 東海', plains:'🌾 平原', countryside:'🏡 田舎', city:'🏙️ 都市', mountain:'⛰️ 山岳', desert:'🏜️ 砂漠' },
+  ko: { sea:'🌊 동해', plains:'🌾 평원', countryside:'🏡 시골', city:'🏙️ 도시', mountain:'⛰️ 산맥', desert:'🏜️ 사막' },
+  es: { sea:'🌊 Mar del Este', plains:'🌾 Llanura', countryside:'🏡 Campo', city:'🏙️ Ciudad', mountain:'⛰️ Montañas', desert:'🏜️ Desierto' },
+  fr: { sea:'🌊 Mer de l’Est', plains:'🌾 Plaines', countryside:'🏡 Campagne', city:'🏙️ Ville', mountain:'⛰️ Montagnes', desert:'🏜️ Désert' }
+};
+
+const ROOM_TITLE_I18N = {
+  en: { 1:'Duckling Marsh', 2:'Sky Runway', 3:'Thunder Peak', 4:'Phoenix Volcano', 5:'Golden Dragon Realm' },
+  vi: { 1:'Đầm Lầy Vịt Con', 2:'Đường Bay Mây Trắng', 3:'Đỉnh Sấm Sét', 4:'Núi Lửa Phượng Hoàng', 5:'Lãnh Địa Rồng Vàng' },
+  zh: { 1:'小鸭沼泽', 2:'白云航道', 3:'雷霆之巅', 4:'凤凰火山', 5:'金龙圣域' },
+  ja: { 1:'アヒルの沼', 2:'白雲の空路', 3:'雷鳴の頂', 4:'不死鳥の火山', 5:'黄金龍の領域' },
+  ko: { 1:'오리 늪지', 2:'구름 활주로', 3:'천둥 봉우리', 4:'불사조 화산', 5:'황금룡 성역' },
+  es: { 1:'Pantano del Patito', 2:'Ruta de Nubes', 3:'Pico del Trueno', 4:'Volcán Fénix', 5:'Reino Dragón' },
+  fr: { 1:'Marais du Caneton', 2:'Piste des Nuages', 3:'Pic du Tonnerre', 4:'Volcan Phénix', 5:'Royaume Dragon' }
+};
+
+const I18N = {
+  en: {
+    code:'EN', flag:'🇬🇧', pageTitle:'Flying Duck Online',
+    mainTitle:'🦆 Flying Duck Online',
+    tabOnlineProfile:'🌐 Online Profile (x5)', tabOfflineProfile:'🎮 Offline (EXP x30)',
+    goOnlineBtn:'🌐 Play Online', goOfflineBtn:'🎮 Play Offline (EXP x30 — Separate)',
+    menuLbBtn:'🏆 Top 10 Board', menuEvoBtn:'🐉 11 Tiers & Skills',
+    menuSkinBtn:'🦋 Choose Bird Skin', menuFriendsBtn:'👥 Friends List',
+    menuDinoBtn:'🦕 Dino Egg (1P)', menuTetrisBtn:'🧱 Block Puzzle (1P)',
+    authTitle:'🔐 Online Sign In', tabLoginMode:'Sign In', tabRegisterMode:'Register',
+    authSubmitBtn:'🔑 Sign In & Enter Lobby', authSubmitReg:'✨ Register & Enter Lobby',
+    authDividerTxt:'or quick sign in', googleLoginText:'Continue with Google', backFromAuthBtn:'← Back to Menu',
+    lobbySkinBtn:'🦋 Skins', lobbyFriendsLbl:'👥 Friends', lobbyLogoutBtn:'Sign Out', backFromLobbyBtn:'← Menu',
+    lblFixedRooms:'🏰 5 Main Flying Duck Rooms (Max 5 players • 👁️ Spectate)',
+    lblCustomRooms:'✨ Custom Rooms (P6 → P50 — Auto-deleted when empty)',
+    btnCreateCustomRoom:'➕ Create Room (P6–P50)', btnJoinByCode:'🚪 Join by Code',
+    lblMiniHub:'🎮 Minigame Hub (Online 2P + Bot AI + 👁️ Spectate & Solo 1P)',
+    lblWorldChatTitle:'🌍 World Chat (Auto-hide after 15s • Scroll to view)',
+    worldChatSendBtn:'Send',
+    btnAutoCaro:'♟️ Play Gomoku / Caro (Auto 2P)', btnAutoChess:'♔ Chess (2P/Bot)',
+    btnAutoXiangqi:'將 Xiangqi (2P/Bot)', btnPlayDino:'🦕 Dino Egg (1P)', btnPlayTetris:'🧱 Block Puzzle (1P)',
+    offlineTitle:'🎮 Offline Mode (EXP x30)',
+    offlineDesc:'Offline EXP grows 30x faster so you can test evolutions & Lv.20+ skills separately from Online.',
+    startOfflineBtn:'▶ Enter Room', backFromOfflineBtn:'← Back',
+    leaveRoomBtn:'← Leave Room', gameStartBtn:'▶ Start', gameStartHint:'Waiting for host to start...',
+    btnCopyRoomCode:'📋 Copy Code', btnShareWorldChat:'📢 Share to World Chat', btnInRoomFriends:'👥 Friends',
+    selfRespawnBtn:'🔄 Respawn from Start', selfRespawnHint:'Restart solo — does not affect others',
+    chatModeRoomBtn:'🏠 Room', chatModeWorldBtn:'🌍 World', chatSendBtn:'Send', chatCollapse:'💬 Hide',
+    againBtn:'🔄 Play Again', resultsLbBtn:'🏆 View Top 10', leaveBtn2:'← Leave Room', resultsTitle:'🏁 Match Results',
+    transferTitle:'👑 Transfer Room Host', transferDesc:'You are the Host and other players are still in the room. Choose a new Host before leaving:',
+    hostTransferCancelBtn:'Stay in Room',
+    lbTitle:'🏆 Global Top 10 Leaderboard', evoTitle:'🐉 11 Evolution Tiers & Skills (Lv.20+)',
+    friendsTitle:'👥 Friends List', friendsSub:'Add friends by name or tap +Friend from World Chat / Room',
+    inRoomFrLbl:'Players in current room:', savedFrLbl:'Saved friends (Chat or Invite to room):',
+    btnAddFriendSubmit:'➕ Add Friend', friendDmInviteBtn:'📨 Invite', friendDmSendBtn:'Send',
+    caroStartBtn:'▶ Start Match', caroCallBotBtn:'🤖 Call Bot Opponent', caroRematchBtn:'🔄 New Round', caroShareWorldBtn:'📢 Invite World', caroLeaveBtn:'← Leave', caroChatSendBtn:'Send', caroReqRejectBtn:'❌ Reject',
+    chessStartBtn:'▶ Start Match', chessCallBotBtn:'🤖 Call Chess Bot', chessRematchBtn:'🔄 New Round', chessShareWorldBtn:'📢 Invite World', chessLeaveBtn:'← Leave', chessChatSendBtn:'Send', chessReqRejectBtn:'❌ Reject',
+    xqStartBtn:'▶ Start Match', xqCallBotBtn:'🤖 Call Xiangqi Bot', xqRematchBtn:'🔄 New Round', xqShareWorldBtn:'📢 Invite World', xqLeaveBtn:'← Leave', xqChatSendBtn:'Send', xqReqRejectBtn:'❌ Reject',
+    dinoTitleTxt:'🦕 Dino Egg Shooter', dinoScoreLbl:'Score', dinoBestLbl:'Best', dinoHintTxt:'Aim & tap/click to pop 3+ matching dino eggs', dinoRestartBtn:'🔄 Play Again', dinoLeaveBtn:'← Back',
+    tetrisTitleTxt:'🧱 Block Puzzle (Tetris)', tetrisBestLbl:'Best', tetrisNextLbl:'Next', tetrisScoreLbl:'Score', tetrisLinesLbl:'Lines', tetrisLevelLbl:'Level', tetrisHintTxt:'Arrow keys & Space (or touch buttons above)', tetrisRestartBtn:'🔄 Play Again', tetrisLeaveBtn:'← Back',
+    lbCloseBtn:'Close', evoCloseBtn:'Close', friendsCloseBtn:'Close', adminCloseBtn:'Close',
+    phWorldChat:'Message World Chat...', phRoomChat:'Chat in room...', phJoinCode:'Room code (e.g. P6)', phAddFriend:'Enter friend name...', phAuthName:'In-game nickname...', phAuthEmail:'Email or username (e.g. admin)...', phAuthPass:'Password (min 6 chars)...', phOffName:'Your name (optional)...', phCaroChat:'Chat at table...',
+    // Dynamic strings
+    maxLevel:'MAX LEVEL REACHED', bestLabel:'Best', notSignedIn:'Not signed in (Online)', offlineProfileName:'Offline Profile (Separate)',
+    onlinePlayer:'Online Player', playerWord:'Player',
+    onlineRateNote:'🌐 Online EXP x5 ({pct}%) • Tap "Play Online" to sign in & enter Lobby',
+    offlineRateNote:'⚡ Offline EXP x30 ({pct}%) — Does not sync to Online',
+    waitingAreaCnt:'🟢 Waiting Area: {w} online • Total online: {t}', noOneWaiting:'No players in waiting area',
+    roomFull:'Full (5/5)', roomEmpty:'Empty — Be Host', roomPlaying:'Playing ({c}/5)', watchWord:'Watch',
+    inVitBayRooms:'🏰 In Flying Duck rooms: {c} • Max {m} rooms',
+    noCustomRooms:'No custom rooms (P6–P50) yet. Tap "Create Room" above!',
+    noWorldMsg:'No new messages (auto-hide after 15s)...',
+    spectatorCountBanner:'👁️ Spectator Mode ({c} watching)', spectatorWord:'Spectators',
+    roomCodeWord:'Room Code', roomTopShort:'TOP', roomTopFull:'ROOM TOP', scoreUpper:'SCORE',
+    dayWord:'Day', sunsetWord:'Sunset', nightWord:'Night',
+    openTablesCnt:'{c} active tables', noCaroTables:'No active tables yet — tap above to auto-create (play with Bot or players)!',
+    gameOverWord:'GAME OVER!', scoreWord:'Score', nextWord:'Next'
+  },
+  vi: {
+    code:'VI', flag:'🇻🇳', pageTitle:'Vịt Bay Online',
+    mainTitle:'🦆 Vịt Bay Online',
+    tabOnlineProfile:'🌐 Hồ sơ Online (x5)', tabOfflineProfile:'🎮 Offline (EXP x30)',
+    goOnlineBtn:'🌐 Chơi Online', goOfflineBtn:'🎮 Chơi Offline (EXP x30 — Tách biệt)',
+    menuLbBtn:'🏆 Bảng Top 10', menuEvoBtn:'🐉 11 Bậc & Skill',
+    menuSkinBtn:'🦋 Chọn Ngoại Hình', menuFriendsBtn:'👥 Danh Sách Bạn Bè',
+    menuDinoBtn:'🦕 Bắn Trứng (1P)', menuTetrisBtn:'🧱 Xếp Hình (1P)',
+    authTitle:'🔐 Đăng Nhập Chơi Online', tabLoginMode:'Đăng nhập', tabRegisterMode:'Tạo tài khoản',
+    authSubmitBtn:'🔑 Đăng nhập & Vào Sảnh Online', authSubmitReg:'✨ Đăng ký & Vào Sảnh Online',
+    authDividerTxt:'hoặc đăng nhập nhanh', googleLoginText:'Tiếp tục bằng Google', backFromAuthBtn:'← Quay lại Menu',
+    lobbySkinBtn:'🦋 Ngoại hình', lobbyFriendsLbl:'👥 Bạn Bè', lobbyLogoutBtn:'Đăng xuất', backFromLobbyBtn:'← Menu',
+    lblFixedRooms:'🏰 5 Phòng Chờ Chính Vịt Bay (Tối đa 5 người • Có 👁️ Khán giả)',
+    lblCustomRooms:'✨ Phòng Tự Tạo (P6 → P50 — Tự xóa khi hết người)',
+    btnCreateCustomRoom:'➕ Tạo Phòng Mới (P6–P50)', btnJoinByCode:'🚪 Vào Theo Mã',
+    lblMiniHub:'🎮 Khu Vực Minigame (Online 2P + Bot AI + 👁️ Khán giả & Solo 1P)',
+    lblWorldChatTitle:'🌍 Kênh Chat Thế Giới (Tự ẩn sau 15s • Kéo để xem tin)',
+    worldChatSendBtn:'Gửi',
+    btnAutoCaro:'♟️ Chơi Cờ Caro (Auto ghép 2 người)', btnAutoChess:'♔ Cờ Vua (2P/Bot)',
+    btnAutoXiangqi:'將 Cờ Tướng (2P/Bot)', btnPlayDino:'🦕 Bắn Trứng (1P)', btnPlayTetris:'🧱 Xếp Hình (1P)',
+    offlineTitle:'🎮 Chơi Offline (EXP x30)',
+    offlineDesc:'Cấp độ Offline tăng nhanh gấp 30 lần để trải nghiệm tiến hóa & skill Lv.20+ và hoàn toàn tách biệt với hồ sơ Online.',
+    startOfflineBtn:'▶ Vào phòng', backFromOfflineBtn:'← Quay lại',
+    leaveRoomBtn:'← Rời phòng', gameStartBtn:'▶ Bắt đầu', gameStartHint:'Chờ chủ phòng bắt đầu...',
+    btnCopyRoomCode:'📋 Copy Mã', btnShareWorldChat:'📢 Gửi Kênh Thế Giới', btnInRoomFriends:'👥 Bạn Bè',
+    selfRespawnBtn:'🔄 Chơi lại từ đầu', selfRespawnHint:'Đi lại từ đầu — không ảnh hưởng người khác',
+    chatModeRoomBtn:'🏠 Phòng', chatModeWorldBtn:'🌍 Thế Giới', chatSendBtn:'Gửi', chatCollapse:'💬 Thu gọn',
+    againBtn:'🔄 Chơi lại', resultsLbBtn:'🏆 Xem Bảng Top 10', leaveBtn2:'← Rời phòng', resultsTitle:'🏁 Kết quả',
+    transferTitle:'👑 Trao Quyền Trưởng Phòng', transferDesc:'Bạn đang là Chủ Phòng và trong phòng còn người chơi khác. Hãy chọn 1 người để trao quyền Trưởng Phòng trước khi thoát:',
+    hostTransferCancelBtn:'Ở lại phòng',
+    lbTitle:'🏆 Bảng xếp hạng Top 10', evoTitle:'🐉 11 Bậc Tiến Hóa & Skill (Lv.20+)',
+    friendsTitle:'👥 Danh Sách Bạn Bè', friendsSub:'Thêm bạn theo tên nhân vật hoặc bấm ➕ trực tiếp từ Kênh Thế Giới / Phòng chơi',
+    inRoomFrLbl:'Người chơi cùng phòng hiện tại:', savedFrLbl:'Bạn bè đã lưu (bấm Nhắn tin hoặc Mời vào phòng):',
+    btnAddFriendSubmit:'➕ Kết bạn', friendDmInviteBtn:'📨 Mời phòng', friendDmSendBtn:'Gửi',
+    caroStartBtn:'▶ Bắt đầu trận đấu', caroCallBotBtn:'🤖 Gọi Bot chơi cùng', caroRematchBtn:'🔄 Chơi ván mới', caroShareWorldBtn:'📢 Rủ Kênh Thế Giới', caroLeaveBtn:'← Rời bàn', caroChatSendBtn:'Gửi', caroReqRejectBtn:'❌ Từ chối',
+    chessStartBtn:'▶ Bắt đầu trận đấu', chessCallBotBtn:'🤖 Gọi Bot Cờ Vua', chessRematchBtn:'🔄 Chơi ván mới', chessShareWorldBtn:'📢 Rủ Kênh Thế Giới', chessLeaveBtn:'← Rời bàn', chessChatSendBtn:'Gửi', chessReqRejectBtn:'❌ Từ chối',
+    xqStartBtn:'▶ Bắt đầu trận đấu', xqCallBotBtn:'🤖 Gọi Bot Cờ Tướng', xqRematchBtn:'🔄 Chơi ván mới', xqShareWorldBtn:'📢 Rủ Kênh Thế Giới', xqLeaveBtn:'← Rời bàn', xqChatSendBtn:'Gửi', xqReqRejectBtn:'❌ Từ chối',
+    dinoTitleTxt:'🦕 Bắn Trứng Khủng Long', dinoScoreLbl:'Điểm', dinoBestLbl:'Kỷ lục', dinoHintTxt:'Di chuyển để ngắm • Chạm / Click để bắn nổ 3+ trứng cùng màu', dinoRestartBtn:'🔄 Chơi lại', dinoLeaveBtn:'← Quay lại',
+    tetrisTitleTxt:'🧱 Xếp Hình (Tetris)', tetrisBestLbl:'Kỷ lục', tetrisNextLbl:'Tiếp theo', tetrisScoreLbl:'Điểm', tetrisLinesLbl:'Hàng', tetrisLevelLbl:'Cấp độ', tetrisHintTxt:'Phím mũi tên ← → ↑ ↓ & Space (hoặc nút cảm ứng bên trên)', tetrisRestartBtn:'🔄 Chơi lại', tetrisLeaveBtn:'← Quay lại',
+    lbCloseBtn:'Đóng', evoCloseBtn:'Đóng', friendsCloseBtn:'Đóng', adminCloseBtn:'Đóng',
+    phWorldChat:'Nhắn lên Kênh Thế Giới...', phRoomChat:'Chat trong phòng...', phJoinCode:'Mã phòng (vd: P6)', phAddFriend:'Nhập tên bạn muốn kết bạn...', phAuthName:'Tên nhân vật trong game...', phAuthEmail:'Email hoặc tài khoản (vd: admin)...', phAuthPass:'Mật khẩu (tối thiểu 6 ký tự)...', phOffName:'Tên của bạn (tùy chọn)...', phCaroChat:'Nhắn trong bàn chơi...',
+    maxLevel:'ĐÃ ĐẠT CẤP TỐI ĐA', bestLabel:'Kỷ lục', notSignedIn:'Chưa đăng nhập Online', offlineProfileName:'Hồ sơ Offline (Riêng biệt)',
+    onlinePlayer:'Người chơi Online', playerWord:'Người chơi',
+    onlineRateNote:'🌐 Online EXP x5 ({pct}%) • Bấm "Chơi Online" để đăng nhập & vào sảnh',
+    offlineRateNote:'⚡ Offline EXP x30 ({pct}%) — Không đồng bộ sang Online',
+    waitingAreaCnt:'🟢 Khu vực chờ: {w} người • Tổng online: {t}', noOneWaiting:'Chưa có ai ở khu vực chờ',
+    roomFull:'Đã đầy (5/5)', roomEmpty:'Trống — Vào làm Chủ', roomPlaying:'Đang chơi ({c}/5)', watchWord:'Xem',
+    inVitBayRooms:'🏰 Trong phòng Vịt Bay: {c} • Tối đa {m} phòng',
+    noCustomRooms:'Chưa có phòng tự tạo nào (P6–P50). Bấm "Tạo Phòng Mới" ở trên!',
+    noWorldMsg:'Chưa có tin nhắn mới (tin nhắn tự ẩn sau 15s)...',
+    spectatorCountBanner:'👁️ Khán giả (Đang xem: {c} người)', spectatorWord:'Khán giả',
+    roomCodeWord:'Mã phòng', roomTopShort:'BXH', roomTopFull:'BXH PHÒNG', scoreUpper:'ĐIỂM',
+    dayWord:'Ngày', sunsetWord:'Chiều', nightWord:'Đêm',
+    openTablesCnt:'{c} bàn đang mở', noCaroTables:'Chưa có bàn cờ nào — bấm nút trên để tự tạo (chơi với Bot hoặc người)!',
+    gameOverWord:'KẾT THÚC!', scoreWord:'Điểm', nextWord:'Kế tiếp'
+  },
+  zh: {
+    code:'中文', flag:'🇨🇳', pageTitle:'飞鸭在线', mainTitle:'🦆 飞鸭在线',
+    tabOnlineProfile:'🌐 在线档案 (x5)', tabOfflineProfile:'🎮 离线 (EXP x30)',
+    goOnlineBtn:'🌐 在线对战', goOfflineBtn:'🎮 离线模式 (EXP x30 — 独立)',
+    menuLbBtn:'🏆 前10排行榜', menuEvoBtn:'🐉 11阶进化与技能', menuSkinBtn:'🦋 选择外观', menuFriendsBtn:'👥 好友列表',
+    menuDinoBtn:'🦕 恐龙泡泡龙 (1P)', menuTetrisBtn:'🧱 俄罗斯方块 (1P)',
+    authTitle:'🔐 在线登录', tabLoginMode:'登录', tabRegisterMode:'注册',
+    authSubmitBtn:'🔑 登录并进入大厅', authSubmitReg:'✨ 注册并进入大厅',
+    authDividerTxt:'或快捷登录', googleLoginText:'使用 Google 继续', backFromAuthBtn:'← 返回菜单',
+    lobbySkinBtn:'🦋 外观', lobbyFriendsLbl:'👥 好友', lobbyLogoutBtn:'退出登录', backFromLobbyBtn:'← 菜单',
+    lblFixedRooms:'🏰 5大主房间 (最多5人 • 支持 👁️ 观战)', lblCustomRooms:'✨ 自建房间 (P6 → P50 — 无人自动删除)',
+    btnCreateCustomRoom:'➕ 创建房间 (P6–P50)', btnJoinByCode:'🚪 房号加入',
+    lblMiniHub:'🎮 休闲小游戏区 (双人联机 + AI + 观战 & 单人)', lblWorldChatTitle:'🌍 世界频道 (15秒自动隐藏)',
+    worldChatSendBtn:'发送', btnAutoCaro:'♟️ 五子棋 (自动双人)', btnAutoChess:'♔ 国际象棋 (双人/AI)', btnAutoXiangqi:'將 中国象棋 (双人/AI)', btnPlayDino:'🦕 恐龙泡泡龙 (1P)', btnPlayTetris:'🧱 俄罗斯方块 (1P)',
+    offlineTitle:'🎮 离线模式 (EXP x30)', offlineDesc:'离线经验30倍速，快速体验20级以上技能，与在线数据独立。',
+    startOfflineBtn:'▶ 进入房间', backFromOfflineBtn:'← 返回', leaveRoomBtn:'← 离开房间', gameStartBtn:'▶ 开始', gameStartHint:'等待房主开始...',
+    btnCopyRoomCode:'📋 复制房号', btnShareWorldChat:'📢 分享世界频道', btnInRoomFriends:'👥 好友',
+    selfRespawnBtn:'🔄 重新开始', selfRespawnHint:'独立重来 — 不影响他人',
+    chatModeRoomBtn:'🏠 房间', chatModeWorldBtn:'🌍 世界', chatSendBtn:'发送', chatCollapse:'💬 收起',
+    againBtn:'🔄 再来一局', resultsLbBtn:'🏆 查看排行榜', leaveBtn2:'← 离开房间', resultsTitle:'🏁 对局结果',
+    transferTitle:'👑 移交房主权限', transferDesc:'房间内还有其他玩家，离开前请选择新房主：', hostTransferCancelBtn:'留在房间',
+    lbTitle:'🏆 全球前10排行榜', evoTitle:'🐉 11阶进化与技能 (Lv.20+)',
+    friendsTitle:'👥 好友列表', friendsSub:'输入昵称或在世界频道/房间中点击加好友', inRoomFrLbl:'当前房间玩家：', savedFrLbl:'已保存好友：',
+    btnAddFriendSubmit:'➕ 加好友', friendDmInviteBtn:'📨 邀请', friendDmSendBtn:'发送',
+    caroStartBtn:'▶ 开始对局', caroCallBotBtn:'🤖 呼叫AI', caroRematchBtn:'🔄 新开一局', caroShareWorldBtn:'📢 邀战世界', caroLeaveBtn:'← 离开', caroChatSendBtn:'发送', caroReqRejectBtn:'❌ 拒绝',
+    chessStartBtn:'▶ 开始对局', chessCallBotBtn:'🤖 呼叫象棋AI', chessRematchBtn:'🔄 新开一局', chessShareWorldBtn:'📢 邀战世界', chessLeaveBtn:'← 离开', chessChatSendBtn:'发送', chessReqRejectBtn:'❌ 拒绝',
+    xqStartBtn:'▶ 开始对局', xqCallBotBtn:'🤖 呼叫象棋AI', xqRematchBtn:'🔄 新开一局', xqShareWorldBtn:'📢 邀战世界', xqLeaveBtn:'← 离开', xqChatSendBtn:'发送', xqReqRejectBtn:'❌ 拒绝',
+    dinoTitleTxt:'🦕 恐龙泡泡龙', dinoScoreLbl:'得分', dinoBestLbl:'最高', dinoHintTxt:'瞄准并点击消除3个以上同色恐龙蛋', dinoRestartBtn:'🔄 重玩', dinoLeaveBtn:'← 返回',
+    tetrisTitleTxt:'🧱 俄罗斯方块', tetrisBestLbl:'最高', tetrisNextLbl:'下一个', tetrisScoreLbl:'得分', tetrisLinesLbl:'行数', tetrisLevelLbl:'等级', tetrisHintTxt:'方向键与空格（或上方触控按钮）', tetrisRestartBtn:'🔄 重玩', tetrisLeaveBtn:'← 返回',
+    lbCloseBtn:'关闭', evoCloseBtn:'关闭', friendsCloseBtn:'关闭', adminCloseBtn:'关闭',
+    phWorldChat:'在世界频道发言...', phRoomChat:'房间聊天...', phJoinCode:'房号 (如 P6)', phAddFriend:'输入好友名...', phAuthName:'游戏昵称...', phAuthEmail:'邮箱或账号...', phAuthPass:'密码 (至少6位)...', phOffName:'你的名字...', phCaroChat:'棋桌聊天...',
+    maxLevel:'已达最高级', bestLabel:'最高分', notSignedIn:'未登录在线账号', offlineProfileName:'离线档案 (独立)',
+    onlinePlayer:'在线玩家', playerWord:'玩家',
+    onlineRateNote:'🌐 在线经验 x5 ({pct}%) • 点击"在线对战"登录进入大厅',
+    offlineRateNote:'⚡ 离线经验 x30 ({pct}%) — 不同步至在线',
+    waitingAreaCnt:'🟢 等待区: {w}人 • 总在线: {t}人', noOneWaiting:'等待区暂无玩家',
+    roomFull:'已满 (5/5)', roomEmpty:'空房 — 当房主', roomPlaying:'游戏中 ({c}/5)', watchWord:'观战',
+    inVitBayRooms:'🏰 飞鸭房间内: {c}人 • 最多{m}房', noCustomRooms:'暂无自建房间 (P6–P50)',
+    noWorldMsg:'暂无新消息 (15秒自动隐藏)...', spectatorCountBanner:'👁️ 观战模式 ({c}人观看)', spectatorWord:'观众',
+    roomCodeWord:'房号', roomTopShort:'排行', roomTopFull:'房间排行', scoreUpper:'得分',
+    dayWord:'白天', sunsetWord:'黄昏', nightWord:'夜晚', openTablesCnt:'{c} 桌进行中', noCaroTables:'暂无棋桌 — 点击上方自动创建！',
+    gameOverWord:'游戏结束!', scoreWord:'得分', nextWord:'下一个'
+  },
+  ja: {
+    code:'日本語', flag:'🇯🇵', pageTitle:'フライングダック オンライン', mainTitle:'🦆 フライングダック',
+    tabOnlineProfile:'🌐 オンライン (x5)', tabOfflineProfile:'🎮 オフライン (x30)',
+    goOnlineBtn:'🌐 オンライン対戦', goOfflineBtn:'🎮 オフライン (EXP x30)',
+    menuLbBtn:'🏆 トップ10', menuEvoBtn:'🐉 進化＆スキル', menuSkinBtn:'🦋 スキン選択', menuFriendsBtn:'👥 フレンド一覧',
+    menuDinoBtn:'🦕 恐竜バブル (1P)', menuTetrisBtn:'🧱 テトリス (1P)',
+    authTitle:'🔐 オンラインログイン', tabLoginMode:'ログイン', tabRegisterMode:'新規登録',
+    authSubmitBtn:'🔑 ログインしてロビーへ', authSubmitReg:'✨ 登録してロビーへ',
+    authDividerTxt:'またはクイックログイン', googleLoginText:'Googleで続行', backFromAuthBtn:'← メニューへ',
+    lobbySkinBtn:'🦋 スキン', lobbyFriendsLbl:'👥 フレンド', lobbyLogoutBtn:'ログアウト', backFromLobbyBtn:'← メニュー',
+    lblFixedRooms:'🏰 メイン5ルーム (最大5人・👁️ 観戦可)', lblCustomRooms:'✨ カスタム部屋 (P6→P50・空室で自動削除)',
+    btnCreateCustomRoom:'➕ 部屋を作成 (P6–P50)', btnJoinByCode:'🚪 コード参加',
+    lblMiniHub:'🎮 ミニゲーム (2P対戦+AI+観戦 & ソロ1P)', lblWorldChatTitle:'🌍 ワールドチャット (15秒で自動非表示)',
+    worldChatSendBtn:'送信', btnAutoCaro:'♟️ 五目並べ (自動2P)', btnAutoChess:'♔ チェス (2P/AI)', btnAutoXiangqi:'將 シャンチー (2P/AI)', btnPlayDino:'🦕 恐竜バブル (1P)', btnPlayTetris:'🧱 テトリス (1P)',
+    offlineTitle:'🎮 オフライン (EXP x30)', offlineDesc:'オフラインは経験値30倍でLv.20+スキルをすぐ体験できます。',
+    startOfflineBtn:'▶ 入室', backFromOfflineBtn:'← 戻る', leaveRoomBtn:'← 退室', gameStartBtn:'▶ スタート', gameStartHint:'ホストの開始を待機中...',
+    btnCopyRoomCode:'📋 コピー', btnShareWorldChat:'📢 ワールド招待', btnInRoomFriends:'👥 フレンド',
+    selfRespawnBtn:'🔄 最初からやり直す', selfRespawnHint:'他プレイヤーに影響せず再開',
+    chatModeRoomBtn:'🏠 ルーム', chatModeWorldBtn:'🌍 ワールド', chatSendBtn:'送信', chatCollapse:'💬 閉じる',
+    againBtn:'🔄 もう一度', resultsLbBtn:'🏆 ランキング', leaveBtn2:'← 退室', resultsTitle:'🏁 結果',
+    transferTitle:'👑 ホスト権限の譲渡', transferDesc:'退室前に新しいホストを選択してください：', hostTransferCancelBtn:'部屋に残る',
+    lbTitle:'🏆 グローバル トップ10', evoTitle:'🐉 11段階進化＆スキル (Lv.20+)',
+    friendsTitle:'👥 フレンド一覧', friendsSub:'名前で追加、またはチャットから追加できます', inRoomFrLbl:'同室のプレイヤー：', savedFrLbl:'登録済みフレンド：',
+    btnAddFriendSubmit:'➕ 追加', friendDmInviteBtn:'📨 招待', friendDmSendBtn:'送信',
+    caroStartBtn:'▶ 対局開始', caroCallBotBtn:'🤖 AIと対戦', caroRematchBtn:'🔄 もう一局', caroShareWorldBtn:'📢 招待', caroLeaveBtn:'← 退室', caroChatSendBtn:'送信', caroReqRejectBtn:'❌ 拒否',
+    chessStartBtn:'▶ 対局開始', chessCallBotBtn:'🤖 チェスAI', chessRematchBtn:'🔄 もう一局', chessShareWorldBtn:'📢 招待', chessLeaveBtn:'← 退室', chessChatSendBtn:'送信', chessReqRejectBtn:'❌ 拒否',
+    xqStartBtn:'▶ 対局開始', xqCallBotBtn:'🤖 シャンチーAI', xqRematchBtn:'🔄 もう一局', xqShareWorldBtn:'📢 招待', xqLeaveBtn:'← 退室', xqChatSendBtn:'送信', xqReqRejectBtn:'❌ 拒否',
+    dinoTitleTxt:'🦕 恐竜バブル', dinoScoreLbl:'スコア', dinoBestLbl:'ベスト', dinoHintTxt:'狙ってタップで同じ色の卵を3つ以上消そう', dinoRestartBtn:'🔄 やり直す', dinoLeaveBtn:'← 戻る',
+    tetrisTitleTxt:'🧱 テトリス', tetrisBestLbl:'ベスト', tetrisNextLbl:'次', tetrisScoreLbl:'スコア', tetrisLinesLbl:'ライン', tetrisLevelLbl:'レベル', tetrisHintTxt:'矢印キー＆Space（または上のボタン）', tetrisRestartBtn:'🔄 やり直す', tetrisLeaveBtn:'← 戻る',
+    lbCloseBtn:'閉じる', evoCloseBtn:'閉じる', friendsCloseBtn:'閉じる', adminCloseBtn:'閉じる',
+    phWorldChat:'ワールドチャット...', phRoomChat:'ルームチャット...', phJoinCode:'部屋コード (P6)', phAddFriend:'フレンド名...', phAuthName:'ニックネーム...', phAuthEmail:'メール/ID...', phAuthPass:'パスワード(6文字以上)...', phOffName:'名前(任意)...', phCaroChat:'テーブルチャット...',
+    maxLevel:'最大レベル到達', bestLabel:'ベスト', notSignedIn:'未ログイン', offlineProfileName:'オフライン (個別)',
+    onlinePlayer:'オンラインプレイヤー', playerWord:'プレイヤー',
+    onlineRateNote:'🌐 オンラインEXP x5 ({pct}%) • 「オンライン対戦」でロビーへ',
+    offlineRateNote:'⚡ オフラインEXP x30 ({pct}%) — オンライン非同期',
+    waitingAreaCnt:'🟢 待機ロビー: {w}人 • 総オンライン: {t}人', noOneWaiting:'待機中のプレイヤーなし',
+    roomFull:'満室 (5/5)', roomEmpty:'空室 — ホスト作成', roomPlaying:'プレイ中 ({c}/5)', watchWord:'観戦',
+    inVitBayRooms:'🏰 プレイ中: {c}人 • 最大{m}室', noCustomRooms:'カスタム部屋はまだありません',
+    noWorldMsg:'新しいメッセージはありません (15秒で非表示)...', spectatorCountBanner:'👁️ 観戦中 ({c}人)', spectatorWord:'観戦者',
+    roomCodeWord:'部屋番号', roomTopShort:'順位', roomTopFull:'ルーム順位', scoreUpper:'スコア',
+    dayWord:'昼', sunsetWord:'夕方', nightWord:'夜', openTablesCnt:'{c} 卓開催中', noCaroTables:'対局テーブルなし — 上のボタンで自動作成！',
+    gameOverWord:'ゲームオーバー!', scoreWord:'スコア', nextWord:'次'
+  },
+  ko: {
+    code:'한국어', flag:'🇰🇷', pageTitle:'플라잉 덕 온라인', mainTitle:'🦆 플라잉 덕 온라인',
+    tabOnlineProfile:'🌐 온라인 (x5)', tabOfflineProfile:'🎮 오프라인 (x30)',
+    goOnlineBtn:'🌐 온라인 플레이', goOfflineBtn:'🎮 오프라인 (EXP x30)',
+    menuLbBtn:'🏆 TOP 10', menuEvoBtn:'🐉 11단계 진화 & 스킬', menuSkinBtn:'🦋 외형 선택', menuFriendsBtn:'👥 친구 목록',
+    menuDinoBtn:'🦕 공룡 버블 (1P)', menuTetrisBtn:'🧱 블록 퍼즐 (1P)',
+    authTitle:'🔐 온라인 로그인', tabLoginMode:'로그인', tabRegisterMode:'회원가입',
+    authSubmitBtn:'🔑 로그인 및 로비 입장', authSubmitReg:'✨ 가입 및 로비 입장',
+    authDividerTxt:'또는 간편 로그인', googleLoginText:'Google로 계속하기', backFromAuthBtn:'← 메뉴로',
+    lobbySkinBtn:'🦋 외형', lobbyFriendsLbl:'👥 친구', lobbyLogoutBtn:'로그아웃', backFromLobbyBtn:'← 메뉴',
+    lblFixedRooms:'🏰 메인 5개 방 (최대 5명 • 👁️ 관전 가능)', lblCustomRooms:'✨ 커스텀 방 (P6→P50 • 비면 자동 삭제)',
+    btnCreateCustomRoom:'➕ 방 만들기 (P6–P50)', btnJoinByCode:'🚪 코드 입장',
+    lblMiniHub:'🎮 미니게임 (2인+AI+관전 & 1인 솔로)', lblWorldChatTitle:'🌍 월드 채팅 (15초 후 자동 숨김)',
+    worldChatSendBtn:'전송', btnAutoCaro:'♟️ 오목 (자동 2인)', btnAutoChess:'♔ 체스 (2P/AI)', btnAutoXiangqi:'將 중국 장기 (2P/AI)', btnPlayDino:'🦕 공룡 버블 (1P)', btnPlayTetris:'🧱 블록 퍼즐 (1P)',
+    offlineTitle:'🎮 오프라인 (EXP x30)', offlineDesc:'오프라인은 경험치 30배로 Lv.20+ 스킬을 빠르게 체험할 수 있습니다.',
+    startOfflineBtn:'▶ 입장', backFromOfflineBtn:'← 뒤로', leaveRoomBtn:'← 나가기', gameStartBtn:'▶ 시작', gameStartHint:'방장의 시작을 기다리는 중...',
+    btnCopyRoomCode:'📋 복사', btnShareWorldChat:'📢 월드 초대', btnInRoomFriends:'👥 친구',
+    selfRespawnBtn:'🔄 처음부터 다시하기', selfRespawnHint:'다른 플레이어에게 영향 없음',
+    chatModeRoomBtn:'🏠 방', chatModeWorldBtn:'🌍 월드', chatSendBtn:'전송', chatCollapse:'💬 접기',
+    againBtn:'🔄 다시하기', resultsLbBtn:'🏆 TOP 10 보기', leaveBtn2:'← 나가기', resultsTitle:'🏁 결과',
+    transferTitle:'👑 방장 권한 위임', transferDesc:'나가기 전에 새 방장을 선택하세요:', hostTransferCancelBtn:'방에 남기',
+    lbTitle:'🏆 글로벌 TOP 10', evoTitle:'🐉 11단계 진화 & 스킬 (Lv.20+)',
+    friendsTitle:'👥 친구 목록', friendsSub:'닉네임으로 추가하거나 채팅에서 바로 추가하세요', inRoomFrLbl:'같은 방 플레이어:', savedFrLbl:'저장된 친구:',
+    btnAddFriendSubmit:'➕ 추가', friendDmInviteBtn:'📨 초대', friendDmSendBtn:'전송',
+    caroStartBtn:'▶ 대국 시작', caroCallBotBtn:'🤖 AI 봇 부르기', caroRematchBtn:'🔄 새 대국', caroShareWorldBtn:'📢 초대', caroLeaveBtn:'← 나가기', caroChatSendBtn:'전송', caroReqRejectBtn:'❌ 거절',
+    chessStartBtn:'▶ 대국 시작', chessCallBotBtn:'🤖 체스 AI', chessRematchBtn:'🔄 새 대국', chessShareWorldBtn:'📢 초대', chessLeaveBtn:'← 나가기', chessChatSendBtn:'전송', chessReqRejectBtn:'❌ 거절',
+    xqStartBtn:'▶ 대국 시작', xqCallBotBtn:'🤖 장기 AI', xqRematchBtn:'🔄 새 대국', xqShareWorldBtn:'📢 초대', xqLeaveBtn:'← 나가기', xqChatSendBtn:'전송', xqReqRejectBtn:'❌ 거절',
+    dinoTitleTxt:'🦕 공룡 버블 슈터', dinoScoreLbl:'점수', dinoBestLbl:'최고', dinoHintTxt:'조준 후 탭하여 같은 색 알 3개 이상 터뜨리기', dinoRestartBtn:'🔄 다시하기', dinoLeaveBtn:'← 뒤로',
+    tetrisTitleTxt:'🧱 블록 퍼즐 (테트리스)', tetrisBestLbl:'최고', tetrisNextLbl:'다음', tetrisScoreLbl:'점수', tetrisLinesLbl:'라인', tetrisLevelLbl:'레벨', tetrisHintTxt:'방향키 & Space (또는 위 버튼)', tetrisRestartBtn:'🔄 다시하기', tetrisLeaveBtn:'← 뒤로',
+    lbCloseBtn:'닫기', evoCloseBtn:'닫기', friendsCloseBtn:'닫기', adminCloseBtn:'닫기',
+    phWorldChat:'월드 채팅 입력...', phRoomChat:'방 채팅...', phJoinCode:'방 코드 (P6)', phAddFriend:'친구 이름...', phAuthName:'닉네임...', phAuthEmail:'이메일/아이디...', phAuthPass:'비밀번호 (6자 이상)...', phOffName:'이름 (선택)...', phCaroChat:'대국실 채팅...',
+    maxLevel:'최고 레벨 달성', bestLabel:'최고', notSignedIn:'로그인 안 됨', offlineProfileName:'오프라인 (별도)',
+    onlinePlayer:'온라인 플레이어', playerWord:'플레이어',
+    onlineRateNote:'🌐 온라인 EXP x5 ({pct}%) • "온라인 플레이"를 눌러 입장',
+    offlineRateNote:'⚡ 오프라인 EXP x30 ({pct}%) — 온라인 비동기',
+    waitingAreaCnt:'🟢 대기실: {w}명 • 전체 온라인: {t}명', noOneWaiting:'대기 중인 플레이어 없음',
+    roomFull:'만원 (5/5)', roomEmpty:'빈 방 — 방장 되기', roomPlaying:'플레이 중 ({c}/5)', watchWord:'관전',
+    inVitBayRooms:'🏰 게임 방 인원: {c}명 • 최대 {m}방', noCustomRooms:'생성된 커스텀 방이 없습니다',
+    noWorldMsg:'새 메시지 없음 (15초 후 자동 숨김)...', spectatorCountBanner:'👁️ 관전 모드 ({c}명 시청)', spectatorWord:'관전자',
+    roomCodeWord:'방 코드', roomTopShort:'순위', roomTopFull:'방 순위', scoreUpper:'점수',
+    dayWord:'낮', sunsetWord:'노을', nightWord:'밤', openTablesCnt:'{c}개 대국실', noCaroTables:'열린 대국실 없음 — 위 버튼으로 자동 생성!',
+    gameOverWord:'게임 오버!', scoreWord:'점수', nextWord:'다음'
+  },
+  es: {
+    code:'ES', flag:'🇪🇸', pageTitle:'Pato Volador Online', mainTitle:'🦆 Pato Volador Online',
+    tabOnlineProfile:'🌐 Perfil Online (x5)', tabOfflineProfile:'🎮 Offline (EXP x30)',
+    goOnlineBtn:'🌐 Jugar Online', goOfflineBtn:'🎮 Jugar Offline (EXP x30)',
+    menuLbBtn:'🏆 Top 10', menuEvoBtn:'🐉 11 Niveles y Skills', menuSkinBtn:'🦋 Elegir Aspecto', menuFriendsBtn:'👥 Amigos',
+    menuDinoBtn:'🦕 Huevos Dino (1P)', menuTetrisBtn:'🧱 Bloques Tetris (1P)',
+    authTitle:'🔐 Iniciar Sesión', tabLoginMode:'Entrar', tabRegisterMode:'Registrarse',
+    authSubmitBtn:'🔑 Entrar al Lobby', authSubmitReg:'✨ Registrarse y Entrar',
+    authDividerTxt:'o acceso rápido', googleLoginText:'Continuar con Google', backFromAuthBtn:'← Volver',
+    lobbySkinBtn:'🦋 Aspectos', lobbyFriendsLbl:'👥 Amigos', lobbyLogoutBtn:'Salir', backFromLobbyBtn:'← Menú',
+    lblFixedRooms:'🏰 5 Salas Principales (Máx. 5 • 👁️ Espectador)', lblCustomRooms:'✨ Salas Propias (P6→P50 — Se borran vacías)',
+    btnCreateCustomRoom:'➕ Crear Sala (P6–P50)', btnJoinByCode:'🚪 Unirse por Código',
+    lblMiniHub:'🎮 Minijuegos (2P Online + Bot AI + 👁️ Ver & 1P)', lblWorldChatTitle:'🌍 Chat Mundial (Se oculta en 15s)',
+    worldChatSendBtn:'Enviar', btnAutoCaro:'♟️ Gomoku / Caro (Auto 2P)', btnAutoChess:'♔ Ajedrez (2P/Bot)', btnAutoXiangqi:'將 Xiangqi (2P/Bot)', btnPlayDino:'🦕 Huevos Dino (1P)', btnPlayTetris:'🧱 Tetris (1P)',
+    offlineTitle:'🎮 Modo Offline (EXP x30)', offlineDesc:'EXP x30 más rápida para probar evoluciones y skills Lv.20+ por separado.',
+    startOfflineBtn:'▶ Entrar', backFromOfflineBtn:'← Volver', leaveRoomBtn:'← Salir', gameStartBtn:'▶ Empezar', gameStartHint:'Esperando al anfitrión...',
+    btnCopyRoomCode:'📋 Copiar', btnShareWorldChat:'📢 Chat Mundial', btnInRoomFriends:'👥 Amigos',
+    selfRespawnBtn:'🔄 Reaparecer', selfRespawnHint:'Reinicia sin afectar a otros',
+    chatModeRoomBtn:'🏠 Sala', chatModeWorldBtn:'🌍 Mundo', chatSendBtn:'Enviar', chatCollapse:'💬 Ocultar',
+    againBtn:'🔄 Jugar de Nuevo', resultsLbBtn:'🏆 Ver Top 10', leaveBtn2:'← Salir', resultsTitle:'🏁 Resultados',
+    transferTitle:'👑 Transferir Anfitrión', transferDesc:'Elige un nuevo anfitrión antes de salir:', hostTransferCancelBtn:'Quedarse',
+    lbTitle:'🏆 Top 10 Global', evoTitle:'🐉 11 Niveles y Skills (Lv.20+)',
+    friendsTitle:'👥 Lista de Amigos', friendsSub:'Agrega amigos por nombre o desde el Chat Mundial', inRoomFrLbl:'Jugadores en esta sala:', savedFrLbl:'Amigos guardados:',
+    btnAddFriendSubmit:'➕ Agregar', friendDmInviteBtn:'📨 Invitar', friendDmSendBtn:'Enviar',
+    caroStartBtn:'▶ Iniciar', caroCallBotBtn:'🤖 Jugar vs Bot', caroRematchBtn:'🔄 Revancha', caroShareWorldBtn:'📢 Invitar', caroLeaveBtn:'← Salir', caroChatSendBtn:'Enviar', caroReqRejectBtn:'❌ Rechazar',
+    chessStartBtn:'▶ Iniciar', chessCallBotBtn:'🤖 Bot Ajedrez', chessRematchBtn:'🔄 Revancha', chessShareWorldBtn:'📢 Invitar', chessLeaveBtn:'← Salir', chessChatSendBtn:'Enviar', chessReqRejectBtn:'❌ Rechazar',
+    xqStartBtn:'▶ Iniciar', xqCallBotBtn:'🤖 Bot Xiangqi', xqRematchBtn:'🔄 Revancha', xqShareWorldBtn:'📢 Invitar', xqLeaveBtn:'← Salir', xqChatSendBtn:'Enviar', xqReqRejectBtn:'❌ Rechazar',
+    dinoTitleTxt:'🦕 Huevos Dino', dinoScoreLbl:'Puntos', dinoBestLbl:'Récord', dinoHintTxt:'Apunta y toca para explotar 3+ huevos iguales', dinoRestartBtn:'🔄 Reiniciar', dinoLeaveBtn:'← Volver',
+    tetrisTitleTxt:'🧱 Bloques Tetris', tetrisBestLbl:'Récord', tetrisNextLbl:'Sig.', tetrisScoreLbl:'Puntos', tetrisLinesLbl:'Líneas', tetrisLevelLbl:'Nivel', tetrisHintTxt:'Flechas y Espacio (o botones táctiles)', tetrisRestartBtn:'🔄 Reiniciar', tetrisLeaveBtn:'← Volver',
+    lbCloseBtn:'Cerrar', evoCloseBtn:'Cerrar', friendsCloseBtn:'Cerrar', adminCloseBtn:'Cerrar',
+    phWorldChat:'Mensaje al Chat Mundial...', phRoomChat:'Chat de sala...', phJoinCode:'Código (ej. P6)', phAddFriend:'Nombre del amigo...', phAuthName:'Apodo...', phAuthEmail:'Correo o usuario...', phAuthPass:'Contraseña (mín. 6)...', phOffName:'Tu nombre...', phCaroChat:'Chat de mesa...',
+    maxLevel:'NIVEL MÁXIMO', bestLabel:'Récord', notSignedIn:'No conectado', offlineProfileName:'Perfil Offline (Separado)',
+    onlinePlayer:'Jugador Online', playerWord:'Jugador',
+    onlineRateNote:'🌐 Online EXP x5 ({pct}%) • Toca "Jugar Online" para entrar',
+    offlineRateNote:'⚡ Offline EXP x30 ({pct}%) — No sincroniza con Online',
+    waitingAreaCnt:'🟢 En espera: {w} • Total online: {t}', noOneWaiting:'Nadie en espera',
+    roomFull:'Llena (5/5)', roomEmpty:'Vacía — Ser Host', roomPlaying:'Jugando ({c}/5)', watchWord:'Ver',
+    inVitBayRooms:'🏰 En salas: {c} • Máx. {m} salas', noCustomRooms:'No hay salas personalizadas (P6–P50)',
+    noWorldMsg:'Sin mensajes nuevos (se ocultan en 15s)...', spectatorCountBanner:'👁️ Modo Espectador ({c} viendo)', spectatorWord:'Espectadores',
+    roomCodeWord:'Sala', roomTopShort:'TOP', roomTopFull:'TOP SALA', scoreUpper:'PUNTOS',
+    dayWord:'Día', sunsetWord:'Tarde', nightWord:'Noche', openTablesCnt:'{c} mesas activas', noCaroTables:'Sin mesas activas — toca arriba para crear una!',
+    gameOverWord:'¡FIN DEL JUEGO!', scoreWord:'Puntos', nextWord:'Sig.'
+  },
+  fr: {
+    code:'FR', flag:'🇫🇷', pageTitle:'Canard Volant Online', mainTitle:'🦆 Canard Volant Online',
+    tabOnlineProfile:'🌐 Profil Online (x5)', tabOfflineProfile:'🎮 Hors ligne (x30)',
+    goOnlineBtn:'🌐 Jouer en Ligne', goOfflineBtn:'🎮 Hors Ligne (EXP x30)',
+    menuLbBtn:'🏆 Top 10', menuEvoBtn:'🐉 11 Niveaux & Skills', menuSkinBtn:'🦋 Apparence', menuFriendsBtn:'👥 Amis',
+    menuDinoBtn:'🦕 Œufs Dino (1J)', menuTetrisBtn:'🧱 Blocs Tetris (1J)',
+    authTitle:'🔐 Connexion Online', tabLoginMode:'Connexion', tabRegisterMode:'Inscription',
+    authSubmitBtn:'🔑 Connexion au Salon', authSubmitReg:'✨ Inscription et Entrer',
+    authDividerTxt:'ou connexion rapide', googleLoginText:'Continuer avec Google', backFromAuthBtn:'← Retour',
+    lobbySkinBtn:'🦋 Apparences', lobbyFriendsLbl:'👥 Amis', lobbyLogoutBtn:'Déconnexion', backFromLobbyBtn:'← Menu',
+    lblFixedRooms:'🏰 5 Salons Principaux (Max 5 • 👁️ Spectateur)', lblCustomRooms:'✨ Salons Perso (P6→P50 — Supprimés si vides)',
+    btnCreateCustomRoom:'➕ Créer Salon (P6–P50)', btnJoinByCode:'🚪 Rejoindre',
+    lblMiniHub:'🎮 Mini-Jeux (2J Online + Bot AI + 👁️ Voir & 1J)', lblWorldChatTitle:'🌍 Chat Mondial (Masqué après 15s)',
+    worldChatSendBtn:'Envoyer', btnAutoCaro:'♟️ Gomoku / Caro (Auto 2J)', btnAutoChess:'♔ Échecs (2J/Bot)', btnAutoXiangqi:'將 Xiangqi (2J/Bot)', btnPlayDino:'🦕 Œufs Dino (1J)', btnPlayTetris:'🧱 Tetris (1J)',
+    offlineTitle:'🎮 Mode Hors Ligne (EXP x30)', offlineDesc:'EXP x30 plus rapide pour tester les évolutions et skills Lv.20+ séparément.',
+    startOfflineBtn:'▶ Entrer', backFromOfflineBtn:'← Retour', leaveRoomBtn:'← Quitter', gameStartBtn:'▶ Démarrer', gameStartHint:'En attente de l’hôte...',
+    btnCopyRoomCode:'📋 Copier', btnShareWorldChat:'📢 Chat Mondial', btnInRoomFriends:'👥 Amis',
+    selfRespawnBtn:'🔄 Recommencer', selfRespawnHint:'Redémarre sans gêner les autres',
+    chatModeRoomBtn:'🏠 Salon', chatModeWorldBtn:'🌍 Monde', chatSendBtn:'Envoyer', chatCollapse:'💬 Masquer',
+    againBtn:'🔄 Rejouer', resultsLbBtn:'🏆 Voir Top 10', leaveBtn2:'← Quitter', resultsTitle:'🏁 Résultats',
+    transferTitle:'👑 Transférer l’Hôte', transferDesc:'Choisissez un nouvel hôte avant de quitter :', hostTransferCancelBtn:'Rester',
+    lbTitle:'🏆 Top 10 Mondial', evoTitle:'🐉 11 Niveaux & Skills (Lv.20+)',
+    friendsTitle:'👥 Liste d’Amis', friendsSub:'Ajoutez des amis par nom ou depuis le Chat Mondial', inRoomFrLbl:'Joueurs dans ce salon :', savedFrLbl:'Amis enregistrés :',
+    btnAddFriendSubmit:'➕ Ajouter', friendDmInviteBtn:'📨 Inviter', friendDmSendBtn:'Envoyer',
+    caroStartBtn:'▶ Lancer', caroCallBotBtn:'🤖 Jouer vs Bot', caroRematchBtn:'🔄 Revanche', caroShareWorldBtn:'📢 Inviter', caroLeaveBtn:'← Quitter', caroChatSendBtn:'Envoyer', caroReqRejectBtn:'❌ Refuser',
+    chessStartBtn:'▶ Lancer', chessCallBotBtn:'🤖 Bot Échecs', chessRematchBtn:'🔄 Revanche', chessShareWorldBtn:'📢 Inviter', chessLeaveBtn:'← Quitter', chessChatSendBtn:'Envoyer', chessReqRejectBtn:'❌ Refuser',
+    xqStartBtn:'▶ Lancer', xqCallBotBtn:'🤖 Bot Xiangqi', xqRematchBtn:'🔄 Revanche', xqShareWorldBtn:'📢 Inviter', xqLeaveBtn:'← Quitter', xqChatSendBtn:'Envoyer', xqReqRejectBtn:'❌ Refuser',
+    dinoTitleTxt:'🦕 Œufs Dino', dinoScoreLbl:'Score', dinoBestLbl:'Record', dinoHintTxt:'Visez et cliquez pour éclater 3+ œufs identiques', dinoRestartBtn:'🔄 Rejouer', dinoLeaveBtn:'← Retour',
+    tetrisTitleTxt:'🧱 Blocs Tetris', tetrisBestLbl:'Record', tetrisNextLbl:'Suiv.', tetrisScoreLbl:'Score', tetrisLinesLbl:'Lignes', tetrisLevelLbl:'Niveau', tetrisHintTxt:'Flèches & Espace (ou boutons tactiles)', tetrisRestartBtn:'🔄 Rejouer', tetrisLeaveBtn:'← Retour',
+    lbCloseBtn:'Fermer', evoCloseBtn:'Fermer', friendsCloseBtn:'Fermer', adminCloseBtn:'Fermer',
+    phWorldChat:'Message au Chat Mondial...', phRoomChat:'Chat du salon...', phJoinCode:'Code (ex. P6)', phAddFriend:'Nom de l’ami...', phAuthName:'Pseudo...', phAuthEmail:'Email ou identifiant...', phAuthPass:'Mot de passe (min 6)...', phOffName:'Votre nom...', phCaroChat:'Chat de table...',
+    maxLevel:'NIVEAU MAX', bestLabel:'Record', notSignedIn:'Non connecté', offlineProfileName:'Profil Hors Ligne (Séparé)',
+    onlinePlayer:'Joueur Online', playerWord:'Joueur',
+    onlineRateNote:'🌐 Online EXP x5 ({pct}%) • Cliquez "Jouer en Ligne" pour entrer',
+    offlineRateNote:'⚡ Hors ligne EXP x30 ({pct}%) — Non synchronisé',
+    waitingAreaCnt:'🟢 En attente : {w} • Total en ligne : {t}', noOneWaiting:'Personne en attente',
+    roomFull:'Plein (5/5)', roomEmpty:'Vide — Être Hôte', roomPlaying:'En jeu ({c}/5)', watchWord:'Voir',
+    inVitBayRooms:'🏰 En salon : {c} • Max {m} salons', noCustomRooms:'Aucun salon personnalisé (P6–P50)',
+    noWorldMsg:'Aucun nouveau message (masqué après 15s)...', spectatorCountBanner:'👁️ Mode Spectateur ({c})', spectatorWord:'Spectateurs',
+    roomCodeWord:'Salon', roomTopShort:'TOP', roomTopFull:'TOP SALON', scoreUpper:'SCORE',
+    dayWord:'Jour', sunsetWord:'Soir', nightWord:'Nuit', openTablesCnt:'{c} tables actives', noCaroTables:'Aucune table active — cliquez ci-dessus pour créer !',
+    gameOverWord:'TERMINÉ !', scoreWord:'Score', nextWord:'Suiv.'
+  }
+};
+
+
+const BOARD_THEME_I18N = {
+  en: { wood:'🪵 Classic Wood', jade:'🌿 Jade', neon:'🌌 Neon Night', bamboo:'📜 Bamboo Paper', ice:'❄️ Glacial Ice', sakura:'🌸 Sakura', dark:'🌌 Imperial Night' },
+  vi: { wood:'🪵 Gỗ Cổ Điển', jade:'🌿 Ngọc Bích', neon:'🌌 Đêm Neon', bamboo:'📜 Giấy Tre', ice:'❄️ Băng Giá', sakura:'🌸 Anh Đào', dark:'🌌 Đêm Cung' },
+  zh: { wood:'🪵 经典木纹', jade:'🌿 碧玉青', neon:'🌌 霓虹夜', bamboo:'📜 古竹纸', ice:'❄️ 冰雪蓝', sakura:'🌸 樱花粉', dark:'🌌 皇宫夜' },
+  ja: { wood:'🪵 クラシック木目', jade:'🌿 翡翠', neon:'🌌 ネオン夜', bamboo:'📜 竹紙', ice:'❄️ 氷河', sakura:'🌸 桜', dark:'🌌 夜の宮殿' },
+  ko: { wood:'🪵 클래식 우드', jade:'🌿 비취', neon:'🌌 네온 나이트', bamboo:'📜 대나무 종이', ice:'❄️ 빙하', sakura:'🌸 벚꽃', dark:'🌌 밤의 궁전' },
+  es: { wood:'🪵 Madera Clásica', jade:'🌿 Jade', neon:'🌌 Noche Neón', bamboo:'📜 Papel Bambú', ice:'❄️ Hielo', sakura:'🌸 Sakura', dark:'🌌 Noche Imperial' },
+  fr: { wood:'🪵 Bois Classique', jade:'🌿 Jade', neon:'🌌 Nuit Néon', bamboo:'📜 Papier Bambou', ice:'❄️ Glace', sakura:'🌸 Sakura', dark:'🌌 Nuit Impériale' }
+};
+
+const EVO_DESC_I18N = {
+  en: {
+    duck:'Natural duckling, no aura yet', aviator:'Aviator goggles & soft golden glow', swallow:'Twin symmetric wings & forked tail',
+    eagle:'Dual layered wings & amber aura', owl:'2x item phase-through (10s) & dash', thunderbird:'Lightning stun 2.5s + Shield',
+    phoenix:'Destroy 1 pipe + Knockback rivals', pegasus:'3x item phase-through (15s) + x2 score', griffin:'Destroy 2 pipes + Stun 3s + Slow',
+    azuredragon:'2 Active Skills: Phase 15s & Wave Knockback', goldendragon:'3 Active Skills: Phase 15s, Stun & Destroy All'
+  },
+  vi: {
+    duck:'Tự nhiên, chưa phát sáng', aviator:'Kính phi công & hào quang vàng dịu', swallow:'2 cánh đối xứng & đuôi én chẻ đôi',
+    eagle:'2 cánh tách lớp & hào quang hổ phách', owl:'Xuyên cột gấp 2 lần item (10s) & bứt tốc', thunderbird:'Giật sét choáng đối thủ 2.5s + Khiên',
+    phoenix:'Phá cột + Hất văng đối thủ ra xa', pegasus:'Xuyên cột gấp 3 lần item (15s) + x2 điểm', griffin:'Phá 2 cột + Choáng 3s + Làm chậm',
+    azuredragon:'2 Skill chủ động: Xuyên cột 15s & Sóng hất văng', goldendragon:'3 Skill chủ động: Xuyên 15s, Choáng & Phá sạch'
+  }
+};
+
+const SKILL_I18N = {
+  en: {
+    owl_ghost:     ['Moonlight Phase', 'Phase through pipes 10s (2x item) + Dash forward'],
+    thunder_stun:  ['Thunder Stun', 'Stun rivals 2.5s + Shield + Speed boost'],
+    phoenix_blast: ['Phoenix Blast', 'Destroy 1 pipe (+3 pts) + Knockback rivals + Shield'],
+    pegasus_dash:  ['Pegasus Dash', 'Phase through pipes 15s (3x item) + Dash + x2 score 6s'],
+    griffin_roar:  ['Imperial Roar', 'Destroy 2 pipes (+5 pts) + Stun 3s + Slow rivals'],
+    azure_phase:   ['Dragon Phase', 'Phase 15s (3x item) + Dash + Magnet all items'],
+    azure_wave:    ['Tidal Knockback', 'Knockback & slow all rivals 3.5s + Shield'],
+    gold_phase:    ['Golden Phase', 'Phase 15s (3x item) + Golden Shield + Lead dash'],
+    gold_thunder:  ['Dragon Thunder', 'Stun all rivals 3s & knock them far back'],
+    gold_destroy:  ['Apocalypse Roar', 'Destroy ALL pipes (+8 pts) + x2 score 8s']
+  },
+  vi: {
+    owl_ghost:     ['Ánh Trăng Ẩn Thân', 'Tàng hình xuyên cột 10s (x2 item) + Vọt lên trước'],
+    thunder_stun:  ['Lôi Điện Gây Choáng', 'Gây choáng đối thủ 2.5s + Khiên + Vọt lên'],
+    phoenix_blast: ['Hỏa Bạo Hất Văng', 'Phá 1 cột (+3đ) + Hất văng đối thủ + Khiên'],
+    pegasus_dash:  ['Thiên Mã Thần Tốc', 'Xuyên cột 15s (x3 item) + Vọt mạnh + x2 điểm 6s'],
+    griffin_roar:  ['Gầm Vang Chấn Động', 'Phá 2 cột (+5đ) + Choáng 3s + Làm chậm đối thủ'],
+    azure_phase:   ['Long Ảnh Xuyên Không', 'Xuyên cột 15s (x3 item) + Hút toàn bộ vật phẩm'],
+    azure_wave:    ['Hải Triều Hất Văng', 'Hất văng & làm chậm toàn bộ đối thủ 3.5s + Khiên'],
+    gold_phase:    ['Hoàng Kim Xuyên Giới', 'Xuyên cột 15s (x3 item) + Khiên Hoàng Kim + Vọt đầu'],
+    gold_thunder:  ['Thiên Lôi Chấn Áp', 'Choáng toàn bộ đối thủ 3s & hất văng ra xa'],
+    gold_destroy:  ['Long Thần Hủy Diệt', 'Phá sạch toàn bộ cột (+8đ) + x2 điểm 8s']
+  }
+};
+
+const EXTRA_I18N = {
+  en: {
+    welcomeAdminMsg:'👑 Welcome Admin [ADM] {name} online!', welcomePlayerMsg:'🎉 Welcome player {name} (Lv.{lv}) online!',
+    noFriendsYet:'No friends yet. Enter a name or tap +Friend in World Chat!', inRoomPrefix:'In', lobbyOrOffline:'Lobby / Offline', joinWord:'Join', chatWord:'Chat',
+    lbSubGlobal:'Global Top 10 (Highest to Lowest)', lbSubLocal:'Local Leaderboard (Highest to Lowest)',
+    lbColPlayer:'Rank / Player', lbColTime:'Survival', lbColScore:'Score', lbEmpty:'No scores on the Top 10 yet', lbLoading:'Loading leaderboard...',
+    modeWord:'Mode', currentSkinWord:'Current Skin', autoByLvBtn:'🔄 Auto by Lv',
+    evoSubHint:'Pick any unlocked bird skin — includes full attributes & active Skills of that form (keeps your real Lv)',
+    equippedBadge:'✅ Equipped', pickSkinBtn:'✨ Select',
+    caroTableWord:'Caro Table', chessTableWord:'Chess Table', xqTableWord:'Xiangqi Table',
+    roleHost:'Host', rolePending:'Pending', roleWhite:'White', roleBlack:'Black', roleRed:'Red',
+    waitHost:'Waiting for host...', waitOpponent:'Waiting for opponent...',
+    joinReqPrompt:'🙋 {name} wants to join (ends Bot match)?',
+    reqWaitingHost:'🙋 Join request sent — Waiting for Host (OK / Reject)...',
+    winsWord:'WINS', checkmateWord:'CHECKMATE', drawWord:'DRAW', checkWord:'CHECK',
+    waitOrBotHint:'⏳ Waiting for opponent — or tap "{btn}"!', waitTwoPlayers:'⏳ Waiting for 2 players...',
+    hostPressStart:'✅ {name} joined! Tap "▶ Start Match".', waitHostStart:'⏳ Waiting for host {name} to press Start...',
+    botThinking:'🤖 Bot is thinking...', yourTurn:'✨ Your turn ({sym})!', oppTurn:'⏱️ Waiting for {name}...',
+    noTableChat:'No messages at this table yet...'
+  },
+  vi: {
+    welcomeAdminMsg:'👑 Chào mừng Quản Trị Viên [ADM] {name} vừa online!', welcomePlayerMsg:'🎉 Chào mừng người chơi {name} (Lv.{lv}) vừa online!',
+    noFriendsYet:'Chưa có bạn bè nào. Hãy nhập tên hoặc bấm +Bạn trên Kênh Thế Giới!', inRoomPrefix:'Đang ở', lobbyOrOffline:'Sảnh / Ngoại tuyến', joinWord:'Vào', chatWord:'Nhắn',
+    lbSubGlobal:'Top 10 toàn cầu (từ cao đến thấp)', lbSubLocal:'Bảng xếp hạng cục bộ (từ cao đến thấp)',
+    lbColPlayer:'Hạng / Người chơi', lbColTime:'Sinh tồn', lbColScore:'Điểm', lbEmpty:'Chưa có ai ghi điểm vào Top 10', lbLoading:'Đang tải bảng xếp hạng...',
+    modeWord:'Chế độ', currentSkinWord:'Ngoại hình hiện tại', autoByLvBtn:'🔄 Theo cấp',
+    evoSubHint:'Chọn ngoại hình đã mở khóa — đi kèm trọn bộ thuộc tính & Skill của sinh vật đó (giữ nguyên cấp độ hiện tại)',
+    equippedBadge:'✅ Đang mặc', pickSkinBtn:'✨ Chọn',
+    caroTableWord:'Bàn Cờ Caro', chessTableWord:'Bàn Cờ Vua', xqTableWord:'Bàn Cờ Tướng',
+    roleHost:'Chủ phòng', rolePending:'Chờ duyệt', roleWhite:'Trắng', roleBlack:'Đen', roleRed:'Đỏ',
+    waitHost:'Chờ chủ phòng...', waitOpponent:'Chờ đối thủ...',
+    joinReqPrompt:'🙋 {name} muốn vào chơi cùng (kết thúc ván Bot)?',
+    reqWaitingHost:'🙋 Đã gửi yêu cầu — Đang chờ chủ phòng chọn OK / Từ chối...',
+    winsWord:'CHIẾN THẮNG', checkmateWord:'CHIẾU HẾT', drawWord:'HÒA CỜ', checkWord:'CHIẾU TƯỚNG',
+    waitOrBotHint:'⏳ Chờ đối thủ — hoặc bấm "{btn}"!', waitTwoPlayers:'⏳ Đang chờ đủ 2 người chơi...',
+    hostPressStart:'✅ {name} đã vào! Hãy ấn "▶ Bắt đầu trận đấu".', waitHostStart:'⏳ Chờ chủ phòng {name} ấn Bắt đầu...',
+    botThinking:'🤖 Bot đang suy nghĩ nước đi...', yourTurn:'✨ Đến lượt bạn ({sym})!', oppTurn:'⏱️ Đang chờ lượt của {name}...',
+    noTableChat:'Chưa có tin nhắn trong bàn này...'
+  },
+  zh: {
+    welcomeAdminMsg:'👑 欢迎管理员 [ADM] {name} 上线!', welcomePlayerMsg:'🎉 欢迎玩家 {name} (Lv.{lv}) 上线!',
+    noFriendsYet:'暂无好友。请输入昵称或在世界频道添加!', inRoomPrefix:'在房间', lobbyOrOffline:'大厅 / 离线', joinWord:'进入', chatWord:'私聊',
+    lbSubGlobal:'全球前10排行榜 (从高到低)', lbSubLocal:'本地排行榜 (从高到低)',
+    lbColPlayer:'排名 / 玩家', lbColTime:'生存时间', lbColScore:'得分', lbEmpty:'暂无上榜记录', lbLoading:'正在加载排行榜...',
+    modeWord:'模式', currentSkinWord:'当前外观', autoByLvBtn:'🔄 按等级自动',
+    evoSubHint:'选择任意已解锁外观 — 附带该形态完整属性与主动技能 (保留真实等级)',
+    equippedBadge:'✅ 使用中', pickSkinBtn:'✨ 选择',
+    caroTableWord:'五子棋桌', chessTableWord:'国际象棋桌', xqTableWord:'中国象棋桌',
+    roleHost:'房主', rolePending:'等待审批', roleWhite:'白方', roleBlack:'黑方', roleRed:'红方',
+    waitHost:'等待房主...', waitOpponent:'等待对手...',
+    joinReqPrompt:'🙋 {name} 申请加入对局 (结束AI局)?',
+    reqWaitingHost:'🙋 已发送申请 — 等待房主同意/拒绝...',
+    winsWord:'获胜', checkmateWord:'将死', drawWord:'和棋', checkWord:'将军',
+    waitOrBotHint:'⏳ 等待对手 — 或点击 "{btn}"!', waitTwoPlayers:'⏳ 等待2名玩家...',
+    hostPressStart:'✅ {name} 已加入! 请点击 "▶ 开始对局"。', waitHostStart:'⏳ 等待房主 {name} 点击开始...',
+    botThinking:'🤖 AI 正在思考...', yourTurn:'✨ 轮到你了 ({sym})!', oppTurn:'⏱️ 等待 {name} 落子...',
+    noTableChat:'暂无棋桌消息...'
+  },
+  ja: {
+    welcomeAdminMsg:'👑 管理者 [ADM] {name} がオンラインになりました!', welcomePlayerMsg:'🎉 プレイヤー {name} (Lv.{lv}) がオンライン!',
+    noFriendsYet:'フレンドはまだいません。名前を入力するかワールドチャットから追加!', inRoomPrefix:'入室中', lobbyOrOffline:'ロビー / オフライン', joinWord:'参加', chatWord:'チャット',
+    lbSubGlobal:'グローバル トップ10 (降順)', lbSubLocal:'ローカルランキング (降順)',
+    lbColPlayer:'順位 / プレイヤー', lbColTime:'生存', lbColScore:'スコア', lbEmpty:'まだ記録がありません', lbLoading:'読み込み中...',
+    modeWord:'モード', currentSkinWord:'現在のスキン', autoByLvBtn:'🔄 レベル自動',
+    evoSubHint:'解放済みスキンを選択 — その形態のスキル＆性能が適用されます (実レベル維持)',
+    equippedBadge:'✅ 装備中', pickSkinBtn:'✨ 選択',
+    caroTableWord:'五目並べ卓', chessTableWord:'チェス卓', xqTableWord:'シャンチー卓',
+    roleHost:'ホスト', rolePending:'承認待ち', roleWhite:'白', roleBlack:'黒', roleRed:'赤',
+    waitHost:'ホスト待機中...', waitOpponent:'対戦相手を待機中...',
+    joinReqPrompt:'🙋 {name} が参加希望 (AI戦終了)?',
+    reqWaitingHost:'🙋 参加リクエスト送信済み — ホスト承認待ち...',
+    winsWord:'勝利', checkmateWord:'チェックメイト', drawWord:'引き分け', checkWord:'チェック',
+    waitOrBotHint:'⏳ 対戦相手を待機中 — または「{btn}」!', waitTwoPlayers:'⏳ 2人待機中...',
+    hostPressStart:'✅ {name} が入室！「▶ 対局開始」を押してください。', waitHostStart:'⏳ ホスト {name} の開始待ち...',
+    botThinking:'🤖 AIが思考中...', yourTurn:'✨ あなたの番 ({sym})!', oppTurn:'⏱️ {name} の番...',
+    noTableChat:'まだメッセージはありません...'
+  },
+  ko: {
+    welcomeAdminMsg:'👑 관리자 [ADM] {name} 님이 접속했습니다!', welcomePlayerMsg:'🎉 플레이어 {name} (Lv.{lv}) 님이 접속했습니다!',
+    noFriendsYet:'친구가 없습니다. 이름을 입력하거나 월드 채팅에서 추가하세요!', inRoomPrefix:'방 입장', lobbyOrOffline:'로비 / 오프라인', joinWord:'입장', chatWord:'채팅',
+    lbSubGlobal:'글로벌 TOP 10 (높은 순)', lbSubLocal:'로컬 순위 (높은 순)',
+    lbColPlayer:'순위 / 플레이어', lbColTime:'생존', lbColScore:'점수', lbEmpty:'아직 기록이 없습니다', lbLoading:'순위 불러오는 중...',
+    modeWord:'모드', currentSkinWord:'현재 외형', autoByLvBtn:'🔄 레벨 자동',
+    evoSubHint:'잠금 해제된 외형 선택 — 해당 형태의 능력치와 스킬 적용 (현재 레벨 유지)',
+    equippedBadge:'✅ 장착 중', pickSkinBtn:'✨ 선택',
+    caroTableWord:'오목 테이블', chessTableWord:'체스 테이블', xqTableWord:'장기 테이블',
+    roleHost:'방장', rolePending:'승인 대기', roleWhite:'백', roleBlack:'흑', roleRed:'홍',
+    waitHost:'방장 대기 중...', waitOpponent:'상대방 대기 중...',
+    joinReqPrompt:'🙋 {name} 님이 참가 요청 (AI전 종료)?',
+    reqWaitingHost:'🙋 요청 전송됨 — 방장 승인 대기 중...',
+    winsWord:'승리', checkmateWord:'체크메이트', drawWord:'무승부', checkWord:'장군/체크',
+    waitOrBotHint:'⏳ 상대 대기 중 — 또는 "{btn}" 클릭!', waitTwoPlayers:'⏳ 2명 대기 중...',
+    hostPressStart:'✅ {name} 입장! "▶ 대국 시작"을 누르세요.', waitHostStart:'⏳ 방장 {name} 의 시작 대기 중...',
+    botThinking:'🤖 AI가 생각 중...', yourTurn:'✨ 당신의 차례 ({sym})!', oppTurn:'⏱️ {name} 의 차례...',
+    noTableChat:'아직 대국실 메시지가 없습니다...'
+  },
+  es: {
+    welcomeAdminMsg:'👑 ¡Bienvenido Admin [ADM] {name} en línea!', welcomePlayerMsg:'🎉 ¡Bienvenido {name} (Lv.{lv}) en línea!',
+    noFriendsYet:'Sin amigos aún. ¡Ingresa un nombre o toca +Amigo en el Chat Mundial!', inRoomPrefix:'En', lobbyOrOffline:'Lobby / Desconectado', joinWord:'Entrar', chatWord:'Chat',
+    lbSubGlobal:'Top 10 Global (Mayor a Menor)', lbSubLocal:'Ranking Local (Mayor a Menor)',
+    lbColPlayer:'Rango / Jugador', lbColTime:'Tiempo', lbColScore:'Puntos', lbEmpty:'Aún no hay puntuaciones', lbLoading:'Cargando ranking...',
+    modeWord:'Modo', currentSkinWord:'Aspecto Actual', autoByLvBtn:'🔄 Auto por Nv',
+    evoSubHint:'Elige cualquier aspecto desbloqueado — incluye sus atributos y Skills activos',
+    equippedBadge:'✅ Equipado', pickSkinBtn:'✨ Elegir',
+    caroTableWord:'Mesa Caro', chessTableWord:'Mesa Ajedrez', xqTableWord:'Mesa Xiangqi',
+    roleHost:'Anfitrión', rolePending:'Pendiente', roleWhite:'Blancas', roleBlack:'Negras', roleRed:'Rojas',
+    waitHost:'Esperando anfitrión...', waitOpponent:'Esperando rival...',
+    joinReqPrompt:'🙋 ¿{name} quiere jugar (termina partida Bot)?',
+    reqWaitingHost:'🙋 Solicitud enviada — Esperando respuesta del anfitrión...',
+    winsWord:'GANA', checkmateWord:'JAQUE MATE', drawWord:'EMPATE', checkWord:'JAQUE',
+    waitOrBotHint:'⏳ Esperando rival — ¡o toca "{btn}"!', waitTwoPlayers:'⏳ Esperando 2 jugadores...',
+    hostPressStart:'✅ ¡{name} entró! Toca "▶ Iniciar".', waitHostStart:'⏳ Esperando a {name} para iniciar...',
+    botThinking:'🤖 El Bot está pensando...', yourTurn:'✨ ¡Tu turno ({sym})!', oppTurn:'⏱️ Turno de {name}...',
+    noTableChat:'Sin mensajes en esta mesa...'
+  },
+  fr: {
+    welcomeAdminMsg:'👑 Bienvenue Admin [ADM] {name} en ligne !', welcomePlayerMsg:'🎉 Bienvenue {name} (Lv.{lv}) en ligne !',
+    noFriendsYet:'Aucun ami. Entrez un nom ou cliquez +Ami dans le Chat Mondial !', inRoomPrefix:'Dans', lobbyOrOffline:'Salon / Hors ligne', joinWord:'Rejoindre', chatWord:'Chat',
+    lbSubGlobal:'Top 10 Mondial (Décroissant)', lbSubLocal:'Classement Local (Décroissant)',
+    lbColPlayer:'Rang / Joueur', lbColTime:'Survie', lbColScore:'Score', lbEmpty:'Aucun score pour le moment', lbLoading:'Chargement...',
+    modeWord:'Mode', currentSkinWord:'Apparence Actuelle', autoByLvBtn:'🔄 Auto par Niv',
+    evoSubHint:'Choisissez une apparence débloquée — inclut ses attributs et Skills actifs',
+    equippedBadge:'✅ Équipé', pickSkinBtn:'✨ Choisir',
+    caroTableWord:'Table Caro', chessTableWord:'Table Échecs', xqTableWord:'Table Xiangqi',
+    roleHost:'Hôte', rolePending:'En attente', roleWhite:'Blancs', roleBlack:'Noirs', roleRed:'Rouges',
+    waitHost:'En attente de l’hôte...', waitOpponent:'En attente d’adversaire...',
+    joinReqPrompt:'🙋 {name} veut jouer (termine la partie Bot) ?',
+    reqWaitingHost:'🙋 Demande envoyée — En attente de l’hôte...',
+    winsWord:'GAGNE', checkmateWord:'ÉCHEC ET MAT', drawWord:'NUL', checkWord:'ÉCHEC',
+    waitOrBotHint:'⏳ En attente — ou cliquez « {btn} » !', waitTwoPlayers:'⏳ En attente de 2 joueurs...',
+    hostPressStart:'✅ {name} a rejoint ! Cliquez « ▶ Lancer ».', waitHostStart:'⏳ En attente de {name}...',
+    botThinking:'🤖 Le Bot réfléchit...', yourTurn:'✨ À votre tour ({sym}) !', oppTurn:'⏱️ Tour de {name}...',
+    noTableChat:'Aucun message sur cette table...'
+  }
+};
+for (const l of Object.keys(I18N)) Object.assign(I18N[l], EXTRA_I18N[l] || EXTRA_I18N.en);
+
+function getBoardThemeName(th) {
+  if (!th) return '';
+  return (BOARD_THEME_I18N[currentLang] && BOARD_THEME_I18N[currentLang][th.id]) || (BOARD_THEME_I18N.en && BOARD_THEME_I18N.en[th.id]) || th.name;
+}
+function getEvoDesc(ev) {
+  if (!ev) return '';
+  const langKey = currentLang === 'vi' ? 'vi' : 'en';
+  return (EVO_DESC_I18N[langKey] && EVO_DESC_I18N[langKey][ev.id]) || ev.desc;
+}
+function getSkillName(sk) {
+  if (!sk) return '';
+  const langKey = currentLang === 'vi' ? 'vi' : 'en';
+  return (SKILL_I18N[langKey] && SKILL_I18N[langKey][sk.key] && SKILL_I18N[langKey][sk.key][0]) || sk.name;
+}
+function getSkillDesc(sk) {
+  if (!sk) return '';
+  const langKey = currentLang === 'vi' ? 'vi' : 'en';
+  return (SKILL_I18N[langKey] && SKILL_I18N[langKey][sk.key] && SKILL_I18N[langKey][sk.key][1]) || sk.desc;
+}
+
+let currentLang = lsGet('chim_lang', 'en');
+if (!I18N[currentLang]) currentLang = 'en';
+
+function T(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en && I18N.en[key]) || key;
+}
+function getEvoName(evo) {
+  if (!evo) return '';
+  return (EVO_I18N[currentLang] && EVO_I18N[currentLang][evo.id]) || (EVO_I18N.en && EVO_I18N.en[evo.id]) || evo.name;
+}
+function getBiomeName(biome) {
+  if (!biome) return '';
+  return (BIOME_I18N[currentLang] && BIOME_I18N[currentLang][biome.id]) || (BIOME_I18N.en && BIOME_I18N.en[biome.id]) || biome.name;
+}
+function getRoomTitle(rt) {
+  if (!rt) return '';
+  return (ROOM_TITLE_I18N[currentLang] && ROOM_TITLE_I18N[currentLang][rt.num]) || (ROOM_TITLE_I18N.en && ROOM_TITLE_I18N.en[rt.num]) || rt.title;
+}
+
+function applyLanguage(lang) {
+  if (!I18N[lang]) lang = 'en';
+  currentLang = lang;
+  lsSet('chim_lang', lang);
+  const d = I18N[lang];
+  document.title = d.pageTitle;
+  const h1 = document.querySelector('#mainMenuScreen h1'); if (h1) h1.textContent = d.mainTitle;
+  const authH2 = document.querySelector('#onlineAuthScreen h2'); if (authH2) authH2.textContent = d.authTitle;
+
+  const idKeys = [
+    'tabOnlineProfile','tabOfflineProfile','goOnlineBtn','goOfflineBtn',
+    'menuLbBtn','menuEvoBtn','menuSkinBtn','menuFriendsBtn','menuDinoBtn','menuTetrisBtn',
+    'tabLoginMode','tabRegisterMode','authSubmitBtn','authDividerTxt','backFromAuthBtn',
+    'lobbySkinBtn','lobbyFriendsLbl','lobbyLogoutBtn','backFromLobbyBtn',
+    'lblFixedRooms','lblCustomRooms','btnCreateCustomRoom','btnJoinByCode','lblMiniHub','lblWorldChatTitle','worldChatSendBtn',
+    'btnAutoCaro','btnAutoChess','btnAutoXiangqi','btnPlayDino','btnPlayTetris',
+    'offlineTitle','offlineDesc','startOfflineBtn','backFromOfflineBtn',
+    'leaveRoomBtn','gameStartBtn','gameStartHint','btnCopyRoomCode','btnShareWorldChat','btnInRoomFriends',
+    'selfRespawnBtn','selfRespawnHint','chatModeRoomBtn','chatModeWorldBtn','chatSendBtn',
+    'againBtn','resultsLbBtn','leaveBtn2','resultsTitle','transferTitle','transferDesc','hostTransferCancelBtn',
+    'lbTitle','evoTitle','friendsTitle','friendsSub','inRoomFrLbl','savedFrLbl','btnAddFriendSubmit','friendDmInviteBtn','friendDmSendBtn',
+    'caroStartBtn','caroCallBotBtn','caroRematchBtn','caroShareWorldBtn','caroLeaveBtn','caroChatSendBtn','caroReqRejectBtn',
+    'chessStartBtn','chessCallBotBtn','chessRematchBtn','chessShareWorldBtn','chessLeaveBtn','chessChatSendBtn','chessReqRejectBtn',
+    'xqStartBtn','xqCallBotBtn','xqRematchBtn','xqShareWorldBtn','xqLeaveBtn','xqChatSendBtn','xqReqRejectBtn',
+    'dinoTitleTxt','dinoScoreLbl','dinoBestLbl','dinoHintTxt','dinoRestartBtn','dinoLeaveBtn',
+    'tetrisTitleTxt','tetrisBestLbl','tetrisNextLbl','tetrisScoreLbl','tetrisLinesLbl','tetrisLevelLbl','tetrisHintTxt','tetrisRestartBtn','tetrisLeaveBtn',
+    'lbCloseBtn','evoCloseBtn','friendsCloseBtn','adminCloseBtn'
+  ];
+  for (const id of idKeys) {
+    const el = document.getElementById(id);
+    if (el && d[id]) el.textContent = d[id];
+  }
+  const gBtn = document.getElementById('googleLoginBtn');
+  if (gBtn) {
+    const svg = gBtn.querySelector('svg');
+    gBtn.innerHTML = '';
+    if (svg) gBtn.appendChild(svg);
+    gBtn.appendChild(document.createTextNode(' ' + d.googleLoginText));
+  }
+  const ctBtn = document.getElementById('chatToggleBtn');
+  if (ctBtn && !document.getElementById('chatBox').classList.contains('collapsed')) ctBtn.textContent = d.chatCollapse;
+
+  const phMap = {
+    worldChatInput: d.phWorldChat, chatInput: d.phRoomChat, joinCodeInput: d.phJoinCode,
+    addFriendNameInput: d.phAddFriend, authNameInput: d.phAuthName, authEmailInput: d.phAuthEmail,
+    authPassInput: d.phAuthPass, offlineNameInput: d.phOffName,
+    caroChatInput: d.phCaroChat, chessChatInput: d.phCaroChat, xqChatInput: d.phCaroChat, friendDmInput: d.phCaroChat
+  };
+  for (const [id, ph] of Object.entries(phMap)) { const el = document.getElementById(id); if (el && ph) el.placeholder = ph; }
+
+  const lBtn = document.getElementById('langBtn');
+  if (lBtn) lBtn.textContent = `${d.flag} ${d.code} ▾`;
+  document.querySelectorAll('.langOpt').forEach(opt => opt.classList.toggle('active', opt.dataset.lang === lang));
+
+  // Đồng bộ lại toàn bộ dữ liệu hiển thị động theo ngôn ngữ vừa chọn
+  try { renderProfileCard(); } catch (e) {}
+  try { renderLobbyHeader(); } catch (e) {}
+  try { renderLobbyWaitingPresence(); } catch (e) {}
+  try { renderLobbyRooms(); } catch (e) {}
+  try { renderCaroLobbyList(); renderChessLobbyList(); renderXiangqiLobbyList(); } catch (e) {}
+  try { renderWorldChat(cachedWorldChatMsgs, false); } catch (e) {}
+  try { updateAuthModeUI(); } catch (e) {}
+  try { lastOverlaySig = ''; updateStartOverlay(); } catch (e) {}
+  try { renderCaroThemeButtons(); renderChessThemeButtons(); renderXqThemeButtons(); } catch (e) {}
+  try { if (activeCaroData) updateCaroUI(); } catch (e) {}
+  try { if (activeChessData) updateChessUI(); } catch (e) {}
+  try { if (activeXqData) updateXqUI(); } catch (e) {}
+  try { if (document.getElementById('leaderboardPanel').classList.contains('show')) loadLeaderboardOnline(); } catch (e) {}
+  try { if (document.getElementById('evolutionPanel').classList.contains('show')) openEvolutionModal(); } catch (e) {}
+  try { if (document.getElementById('friendsPanel').classList.contains('show')) renderFriendsModal(); } catch (e) {}
+}
+
+const langBtnEl = document.getElementById('langBtn');
+const langMenuEl = document.getElementById('langMenu');
+langBtnEl.addEventListener('click', e => { e.stopPropagation(); langMenuEl.classList.toggle('hidden'); });
+document.querySelectorAll('.langOpt').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    applyLanguage(btn.dataset.lang);
+    langMenuEl.classList.add('hidden');
+    showToast(`${I18N[currentLang].flag} ${I18N[currentLang].code}`);
+  });
+});
+document.addEventListener('click', () => { if (!langMenuEl.classList.contains('hidden')) langMenuEl.classList.add('hidden'); });
+
+applyLanguage(currentLang);
+
+
+/* =========================================================
+   GOOGLE PLAY & DECREE 147/2024 COMPLIANCE (UGC MODERATION, DELETE ACCOUNT, HEALTH NOTICE)
+   ========================================================= */
+const BAD_WORDS_RE = /\b(fuck|shit|bitch|asshole|cunt|dick|nigger|faggot|slut|whore|địt|đụ|lồn|cặc|đéo|đm|dm|vcl|vl|cc|chó đẻ|mẹ mày)\b/gi;
+function filterProfanity(str) {
+  return String(str || '').replace(BAD_WORDS_RE, m => '*'.repeat(m.length));
+}
+
+let blockedUsersSet = new Set();
+try {
+  const rawBlk = JSON.parse(lsGet('chim_blocked_users', '[]') || '[]');
+  if (Array.isArray(rawBlk)) rawBlk.forEach(u => blockedUsersSet.add(String(u).toLowerCase()));
+} catch (e) {}
+
+function isUserBlocked(name) {
+  return blockedUsersSet.has(String(name || '').trim().toLowerCase());
+}
+function blockUserByName(name) {
+  const clean = String(name || '').trim();
+  if (!clean) return;
+  blockedUsersSet.add(clean.toLowerCase());
+  lsSet('chim_blocked_users', JSON.stringify(Array.from(blockedUsersSet)));
+  renderWorldChat(cachedWorldChatMsgs, false);
+  showToast(`🚫 Blocked ${clean}. You will no longer see their messages.`);
+}
+function reportUserContent(targetName, snippet) {
+  if (fbDb) {
+    push(ref(fbDb, 'rooms/_reports'), {
+      reporter: onlineProfile.name || 'Player',
+      target: String(targetName || '').slice(0, 24),
+      snippet: String(snippet || '').slice(0, 80),
+      ts: Date.now()
+    }).catch(() => {});
+  }
+  showToast(`🚩 Report submitted for ${targetName}. Thank you for keeping the community safe!`);
+}
+
+// First-time Terms & UGC Consent check when entering Online Lobby
+function checkUgcTermsConsent() {
+  if (lsGet('chim_ugc_accepted', '') === '1') return;
+  document.getElementById('ugcConsentPanel').classList.add('show');
+}
+document.getElementById('btnAcceptUgcTerms').addEventListener('click', () => {
+  lsSet('chim_ugc_accepted', '1');
+  document.getElementById('ugcConsentPanel').classList.remove('show');
+  showToast('✅ Terms & Community Guidelines accepted.');
+});
+
+// In-App Account & Data Deletion (Mandatory Google Play User Data Policy)
+document.getElementById('lobbyDeleteAccBtn').addEventListener('click', () => {
+  if (isAdmin) { showToast('👑 Admin demo session cannot be deleted here.'); return; }
+  document.getElementById('deleteAccMsg').textContent = currentLang === 'vi'
+    ? '⚠️ Bạn có chắc chắn muốn XÓA VĨNH VIỄN tài khoản và toàn bộ dữ liệu (Lv, EXP, Top 10, Bạn bè)? Hành động này không thể hoàn tác!'
+    : '⚠️ Permanently DELETE your account and all cloud data (Level, EXP, Leaderboard, Friends)? This cannot be undone!';
+  document.getElementById('deleteAccModal').classList.add('show');
+});
+document.getElementById('btnCancelDeleteAcc').addEventListener('click', () => {
+  document.getElementById('deleteAccModal').classList.remove('show');
+});
+document.getElementById('btnConfirmDeleteAcc').addEventListener('click', async () => {
+  document.getElementById('deleteAccModal').classList.remove('show');
+  try {
+    const uid = currentUser && currentUser.uid;
+    const pName = (onlineProfile.name || '').trim();
+    removeLobbyPresence();
+    if (fbDb && uid) await remove(ref(fbDb, 'users/' + uid)).catch(() => {});
+    if (fbDb && pName) {
+      const safeKey = pName.replace(/[.#$\[\]\/]/g, '_');
+      if (safeKey) await remove(ref(fbDb, 'leaderboard/' + safeKey)).catch(() => {});
+    }
+    if (fbAuth && fbAuth.currentUser) {
+      try { await deleteUser(fbAuth.currentUser); }
+      catch (authErr) { await signOut(fbAuth).catch(() => {}); }
+    }
+    currentUser = null;
+    welcomedOnlineUid = '';
+    inboxSubscribedKey = '';
+    resetOnlineProfileState(true);
+    renderProfileCard();
+    showScreen('mainMenuScreen');
+    showToast(currentLang === 'vi' ? '🗑️ Đã xóa vĩnh viễn tài khoản và dữ liệu!' : '🗑️ Account and all associated data permanently deleted.');
+  } catch (e) {
+    showToast('⚠️ Please sign in again and retry account deletion.');
+  }
+});
+
+// Periodic 30-minute Health Warning (Decree 147/2024/ND-CP)
+setInterval(() => {
+  const txt = currentLang === 'vi'
+    ? '⚠️ Khuyến cáo: Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.'
+    : '⚠️ Health Notice: Playing more than 180 minutes per day may negatively affect your health.';
+  showToast(txt);
+}, 30 * 60 * 1000);
 
 renderProfileCard();
 updateAdminUI();
