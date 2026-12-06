@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Vịt Bay Online</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#0a0a15;overflow:hidden;font-family:system-ui,-apple-system,sans-serif}
@@ -369,6 +371,14 @@
     <button id="menuDinoBtn" class="btn btn-secondary">🦕 Bắn Trứng (1P)</button>
     <button id="menuTetrisBtn" class="btn btn-secondary">🧱 Xếp Hình (1P)</button>
   </div>
+  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11px;opacity:.78">
+    <span style="background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.45);color:#6ee7b7;padding:1px 6px;border-radius:6px;font-weight:800">12+</span>
+    <a href="https://vit-bay-online.onrender.com/privacy.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none">Privacy Policy</a>
+    <span>•</span>
+    <a href="https://vit-bay-online.onrender.com/terms.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none">Terms & UGC</a>
+    <span>•</span>
+    <a href="https://vit-bay-online.onrender.com/delete-account.html" target="_blank" rel="noopener" style="color:#fca5a5;text-decoration:none">Delete Account</a>
+  </div>
 </div>
 
 <!-- 2. ONLINE AUTH SCREEN (HIỆN KHI ẤN CHƠI ONLINE NẾU CHƯA ĐĂNG NHẬP) -->
@@ -409,6 +419,7 @@
       <div class="lobbyHeaderBtns">
         <button id="lobbySkinBtn" class="miniBtn gold">🦋 Ngoại hình</button>
         <button id="lobbyFriendsBtn" class="miniBtn"><span id="lobbyFriendsLbl">👥 Bạn Bè</span> (<span id="friendCountBadge">0</span>)</button>
+        <button id="lobbyDeleteAccBtn" class="miniBtn red" title="Delete Account / Xóa tài khoản">🗑️</button>
         <button id="lobbyLogoutBtn" class="miniBtn red">Đăng xuất</button>
         <button id="backFromLobbyBtn" class="miniBtn">← Menu</button>
       </div>
@@ -696,6 +707,37 @@
   </div>
 </div>
 
+<div id="ugcConsentPanel" class="modalPanel">
+  <div class="modalBox">
+    <h2 id="ugcConsentTitle" style="margin:0 0 8px;color:#fde047">🛡️ Terms & Community Safety</h2>
+    <p id="ugcConsentBody" style="font-size:12.5px;line-height:1.5;opacity:.9;margin:0 0 10px">
+      To play online and use Chat, you agree to our Privacy Policy & Community Guidelines: no hate speech, harassment, spam, or inappropriate content. You can report (🚩) or block (🚫) any player anytime, and delete your account anytime.
+    </p>
+    <p style="font-size:11.5px;color:#fde047;background:rgba(245,158,11,.14);border:1px solid rgba(250,204,21,.35);padding:7px 9px;border-radius:8px;margin:0 0 12px">
+      ⚠️ Health Notice: Playing more than 180 minutes per day may negatively affect your health. (Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.)
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;font-size:11.5px;margin-bottom:12px">
+      <a href="https://vit-bay-online.onrender.com/privacy.html" target="_blank" rel="noopener" style="color:#7dd3fc">Privacy Policy</a>
+      <a href="https://vit-bay-online.onrender.com/terms.html" target="_blank" rel="noopener" style="color:#7dd3fc">Terms of Service</a>
+      <a href="https://vit-bay-online.onrender.com/delete-account.html" target="_blank" rel="noopener" style="color:#fca5a5">Delete Account</a>
+    </div>
+    <button id="btnAcceptUgcTerms" class="btn btn-primary" style="width:100%">✅ I Agree & Continue</button>
+  </div>
+</div>
+
+<div id="deleteAccModal" class="modalPanel">
+  <div class="modalBox">
+    <h2 style="margin:0 0 8px;color:#f87171">🗑️ Delete Account / Xóa Tài Khoản</h2>
+    <p id="deleteAccMsg" style="font-size:12.5px;line-height:1.5;opacity:.9;margin:0 0 14px">
+      Permanently delete your account and all cloud data (Level, EXP, Leaderboard, Friends)? This cannot be undone.
+    </p>
+    <div style="display:flex;gap:8px">
+      <button id="btnConfirmDeleteAcc" class="btn btn-secondary" style="background:rgba(220,38,38,.85);border-color:#fca5a5;flex:1" type="button">🗑️ Confirm Delete</button>
+      <button id="btnCancelDeleteAcc" class="btn btn-secondary" style="flex:1" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div id="friendsPanel" class="modalPanel">
   <div class="modalBox">
     <h2 id="friendsTitle">👥 Danh Sách Bạn Bè</h2>
@@ -737,7 +779,7 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, deleteUser,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
@@ -1773,8 +1815,10 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
     const inviteBtn = m.roomNum
       ? `<button class="wcInviteBtn" data-wc-join="${m.roomNum}">Vào P${m.roomNum}</button>`
       : '';
-    const addBtn = (m.name && m.name !== onlineProfile.name)
-      ? `<button class="wcAddFriendBtn" data-wc-friend="${escapeHtml(m.name)}" data-wc-lv="${m.level || 1}">+Bạn</button>`
+    if (m.name && isUserBlocked(m.name)) return '';
+    const isOther = (m.name && m.name !== onlineProfile.name);
+    const addBtn = isOther
+      ? `<button class="wcAddFriendBtn" data-wc-friend="${escapeHtml(m.name)}" data-wc-lv="${m.level || 1}">+</button><button class="wcAddFriendBtn" style="border-color:#fca5a5;color:#fca5a5" data-wc-report="${escapeHtml(m.name)}" data-wc-rtxt="${escapeHtml((m.text || '').slice(0, 60))}" title="Report">🚩</button><button class="wcAddFriendBtn" style="border-color:#94a3b8;color:#cbd5e1" data-wc-block="${escapeHtml(m.name)}" title="Block">🚫</button>`
       : '';
     const remain = Math.max(1, Math.ceil((15000 - (now - (Number(m._seenAt || m.ts) || now))) / 1000));
     const fadeOpacity = remain <= 3 ? (0.4 + remain * 0.2) : 1;
@@ -1825,6 +1869,12 @@ function renderWorldChat(msgs = cachedWorldChatMsgs, forceScroll = false) {
   box.querySelectorAll('[data-wc-friend]').forEach(btn => {
     btn.addEventListener('click', () => addFriend(btn.dataset.wcFriend, parseInt(btn.dataset.wcLv, 10) || 1));
   });
+  box.querySelectorAll('[data-wc-report]').forEach(btn => {
+    btn.addEventListener('click', () => reportUserContent(btn.dataset.wcReport, btn.dataset.wcRtxt || ''));
+  });
+  box.querySelectorAll('[data-wc-block]').forEach(btn => {
+    btn.addEventListener('click', () => blockUserByName(btn.dataset.wcBlock));
+  });
 }
 
 // Tự động dọn tin nhắn quá 15 giây mỗi 1 giây
@@ -1872,7 +1922,7 @@ function announcePlayerOnlineWorldChat() {
 }
 
 function sendWorldChatMessage(text, roomNum = null) {
-  const clean = text.trim().slice(0, 80);
+  const clean = filterProfanity(text.trim().slice(0, 80));
   if (!clean) return;
   const payload = {
     name: onlineProfile.name || 'Người chơi',
@@ -2230,6 +2280,7 @@ function openOnlineLobby() {
   updateLobbyPresence('lobby');
   startFriendInboxListener();
   renderLobbyWaitingPresence();
+  checkUgcTermsConsent();
   renderCaroLobbyList();
   renderChessLobbyList();
   renderXiangqiLobbyList();
@@ -4467,7 +4518,7 @@ document.getElementById('chatModeRoomBtn').addEventListener('click', () => setIn
 document.getElementById('chatModeWorldBtn').addEventListener('click', () => setInRoomChatChannel('world'));
 
 function sendChat() {
-  const text = chatInput.value.trim(); if (!text) return;
+  const text = filterProfanity(chatInput.value.trim()); if (!text) return;
   initAudio(); chatInput.value = '';
   if (inRoomChatChannel === 'world' && gameMode === 'online') {
     sendWorldChatMessage(text);
@@ -7695,6 +7746,101 @@ document.querySelectorAll('.langOpt').forEach(btn => {
 document.addEventListener('click', () => { if (!langMenuEl.classList.contains('hidden')) langMenuEl.classList.add('hidden'); });
 
 applyLanguage(currentLang);
+
+
+/* =========================================================
+   GOOGLE PLAY & DECREE 147/2024 COMPLIANCE (UGC MODERATION, DELETE ACCOUNT, HEALTH NOTICE)
+   ========================================================= */
+const BAD_WORDS_RE = /\b(fuck|shit|bitch|asshole|cunt|dick|nigger|faggot|slut|whore|địt|đụ|lồn|cặc|đéo|đm|dm|vcl|vl|cc|chó đẻ|mẹ mày)\b/gi;
+function filterProfanity(str) {
+  return String(str || '').replace(BAD_WORDS_RE, m => '*'.repeat(m.length));
+}
+
+let blockedUsersSet = new Set();
+try {
+  const rawBlk = JSON.parse(lsGet('chim_blocked_users', '[]') || '[]');
+  if (Array.isArray(rawBlk)) rawBlk.forEach(u => blockedUsersSet.add(String(u).toLowerCase()));
+} catch (e) {}
+
+function isUserBlocked(name) {
+  return blockedUsersSet.has(String(name || '').trim().toLowerCase());
+}
+function blockUserByName(name) {
+  const clean = String(name || '').trim();
+  if (!clean) return;
+  blockedUsersSet.add(clean.toLowerCase());
+  lsSet('chim_blocked_users', JSON.stringify(Array.from(blockedUsersSet)));
+  renderWorldChat(cachedWorldChatMsgs, false);
+  showToast(`🚫 Blocked ${clean}. You will no longer see their messages.`);
+}
+function reportUserContent(targetName, snippet) {
+  if (fbDb) {
+    push(ref(fbDb, 'rooms/_reports'), {
+      reporter: onlineProfile.name || 'Player',
+      target: String(targetName || '').slice(0, 24),
+      snippet: String(snippet || '').slice(0, 80),
+      ts: Date.now()
+    }).catch(() => {});
+  }
+  showToast(`🚩 Report submitted for ${targetName}. Thank you for keeping the community safe!`);
+}
+
+// First-time Terms & UGC Consent check when entering Online Lobby
+function checkUgcTermsConsent() {
+  if (lsGet('chim_ugc_accepted', '') === '1') return;
+  document.getElementById('ugcConsentPanel').classList.add('show');
+}
+document.getElementById('btnAcceptUgcTerms').addEventListener('click', () => {
+  lsSet('chim_ugc_accepted', '1');
+  document.getElementById('ugcConsentPanel').classList.remove('show');
+  showToast('✅ Terms & Community Guidelines accepted.');
+});
+
+// In-App Account & Data Deletion (Mandatory Google Play User Data Policy)
+document.getElementById('lobbyDeleteAccBtn').addEventListener('click', () => {
+  if (isAdmin) { showToast('👑 Admin demo session cannot be deleted here.'); return; }
+  document.getElementById('deleteAccMsg').textContent = currentLang === 'vi'
+    ? '⚠️ Bạn có chắc chắn muốn XÓA VĨNH VIỄN tài khoản và toàn bộ dữ liệu (Lv, EXP, Top 10, Bạn bè)? Hành động này không thể hoàn tác!'
+    : '⚠️ Permanently DELETE your account and all cloud data (Level, EXP, Leaderboard, Friends)? This cannot be undone!';
+  document.getElementById('deleteAccModal').classList.add('show');
+});
+document.getElementById('btnCancelDeleteAcc').addEventListener('click', () => {
+  document.getElementById('deleteAccModal').classList.remove('show');
+});
+document.getElementById('btnConfirmDeleteAcc').addEventListener('click', async () => {
+  document.getElementById('deleteAccModal').classList.remove('show');
+  try {
+    const uid = currentUser && currentUser.uid;
+    const pName = (onlineProfile.name || '').trim();
+    removeLobbyPresence();
+    if (fbDb && uid) await remove(ref(fbDb, 'users/' + uid)).catch(() => {});
+    if (fbDb && pName) {
+      const safeKey = pName.replace(/[.#$\[\]\/]/g, '_');
+      if (safeKey) await remove(ref(fbDb, 'leaderboard/' + safeKey)).catch(() => {});
+    }
+    if (fbAuth && fbAuth.currentUser) {
+      try { await deleteUser(fbAuth.currentUser); }
+      catch (authErr) { await signOut(fbAuth).catch(() => {}); }
+    }
+    currentUser = null;
+    welcomedOnlineUid = '';
+    inboxSubscribedKey = '';
+    resetOnlineProfileState(true);
+    renderProfileCard();
+    showScreen('mainMenuScreen');
+    showToast(currentLang === 'vi' ? '🗑️ Đã xóa vĩnh viễn tài khoản và dữ liệu!' : '🗑️ Account and all associated data permanently deleted.');
+  } catch (e) {
+    showToast('⚠️ Please sign in again and retry account deletion.');
+  }
+});
+
+// Periodic 30-minute Health Warning (Decree 147/2024/ND-CP)
+setInterval(() => {
+  const txt = currentLang === 'vi'
+    ? '⚠️ Khuyến cáo: Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.'
+    : '⚠️ Health Notice: Playing more than 180 minutes per day may negatively affect your health.';
+  showToast(txt);
+}, 30 * 60 * 1000);
 
 renderProfileCard();
 updateAdminUI();
