@@ -779,11 +779,11 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, deleteUser,
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, deleteUser,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
-  getDatabase, ref, get, set, push, remove, onValue, onDisconnect, query, orderByChild, limitToLast
+  getDatabase, ref, get, set, update, push, remove, onValue, onDisconnect, query, orderByChild, limitToLast
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const FIREBASE_CONFIG = {
@@ -1509,18 +1509,37 @@ document.getElementById('authSubmitBtn').addEventListener('click', async () => {
   }
 });
 
+const isCapacitorNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+if (fbAuth) {
+  getRedirectResult(fbAuth).then(res => {
+    if (res && res.user) {
+      pendingOpenOnlineLobby = false;
+      openOnlineLobby();
+    }
+  }).catch(() => {});
+}
+
 document.getElementById('googleLoginBtn').addEventListener('click', async () => {
-  if (!fbAuth) { document.getElementById('authFormStatus').textContent = 'Chưa khởi tạo Firebase Auth.'; return; }
+  if (!fbAuth) { document.getElementById('authFormStatus').textContent = 'Firebase Auth not ready.'; return; }
   const st = document.getElementById('authFormStatus');
-  st.textContent = '⏳ Đang mở đăng nhập Google...';
+  st.textContent = currentLang === 'vi' ? '⏳ Đang mở đăng nhập Google...' : '⏳ Opening Google Sign-In...';
   pendingOpenOnlineLobby = true;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
   try {
-    await signInWithPopup(fbAuth, new GoogleAuthProvider());
+    if (isCapacitorNative) {
+      await signInWithRedirect(fbAuth, provider);
+      return;
+    }
+    await signInWithPopup(fbAuth, provider);
   } catch (e) {
+    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+      try { await signInWithRedirect(fbAuth, provider); return; } catch (e2) { e = e2; }
+    }
     pendingOpenOnlineLobby = false;
-    if (e.code === 'auth/unauthorized-domain') st.textContent = '⚠️ Hãy thêm tên miền vào Firebase Auth → Authorized domains';
-    else if (e.code === 'auth/popup-closed-by-user') st.textContent = 'Bạn đã đóng cửa sổ đăng nhập.';
-    else st.textContent = '⚠️ Lỗi Google: ' + (e.code || e.message);
+    if (e.code === 'auth/unauthorized-domain') st.textContent = '⚠️ Add domain (localhost) in Firebase Auth → Authorized domains';
+    else if (e.code === 'auth/popup-closed-by-user') st.textContent = currentLang === 'vi' ? 'Bạn đã đóng cửa sổ đăng nhập.' : 'Sign-in window closed.';
+    else st.textContent = '⚠️ Google Error: ' + (e.code || e.message);
   }
 });
 
@@ -4698,6 +4717,7 @@ let activeCaroData = null;
 let activeCaroUnsub = null;
 let caroMyKey = '';
 let caroBotTimer = null;
+let caroBotBusy = false;
 
 const caroCanvas = document.getElementById('caroCanvas');
 const caroCtx = caroCanvas.getContext('2d');
@@ -4882,6 +4902,7 @@ async function joinCaroRoom(roomId, asSpectator = false) {
 
 async function leaveCaroRoom(backToLobby = true) {
   if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
+  caroBotBusy = false;
   if (activeCaroUnsub) { try { activeCaroUnsub(); } catch (e) {} activeCaroUnsub = null; }
   const rid = activeCaroRoomId;
   const role = activeCaroRole;
@@ -4992,6 +5013,7 @@ function computeCaroBotMove(boardMap) {
 }
 
 function scheduleCaroBotMoveIfNeeded() {
+  if (caroBotBusy) return;
   if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
   if (!activeCaroRoomId || !activeCaroData || !fbDb) return;
   if (activeCaroRole !== 'X') return;
@@ -4999,27 +5021,32 @@ function scheduleCaroBotMoveIfNeeded() {
   if (!d.started || d.winner || !d.p2 || !d.p2.isBot || d.turn !== 'O') return;
   caroBotTimer = setTimeout(async () => {
     caroBotTimer = null;
-    if (!activeCaroRoomId || !activeCaroData || activeCaroRole !== 'X') return;
+    if (caroBotBusy || !activeCaroRoomId || !activeCaroData || activeCaroRole !== 'X') return;
     const cur = activeCaroData;
     if (!cur.started || cur.winner || !cur.p2 || !cur.p2.isBot || cur.turn !== 'O') return;
     const board = { ...(cur.board || {}) };
     const mv = computeCaroBotMove(board);
     const key = `${mv.r}_${mv.c}`;
     if (board[key]) return;
+    caroBotBusy = true;
     board[key] = 'O';
     const winLine = checkCaroWin(board, mv.r, mv.c, 'O');
     try {
       beep(680, .06, 'sine', .07);
-      await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board/${key}`), 'O');
-      await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), { r: mv.r, c: mv.c });
+      const patch = {};
+      patch[`board/${key}`] = 'O';
+      patch['lastMove'] = { r: mv.r, c: mv.c };
       if (winLine) {
-        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), 'O');
-        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), winLine);
+        patch['winner'] = 'O';
+        patch['winLine'] = winLine;
+        patch['turn'] = 'X';
         beep(320, .2, 'sawtooth', .09);
       } else {
-        await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), 'X');
+        patch['turn'] = 'X';
       }
+      await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch);
     } catch (e) {}
+    finally { caroBotBusy = false; }
   }, 420);
 }
 
@@ -5251,15 +5278,17 @@ caroCanvas.addEventListener('click', async e => {
   const nextTurn = activeCaroRole === 'X' ? 'O' : 'X';
 
   beep(activeCaroRole === 'X' ? 560 : 680, .06, 'sine', .07);
-  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board/${key}`), activeCaroRole);
-  await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/lastMove`), { r, c });
+  const patch = {};
+  patch[`board/${key}`] = activeCaroRole;
+  patch['lastMove'] = { r, c };
   if (winLine) {
-    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), activeCaroRole);
-    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winLine`), winLine);
+    patch['winner'] = activeCaroRole;
+    patch['winLine'] = winLine;
     beep(980, .18, 'triangle', .1);
   } else {
-    await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/turn`), nextTurn);
+    patch['turn'] = nextTurn;
   }
+  await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch);
 });
 
 // Chủ phòng bấm Gọi Bot chơi cùng
@@ -5670,10 +5699,9 @@ function scheduleChessBotMove() {
     let winner = '';
     if (nextOppMoves.length === 0) winner = isChessKingInCheck(nb, 'w') ? 'b' : 'draw';
     beep(540, .06, 'sine', .07);
-    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/board`), nb);
-    await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/lastMove`), mv);
-    if (winner) await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/winner`), winner);
-    else await set(ref(fbDb, `rooms/_chess/${activeChessRoomId}/turn`), 'w');
+    const patch = { board: nb, lastMove: mv, turn: 'w' };
+    if (winner) patch.winner = winner;
+    await update(ref(fbDb, `rooms/_chess/${activeChessRoomId}`), patch);
   }, 460);
 }
 
@@ -6367,10 +6395,9 @@ function scheduleXqBotMove() {
     const nb = applyXqMoveSim(cur.board || {}, mv);
     const nextOpp = getXqLegalMoves(nb, 'r');
     beep(540, .06, 'sine', .07);
-    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/board`), nb);
-    await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/lastMove`), mv);
-    if (nextOpp.length === 0) await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/winner`), 'b');
-    else await set(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}/turn`), 'r');
+    const patch = { board: nb, lastMove: mv, turn: 'r' };
+    if (nextOpp.length === 0) patch.winner = 'b';
+    await update(ref(fbDb, `rooms/_xiangqi/${activeXqRoomId}`), patch);
   }, 480);
 }
 
