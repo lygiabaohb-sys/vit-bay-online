@@ -12,7 +12,7 @@
   .hidden{display:none !important}
   #gameWrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
   canvas{display:block;max-width:100vw;max-height:100vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);cursor:pointer}
-  .overlay{position:fixed;inset:0;background:rgba(10,10,21,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:100;padding:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-y:auto}
+  .overlay{position:fixed;inset:0;background:linear-gradient(180deg,#0b1022 0%,#0f172a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:100;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .overlayTop{justify-content:flex-start;padding-top:54px;padding-bottom:24px}
   h1{margin:0 0 12px;font-size:28px;text-align:center;background:linear-gradient(135deg,#f7d51d,#ff5566,#4ec0ca);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   h2{margin:0 0 12px;font-size:20px;text-align:center}
@@ -102,7 +102,7 @@
   #langWrap{position:relative;display:inline-flex;align-items:center}
   #ui #langBtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 8px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;transition:.2s;text-shadow:0 1px 5px rgba(0,0,0,.9);white-space:nowrap;min-width:0}
   #ui #langBtn:hover{background:rgba(255,255,255,.15)}
-  #langMenu{position:absolute;top:calc(100% + 5px);left:0;right:auto;min-width:116px;background:rgba(15,23,42,.96);border:1px solid rgba(250,204,21,.45);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.75);z-index:300;backdrop-filter:blur(10px)}
+  #langMenu{position:absolute;top:calc(100% + 5px);left:0;right:auto;min-width:116px;background:rgba(15,23,42,.96);border:1px solid rgba(250,204,21,.45);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.75);z-index:300}
   #ui .langOpt{padding:5px 8px;border-radius:7px;border:none;background:transparent;color:#f8fafc;font-size:11.5px;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.12s;min-width:0;width:100%;white-space:nowrap}
   #ui .langOpt:hover{background:rgba(56,189,248,.22)}
   #ui .langOpt.active{background:rgba(250,204,21,.24);color:#fde047}
@@ -128,12 +128,12 @@
   #chatBox.collapsed{width:auto}
   #chatBox.collapsed #chatMessages,#chatBox.collapsed #inRoomWorldMessages,#chatBox.collapsed #chatInputWrap,#chatBox.collapsed .chatChannelTabs{display:none}
   .chatTopBar{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
-  #chatToggleBtn{padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+  #chatToggleBtn{padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
   .chatChannelTabs{display:flex;gap:3px;background:rgba(15,23,42,.78);padding:2px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
   .chatChanBtn{padding:3px 7px;border-radius:999px;border:none;background:transparent;color:#cbd5e1;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .chatChanBtn.active{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff}
   .chatChanBtn.active.world{background:linear-gradient(135deg,#d97706,#f59e0b);color:#111}
-  #chatMessages,#inRoomWorldMessages{max-height:115px;overflow-y:auto;background:rgba(0,0,0,.5);border-radius:10px;padding:6px 8px;color:#fff;font-size:11.5px;display:flex;flex-direction:column;gap:3px;backdrop-filter:blur(4px)}
+  #chatMessages,#inRoomWorldMessages{max-height:115px;overflow-y:auto;background:rgba(0,0,0,.5);border-radius:10px;padding:6px 8px;color:#fff;font-size:11.5px;display:flex;flex-direction:column;gap:3px}
   .chatLine .who{font-weight:700;margin-right:4px}
   #chatInputWrap{display:flex;gap:4px}
   #chatInput{flex:1;min-width:0;padding:5px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.58);color:#fff;font-size:12px;outline:none;margin:0}
@@ -148,7 +148,7 @@
   .resultRow .score{font-weight:700;color:#ffe066;font-size:17px}
   #levelUpBanner{width:100%;max-width:340px;background:linear-gradient(135deg,rgba(247,213,29,.22),rgba(78,192,202,.18));border:1px solid rgba(247,213,29,.45);border-radius:12px;padding:10px 14px;margin-bottom:12px;text-align:center;font-size:12.5px;line-height:1.45}
 
-  .modalPanel{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;z-index:300;backdrop-filter:blur(4px);padding:14px}
+  .modalPanel{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:300;padding:14px}
   .modalPanel.show{display:flex}
   .modalBox{background:#1a1a2e;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:20px;max-width:430px;width:100%;color:#fff;max-height:84vh;overflow-y:auto;box-shadow:0 16px 48px rgba(0,0,0,.75)}
   .modalBox h2{margin:0 0 6px;font-size:19px;text-align:center}
@@ -401,6 +401,7 @@
       Tiếp tục bằng Google
     </button>
     <div id="authFormStatus"></div>
+    <div style="font-size:10px;color:#64748b;text-align:center;margin-top:4px">Build v18 • Native Google Auth</div>
   </div>
   <button id="backFromAuthBtn" class="btn btn-secondary" style="margin-top:12px">← Quay lại Menu</button>
 </div>
@@ -779,7 +780,7 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, deleteUser,
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithCredential, signOut, onAuthStateChanged, deleteUser,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
@@ -1522,22 +1523,57 @@ if (fbAuth) {
 document.getElementById('googleLoginBtn').addEventListener('click', async () => {
   if (!fbAuth) { document.getElementById('authFormStatus').textContent = 'Firebase Auth not ready.'; return; }
   const st = document.getElementById('authFormStatus');
-  st.textContent = currentLang === 'vi' ? '⏳ Đang mở đăng nhập Google...' : '⏳ Opening Google Sign-In...';
+  st.textContent = currentLang === 'vi' ? '⏳ Đang mở danh sách tài khoản Google trên máy...' : '⏳ Opening Google Account Picker...';
   pendingOpenOnlineLobby = true;
+
+  // 1. Trên App Android/iOS (Capacitor): BẮT BUỘC dùng hộp chọn tài khoản Google gốc trên máy, TUYỆT ĐỐI KHÔNG rơi sang trang web gamevui-8038c.firebaseapp.com!
+  const nativeFbAuth = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseAuthentication;
+  if (isCapacitorNative) {
+    if (!nativeFbAuth || typeof nativeFbAuth.signInWithGoogle !== 'function') {
+      pendingOpenOnlineLobby = false;
+      st.textContent = currentLang === 'vi'
+        ? '⚠️ Bản APK này thiếu plugin Google gốc (@capacitor-firebase/authentication). Hãy cập nhật package.json, variables.gradle & workflow .github/workflows/build-app.yml rồi build lại.'
+        : '⚠️ Native Google Sign-In plugin missing in this APK build. Update package.json, variables.gradle & workflow then rebuild.';
+      return;
+    }
+    try {
+      let res;
+      try {
+        res = await nativeFbAuth.signInWithGoogle({ useCredentialManager: true });
+      } catch (e1) {
+        const msg1 = String(e1 && (e1.message || e1.code) || e1);
+        if (/cancel/i.test(msg1)) throw e1;
+        // Fallback sang Google Play Services Account Picker gốc trên máy
+        res = await nativeFbAuth.signInWithGoogle({ useCredentialManager: false });
+      }
+      const idToken = res && res.credential && res.credential.idToken;
+      if (!idToken) throw new Error('Missing Google ID token — kiểm tra google-services.json & SHA-1 trên Firebase Console.');
+      const cred = GoogleAuthProvider.credential(idToken);
+      await signInWithCredential(fbAuth, cred);
+      return;
+    } catch (ne) {
+      pendingOpenOnlineLobby = false;
+      const msg = String(ne && (ne.message || ne.code) || ne);
+      if (/cancel/i.test(msg)) {
+        st.textContent = currentLang === 'vi' ? 'Bạn đã hủy chọn tài khoản Google.' : 'Google sign-in cancelled.';
+      } else {
+        st.textContent = (currentLang === 'vi' ? '⚠️ Lỗi Google gốc: ' : '⚠️ Native Google Error: ') + msg.slice(0, 140);
+      }
+      return;
+    }
+  }
+
+  // 2. Trên trình duyệt Web (Chrome/Safari)
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   try {
-    if (isCapacitorNative) {
-      await signInWithRedirect(fbAuth, provider);
-      return;
-    }
     await signInWithPopup(fbAuth, provider);
   } catch (e) {
     if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
       try { await signInWithRedirect(fbAuth, provider); return; } catch (e2) { e = e2; }
     }
     pendingOpenOnlineLobby = false;
-    if (e.code === 'auth/unauthorized-domain') st.textContent = '⚠️ Add domain (localhost) in Firebase Auth → Authorized domains';
+    if (e.code === 'auth/unauthorized-domain') st.textContent = '⚠️ Add domain in Firebase Auth → Authorized domains';
     else if (e.code === 'auth/popup-closed-by-user') st.textContent = currentLang === 'vi' ? 'Bạn đã đóng cửa sổ đăng nhập.' : 'Sign-in window closed.';
     else st.textContent = '⚠️ Google Error: ' + (e.code || e.message);
   }
@@ -3822,11 +3858,23 @@ function checkMidMatchMyDeath() {
   }
 }
 
+function isAnyFullOverlayOpen() {
+  return ['onlineAuthScreen','onlineLobbyScreen','offlineSetupScreen','caroScreen','chessScreen','xiangqiScreen','dinoScreen','tetrisScreen']
+    .some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+}
+
 function startMenuLoop() {
   stopActiveLoop();
   let lastT = performance.now();
   function tick(now) {
     if (isHost || inRoom) return;
+    const isTyping = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA');
+    if (isTyping || isAnyFullOverlayOpen()) {
+      // Tạm dừng vẽ canvas 60fps phía sau overlay để bàn phím Android không bao giờ bị treo/giật
+      lastT = now;
+      activeRafId = requestAnimationFrame(tick);
+      return;
+    }
     const dt = Math.max(0, Math.min((now - lastT) / 1000, 0.05)); lastT = now;
     snap.sceneryDist = (snap.sceneryDist || 0) + 34 * dt;
     snap.dayTime = (snap.dayTime || 0) + dt;
@@ -4718,6 +4766,8 @@ let activeCaroUnsub = null;
 let caroMyKey = '';
 let caroBotTimer = null;
 let caroBotBusy = false;
+let caroBotLastXCount = -1;
+let caroPlayerBusy = false;
 
 const caroCanvas = document.getElementById('caroCanvas');
 const caroCtx = caroCanvas.getContext('2d');
@@ -4903,6 +4953,8 @@ async function joinCaroRoom(roomId, asSpectator = false) {
 async function leaveCaroRoom(backToLobby = true) {
   if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
   caroBotBusy = false;
+  caroBotLastXCount = -1;
+  caroPlayerBusy = false;
   if (activeCaroUnsub) { try { activeCaroUnsub(); } catch (e) {} activeCaroUnsub = null; }
   const rid = activeCaroRoomId;
   const role = activeCaroRole;
@@ -5012,23 +5064,43 @@ function computeCaroBotMove(boardMap) {
   return best || { r: 7, c: 7 };
 }
 
+function countCaroPieces(boardMap) {
+  let xCnt = 0, oCnt = 0;
+  for (const v of Object.values(boardMap || {})) {
+    if (v === 'X') xCnt++;
+    else if (v === 'O') oCnt++;
+  }
+  return { xCnt, oCnt };
+}
+
 function scheduleCaroBotMoveIfNeeded() {
   if (caroBotBusy) return;
-  if (caroBotTimer) { clearTimeout(caroBotTimer); caroBotTimer = null; }
   if (!activeCaroRoomId || !activeCaroData || !fbDb) return;
   if (activeCaroRole !== 'X') return;
   const d = activeCaroData;
   if (!d.started || d.winner || !d.p2 || !d.p2.isBot || d.turn !== 'O') return;
+
+  // BẤT BIẾN TOÁN HỌC: X luôn đi trước nên chỉ tới lượt Bot (O) khi xCnt === oCnt + 1 và chưa phản hồi cho xCnt này!
+  const { xCnt, oCnt } = countCaroPieces(d.board);
+  if (xCnt !== oCnt + 1 || xCnt <= caroBotLastXCount) return;
+  if (caroBotTimer) return; // Đã lên lịch cho nước này rồi, không đặt trùng timer!
+
   caroBotTimer = setTimeout(async () => {
     caroBotTimer = null;
     if (caroBotBusy || !activeCaroRoomId || !activeCaroData || activeCaroRole !== 'X') return;
     const cur = activeCaroData;
     if (!cur.started || cur.winner || !cur.p2 || !cur.p2.isBot || cur.turn !== 'O') return;
     const board = { ...(cur.board || {}) };
+    const counts = countCaroPieces(board);
+    if (counts.xCnt !== counts.oCnt + 1 || counts.xCnt <= caroBotLastXCount) return;
+
     const mv = computeCaroBotMove(board);
     const key = `${mv.r}_${mv.c}`;
     if (board[key]) return;
+
+    // Khóa đồng bộ TRƯỚC khi gọi mạng -> tuyệt đối không thể đánh nước thứ 2 cho cùng lượt!
     caroBotBusy = true;
+    caroBotLastXCount = counts.xCnt;
     board[key] = 'O';
     const winLine = checkCaroWin(board, mv.r, mv.c, 'O');
     try {
@@ -5036,17 +5108,18 @@ function scheduleCaroBotMoveIfNeeded() {
       const patch = {};
       patch[`board/${key}`] = 'O';
       patch['lastMove'] = { r: mv.r, c: mv.c };
+      patch['turn'] = 'X';
       if (winLine) {
         patch['winner'] = 'O';
         patch['winLine'] = winLine;
-        patch['turn'] = 'X';
         beep(320, .2, 'sawtooth', .09);
-      } else {
-        patch['turn'] = 'X';
       }
       await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch);
-    } catch (e) {}
-    finally { caroBotBusy = false; }
+    } catch (e) {
+      caroBotLastXCount = counts.xCnt - 1;
+    } finally {
+      caroBotBusy = false;
+    }
   }, 420);
 }
 
@@ -5258,7 +5331,12 @@ caroCanvas.addEventListener('click', async e => {
     showToast(activeCaroRole === 'X' ? '▶ Hãy ấn "Bắt đầu trận đấu" trước khi đánh!' : '⏳ Chờ chủ phòng ấn Bắt đầu!');
     return;
   }
+  if (caroPlayerBusy || caroBotBusy) return;
   if (activeCaroData.turn !== activeCaroRole) { showToast('⏳ Chưa tới lượt của bạn!'); return; }
+  if (activeCaroData.p2 && activeCaroData.p2.isBot) {
+    const { xCnt, oCnt } = countCaroPieces(activeCaroData.board);
+    if (xCnt !== oCnt) return;
+  }
 
   const rect = caroCanvas.getBoundingClientRect();
   const scale = caroCanvas.width / rect.width;
@@ -5288,12 +5366,15 @@ caroCanvas.addEventListener('click', async e => {
   } else {
     patch['turn'] = nextTurn;
   }
-  await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch);
+  caroPlayerBusy = true;
+  try { await update(ref(fbDb, `rooms/_caro/${activeCaroRoomId}`), patch); }
+  finally { caroPlayerBusy = false; }
 });
 
 // Chủ phòng bấm Gọi Bot chơi cùng
 document.getElementById('caroCallBotBtn').addEventListener('click', async () => {
   if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X') return;
+  caroBotLastXCount = -1; caroBotBusy = false; caroPlayerBusy = false;
   await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/p2`), { key: 'BOT_AI', name: '🤖 Bot Caro', isBot: true });
   await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board`), {});
   await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), '');
@@ -5349,6 +5430,7 @@ document.getElementById('btnAutoCaro').addEventListener('click', autoMatchCaro);
 document.getElementById('caroLeaveBtn').addEventListener('click', () => leaveCaroRoom(true));
 document.getElementById('caroRematchBtn').addEventListener('click', async () => {
   if (!activeCaroRoomId || !fbDb || activeCaroRole !== 'X') return;
+  caroBotLastXCount = -1; caroBotBusy = false; caroPlayerBusy = false;
   const isBotGame = !!(activeCaroData && activeCaroData.p2 && activeCaroData.p2.isBot);
   await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/board`), {});
   await set(ref(fbDb, `rooms/_caro/${activeCaroRoomId}/winner`), '');
